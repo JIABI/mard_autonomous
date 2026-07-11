@@ -1,0 +1,32 @@
+[C0] generating training data...
+[C0] training data: 100 eps, val 20 (wall=521.8s)
+[C0] training raw models...
+       npe/small/seed0  loss=7.202  wall=11.3s
+       npe/small/seed1  loss=7.102  wall=10.5s
+       npe/small/seed2  loss=8.921  wall=11.0s
+       npe/large/seed0  loss=2.200  wall=16.4s
+       npe/large/seed1  loss=2.904  wall=16.7s
+       npe/large/seed2  loss=2.004  wall=16.8s
+  ensemble/small/seed0  loss=2.630  wall=47.0s
+  ensemble/small/seed1  loss=4.571  wall=53.3s
+  ensemble/small/seed2  loss=5.831  wall=62.8s
+  ensemble/large/seed0  loss=1.271  wall=101.8s
+  ensemble/large/seed1  loss=3.620  wall=98.6s
+  ensemble/large/seed2  loss=2.850  wall=100.0s
+[C0] fitting temperature on val for recalibrated variants...
+[C0] cached oracle rollouts...
+[C0] evaluating models (raw + recal)...
+       npe/small/seed0  raw: L=7503.00 G=238429.1 regret=300.0 id=0.00  recal(T=0.75): L=8957.50 G=239812.7 regret=300.0 id=0.00
+       npe/small/seed1  raw: L=5276.04 G=239616.6 regret=300.0 id=0.00  recal(T=0.75): L=8315.44 G=240477.8 regret=300.0 id=0.00
+       npe/small/seed2  raw: L=9044.92 G=238992.3 regret=300.0 id=0.00  recal(T=0.50): L=18799.98 G=246755.1 regret=300.0 id=0.00
+       npe/large/seed0  raw: L=2637.11 G=237824.1 regret=300.0 id=0.00  recal(T=0.75): L=1716.42 G=237831.8 regret=300.0 id=0.00
+       npe/large/seed1  raw: L=3010.97 G=235791.1 regret=300.0 id=0.10  recal(T=0.75): L=10290.72 G=239125.4 regret=300.0 id=0.10
+       npe/large/seed2  raw: L=2388.14 G=238253.0 regret=300.0 id=0.10  recal(T=0.75): L=1954.39 G=237878.7 regret=300.0 id=0.10
+  ensemble/small/seed0  raw: L=2722.81 G=241766.9 regret=300.0 id=0.00  recal(T=4.00): L=1922.15 G=241205.1 regret=300.0 id=0.00
+  ensemble/small/seed1  raw: L=3711.61 G=240592.4 regret=300.0 id=0.00  recal(T=4.00): L=3686.76 G=240315.9 regret=300.0 id=0.00
+  ensemble/small/seed2  raw: L=2983.04 G=241306.6 regret=300.0 id=0.00  recal(T=4.00): L=2759.98 G=242118.2 regret=300.0 id=0.00
+  ensemble/large/seed0  raw: L=2023.12 G=239224.8 regret=300.0 id=0.00  recal(T=4.00): L=2036.17 G=241449.0 regret=300.0 id=0.00
+  ensemble/large/seed1  raw: L=1861.94 G=240346.7 regret=300.0 id=0.00  recal(T=4.00): L=2568.93 G=241546.8 regret=300.0 id=0.00
+  ensemble/large/seed2  raw: L=1540.72 G=239027.0 regret=300.0 id=0.00  recal(T=4.00): L=2093.52 G=241674.2 regret=300.0 id=0.00
+[C0] analyses A1..A4 + figures...
+[C0] verdict = FAIL

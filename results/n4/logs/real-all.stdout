@@ -1,0 +1,13 @@
+[n4] stage=real-all smoke=False
+[download] cached zip md5 OK -> skip
+[download] extracted 37 files -> data/real/danoise
+[real-preprocess] LFP_unbinned: SKIP (exists)
+[real-preprocess] LFP_3xBin: SKIP (exists)
+[real-preprocess] FMT_3xBin: SKIP (exists)
+[real-validate] LFP_unbinned: ratio=5.3 n=194 static=True -> qualified=True
+[real-validate] LFP_3xBin: ratio=9.7 n=65 static=True -> qualified=True
+[real-validate] FMT_3xBin: ratio=0.0 n=25 static=True -> qualified=False
+[real-validate] verdict=QUALIFIED primary=LFP_3xBin
+[real-admit] LFP_3xBin: dyn_mob=6.5 admit=True static_reject=True
+[real-replay] LFP_3xBin: mrad_cov=0.97 best_ol=best_fixed margin_ci=[+0.02,+0.53] dominates=True
+[n4b-report] verdict=PASS -> results/n4/N4B_REPORT.md

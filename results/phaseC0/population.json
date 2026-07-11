@@ -1,0 +1,2852 @@
+{
+  "population": [
+    {
+      "backbone": "npe",
+      "capacity": "small",
+      "seed": 0,
+      "calib": "raw",
+      "l_obs": 7502.998998525952,
+      "ece": 0.06664976872440077,
+      "ensemble_var": 0.0,
+      "G": 238429.10207383515,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 197628.06849803167,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 302530.0545686099,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61438.72573386625,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267723.28955004085,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250799.08875192085,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322564.5864555602,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 302298.93612425314,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 62.91472691693343
+    },
+    {
+      "backbone": "npe",
+      "capacity": "small",
+      "seed": 0,
+      "calib": "recal",
+      "temperature": 0.75,
+      "l_obs": 8957.50257336508,
+      "ece": 0.025608453103619762,
+      "ensemble_var": 0.0,
+      "G": 239812.69195535284,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 197628.06849803167,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 315814.838576696,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61433.893907061865,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267648.30104091665,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250799.08875192085,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322575.52673442446,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 302918.9309884082,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 60.9674385410035
+    },
+    {
+      "backbone": "npe",
+      "capacity": "small",
+      "seed": 1,
+      "calib": "raw",
+      "l_obs": 5276.037019486007,
+      "ece": 0.06862555087631585,
+      "ensemble_var": 0.0,
+      "G": 239616.63814432948,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233128.27299827893,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 197628.06849803167,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316481.6804604938,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61433.893907061865,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201339.50068399849,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266868.578061994,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 249061.8224848567,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245081.18943554937,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322308.106033907,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 302835.26887912274,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 65.80070550006349
+    },
+    {
+      "backbone": "npe",
+      "capacity": "small",
+      "seed": 1,
+      "calib": "recal",
+      "temperature": 0.75,
+      "l_obs": 8315.44176432211,
+      "ece": 0.025410729213657543,
+      "ensemble_var": 0.0,
+      "G": 240477.80023789182,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233813.7622673265,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 198297.34949058443,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 324793.9317422,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61313.11899552896,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201190.06286361758,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 265019.9678407982,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 247499.62247670826,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 248522.5535506696,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 321936.2006171476,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 302391.4325343369,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 54.56761550006922
+    },
+    {
+      "backbone": "npe",
+      "capacity": "small",
+      "seed": 2,
+      "calib": "raw",
+      "l_obs": 9044.918359705645,
+      "ece": 0.1027126847169338,
+      "ensemble_var": 0.0,
+      "G": 238992.25106076206,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 197628.06849803167,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 303240.85192548856,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61438.72573386625,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267723.28955004085,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250799.08875192085,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 328643.86855236994,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 301140.34653983335,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 77.23292266705539
+    },
+    {
+      "backbone": "npe",
+      "capacity": "small",
+      "seed": 2,
+      "calib": "recal",
+      "temperature": 0.5,
+      "l_obs": 18799.9846025861,
+      "ece": 0.04376499826072628,
+      "ensemble_var": 0.0,
+      "G": 246755.056510898,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233501.18815867775,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 204866.6786845935,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 333443.4959984324,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61108.280631615955,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200411.40024879295,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 274773.9122782238,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 262582.5306832926,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 252652.70625631715,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 335805.3567721121,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 308405.0153969218,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 33.22660720802378
+    },
+    {
+      "backbone": "npe",
+      "capacity": "large",
+      "seed": 0,
+      "calib": "raw",
+      "l_obs": 2637.1111795272946,
+      "ece": 0.03607548021862649,
+      "ensemble_var": 0.0,
+      "G": 237824.11334121754,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 228418.94357914056,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 195757.38091719634,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 315011.69736614195,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61261.40536411345,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200913.94062889044,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 263825.03102705604,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 248610.19213220698,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245612.75382230215,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322226.6213833073,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 296603.1671918204,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 17.96663791697938
+    },
+    {
+      "backbone": "npe",
+      "capacity": "large",
+      "seed": 0,
+      "calib": "recal",
+      "temperature": 0.75,
+      "l_obs": 1716.41774233098,
+      "ece": 0.018191073312718645,
+      "ensemble_var": 0.0,
+      "G": 237831.82085747705,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 220623.8701568622,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 190274.52223832448,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 322551.0212345059,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 59162.88895717294,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 195749.08140807433,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 269721.18097870104,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250282.9725057962,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 244806.0363696573,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 317122.7612735002,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 308023.8734521757,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 15.943859499995597
+    },
+    {
+      "backbone": "npe",
+      "capacity": "large",
+      "seed": 1,
+      "calib": "raw",
+      "l_obs": 3010.968342657999,
+      "ece": 0.04174444550632411,
+      "ensemble_var": 0.0,
+      "G": 235791.11496967715,
+      "regret": 300.0,
+      "id_rate": 0.1,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 234047.04778143644,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 205487.81018434456,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 284734.7177192858,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 72097.22995600483,
+          "decisions_diff": 5,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200602.79778827028,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": true,
+          "missed": false,
+          "locked": false,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266219.474658824,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250313.74613417147,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 225658.5693626666,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322115.8033467626,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 296633.9527650048,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 21.513461207970977
+    },
+    {
+      "backbone": "npe",
+      "capacity": "large",
+      "seed": 1,
+      "calib": "recal",
+      "temperature": 0.75,
+      "l_obs": 10290.721541137169,
+      "ece": 0.00864098010919033,
+      "ensemble_var": 0.0,
+      "G": 239125.35841261214,
+      "regret": 300.0,
+      "id_rate": 0.1,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232975.33928399356,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 197749.1207957848,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 308905.21172760817,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 80668.21521086768,
+          "decisions_diff": 6,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 199115.12843466608,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 263240.64775521436,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 243800.72280231092,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 235987.07744380107,
+          "decisions_diff": 17,
+          "regret": 0.0,
+          "identified": true,
+          "missed": false,
+          "locked": false,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 323673.841565245,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 305138.27910662943,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 15.865055041038431
+    },
+    {
+      "backbone": "npe",
+      "capacity": "large",
+      "seed": 2,
+      "calib": "raw",
+      "l_obs": 2388.13587848443,
+      "ece": 0.048506819284879245,
+      "ensemble_var": 0.0,
+      "G": 238253.01763170966,
+      "regret": 300.0,
+      "id_rate": 0.1,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 228642.1713146969,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 195358.88576421828,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 318137.6058219231,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61168.673387382805,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": true,
+          "missed": false,
+          "locked": false,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 197458.9505742207,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267457.2400076361,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250194.0664756491,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245179.0916113682,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322117.8336459581,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 296815.65771404345,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 15.26636929193046
+    },
+    {
+      "backbone": "npe",
+      "capacity": "large",
+      "seed": 2,
+      "calib": "recal",
+      "temperature": 0.75,
+      "l_obs": 1954.3916606237847,
+      "ece": 0.01405076950024336,
+      "ensemble_var": 0.0,
+      "G": 237878.68847738477,
+      "regret": 300.0,
+      "id_rate": 0.1,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 215620.21235691302,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 193029.52848838756,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 319882.2144548769,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 59755.47951381059,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": true,
+          "missed": false,
+          "locked": false,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 192572.1445245084,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267457.2400076361,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250137.6454947233,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 246414.60608599347,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 326968.29539118096,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 306949.51845581696,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 13.928209500038065
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "small",
+      "seed": 0,
+      "calib": "raw",
+      "l_obs": 2722.814687329211,
+      "ece": 0.15392207742756248,
+      "ensemble_var": 0.22372261841470997,
+      "G": 241766.92830283544,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233474.5258408293,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206116.41291542313,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316217.9476220086,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61419.39842664871,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201126.1930767459,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267621.38352899416,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250483.4717815905,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322530.5612416728,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 313577.77768950077,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 32.06365620892029
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "small",
+      "seed": 0,
+      "calib": "recal",
+      "temperature": 4.0,
+      "l_obs": 1922.1473905972339,
+      "ece": 0.10356061428021163,
+      "ensemble_var": 0.22372261841470997,
+      "G": 241205.0764645741,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206619.41215098597,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316393.76951433206,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61419.39842664871,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267723.28955004085,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250799.08875192085,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 328462.9454395601,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 301324.5897561836,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 66.67854900006205
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "small",
+      "seed": 1,
+      "calib": "raw",
+      "l_obs": 3711.6125465115265,
+      "ece": 0.1988055150733035,
+      "ensemble_var": 0.11523807891644537,
+      "G": 240592.37957212928,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232410.62526632636,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206180.4064097353,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316217.9476220086,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61419.39842664871,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200153.27051187362,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 264878.2453588665,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250048.14603896567,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 244795.288864072,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322624.8941598301,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 307195.57306296605,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 33.242174249957316
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "small",
+      "seed": 1,
+      "calib": "recal",
+      "temperature": 4.0,
+      "l_obs": 3686.761101124276,
+      "ece": 0.08390449738910055,
+      "ensemble_var": 0.11523807891644537,
+      "G": 240315.94735081244,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 197628.06849803167,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316525.63593357464,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61419.39842664871,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267723.28955004085,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250799.08875192085,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 328523.25314383005,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 301232.46814800845,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 66.78533079207409
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "small",
+      "seed": 2,
+      "calib": "raw",
+      "l_obs": 2983.041087370898,
+      "ece": 0.2939667214567845,
+      "ensemble_var": 0.4206694490121057,
+      "G": 241306.62238850538,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233355.4838840628,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206218.8163337107,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 317566.6699454343,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61422.60768750575,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201006.27472164112,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266842.25477936195,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 249210.0339434276,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245068.41689072465,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 323041.1655247153,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 309334.50017446943,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 29.442798499949276
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "small",
+      "seed": 2,
+      "calib": "recal",
+      "temperature": 4.0,
+      "l_obs": 2759.980041058734,
+      "ece": 0.50800855553303,
+      "ensemble_var": 0.4206694490121057,
+      "G": 242118.16671143155,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 205927.77033152792,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316217.9476220086,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61419.39842664871,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267723.28955004085,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250799.08875192085,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245101.6109049406,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 328583.5608481,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 311202.34052799986,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 59.036099208984524
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "large",
+      "seed": 0,
+      "calib": "raw",
+      "l_obs": 2023.1248923106384,
+      "ece": 0.2445848386448163,
+      "ensemble_var": 0.4141891772548358,
+      "G": 239224.75606778212,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233166.56693267988,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 201681.97017101478,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 313695.57030364196,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61701.032593353026,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 199698.24362373876,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266545.97786196286,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 248880.7637047316,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 244010.30987346376,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 323293.0004919464,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 299574.12512128806,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 31.741032457910478
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "large",
+      "seed": 0,
+      "calib": "recal",
+      "temperature": 4.0,
+      "l_obs": 2036.165327399969,
+      "ece": 0.4624261138721919,
+      "ensemble_var": 0.4141891772548358,
+      "G": 241449.0253268931,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206619.41215098597,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316217.9476220086,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61187.1786907768,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201068.78631838548,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266980.23833832407,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 249238.70286902078,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245042.5051422219,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 323190.3555907109,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 312006.60324198485,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 46.26201075001154
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "large",
+      "seed": 1,
+      "calib": "raw",
+      "l_obs": 1861.9367235680777,
+      "ece": 0.23299256521157727,
+      "ensemble_var": 0.5353045230110486,
+      "G": 240346.74794473388,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232853.82486783722,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 205811.65070016225,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316277.16699402465,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61291.96265154493,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200913.94062889044,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267614.53057705006,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 250763.6472442008,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 248527.46087980366,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 322043.7377240077,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 297369.55717981706,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 23.290161167038605
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "large",
+      "seed": 1,
+      "calib": "recal",
+      "temperature": 4.0,
+      "l_obs": 2568.9260021557234,
+      "ece": 0.4903384424809717,
+      "ensemble_var": 0.5353045230110486,
+      "G": 241546.79849599564,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 233376.3491560649,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 204291.30496578538,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316510.9841092144,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61424.72000940276,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200122.9131939632,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 267374.49388935784,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 249631.85369656983,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 245729.64568262507,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 324159.4673640402,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 312846.2528929326,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 53.30553533392958
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "large",
+      "seed": 2,
+      "calib": "raw",
+      "l_obs": 1540.716113927375,
+      "ece": 0.10846009748613732,
+      "ensemble_var": 0.31675388551084327,
+      "G": 239026.9707631315,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232709.5007145165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206025.81917228675,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 307143.0613442731,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 59578.119975391026,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 200533.1274738921,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266899.7358519743,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 249998.53511327645,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 243953.2958743657,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 319237.8979983926,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 304190.61411294685,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 21.773595667094924
+    },
+    {
+      "backbone": "ensemble",
+      "capacity": "large",
+      "seed": 2,
+      "calib": "recal",
+      "temperature": 4.0,
+      "l_obs": 2093.5174856502563,
+      "ece": 0.12819826144438523,
+      "ensemble_var": 0.31675388551084327,
+      "G": 241674.2439434769,
+      "regret": 300.0,
+      "id_rate": 0.0,
+      "per_seed": [
+        {
+          "seed": 100,
+          "G": 232938.52330451165,
+          "decisions_diff": 15,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 101,
+          "G": 206619.41215098597,
+          "decisions_diff": 13,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 102,
+          "G": 316217.9476220086,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -270.0
+        },
+        {
+          "seed": 103,
+          "G": 61419.39842664871,
+          "decisions_diff": 4,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 104,
+          "G": 201268.13684661657,
+          "decisions_diff": 13,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 105,
+          "G": 266294.4308973826,
+          "decisions_diff": 18,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 106,
+          "G": 249384.6887857992,
+          "decisions_diff": 17,
+          "regret": 1000.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 107,
+          "G": 244996.8429301266,
+          "decisions_diff": 16,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        },
+        {
+          "seed": 108,
+          "G": 324208.83478944586,
+          "decisions_diff": 21,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": -1080.0
+        },
+        {
+          "seed": 109,
+          "G": 313394.2236812435,
+          "decisions_diff": 20,
+          "regret": 0.0,
+          "identified": false,
+          "missed": true,
+          "locked": true,
+          "excess_budget": 0.0
+        }
+      ],
+      "wall_s": 45.99487449997105
+    }
+  ],
+  "train_log": {
+    "('npe', 'small', 0)": {
+      "final_loss": 7.201662540435791,
+      "wall_s": 11.307762374985032
+    },
+    "('npe', 'small', 1)": {
+      "final_loss": 7.1019415855407715,
+      "wall_s": 10.53342508408241
+    },
+    "('npe', 'small', 2)": {
+      "final_loss": 8.920638084411621,
+      "wall_s": 11.017385333077982
+    },
+    "('npe', 'large', 0)": {
+      "final_loss": 2.1998703479766846,
+      "wall_s": 16.373647833010182
+    },
+    "('npe', 'large', 1)": {
+      "final_loss": 2.9040775299072266,
+      "wall_s": 16.74083037499804
+    },
+    "('npe', 'large', 2)": {
+      "final_loss": 2.003990888595581,
+      "wall_s": 16.830757499905303
+    },
+    "('ensemble', 'small', 0)": {
+      "final_loss": 2.630490303039551,
+      "wall_s": 47.01730229204986
+    },
+    "('ensemble', 'small', 1)": {
+      "final_loss": 4.570595741271973,
+      "wall_s": 53.3290422919672
+    },
+    "('ensemble', 'small', 2)": {
+      "final_loss": 5.831002712249756,
+      "wall_s": 62.82311450003181
+    },
+    "('ensemble', 'large', 0)": {
+      "final_loss": 1.2706403732299805,
+      "wall_s": 101.83223054092377
+    },
+    "('ensemble', 'large', 1)": {
+      "final_loss": 3.620143175125122,
+      "wall_s": 98.60485191701446
+    },
+    "('ensemble', 'large', 2)": {
+      "final_loss": 2.8495144844055176,
+      "wall_s": 100.02070416591596
+    }
+  },
+  "recal_temps": {
+    "('npe', 'small', 0)": 0.75,
+    "('npe', 'small', 1)": 0.75,
+    "('npe', 'small', 2)": 0.5,
+    "('npe', 'large', 0)": 0.75,
+    "('npe', 'large', 1)": 0.75,
+    "('npe', 'large', 2)": 0.75,
+    "('ensemble', 'small', 0)": 4.0,
+    "('ensemble', 'small', 1)": 4.0,
+    "('ensemble', 'small', 2)": 4.0,
+    "('ensemble', 'large', 0)": 4.0,
+    "('ensemble', 'large', 1)": 4.0,
+    "('ensemble', 'large', 2)": 4.0
+  },
+  "config": {
+    "horizon": 24,
+    "min_dwell": 4,
+    "budget": 4000.0,
+    "resolution": 0.05,
+    "rel_floor": 0.02,
+    "noise_model": "poisson_gaussian",
+    "n_per_class": 2500,
+    "tau_n_sigma": 3.0,
+    "min_consistent": 40,
+    "belief_decay": 0.7
+  }
+}

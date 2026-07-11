@@ -1,0 +1,129 @@
+{
+  "stage_a": {
+    "assay": "fixed_peak_distractor",
+    "coord_name": "q_center",
+    "device": "cpu",
+    "dtype": "torch.float64",
+    "twin_stats": {
+      "tries": 512,
+      "rounds": 1,
+      "accepted": 30,
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "tau_survey": 3.0,
+      "tau_resolve": 100.0,
+      "accept_traj": [
+        1.0
+      ]
+    },
+    "n_twins": 30,
+    "discovery": {
+      "n_train": 21,
+      "n_test": 9,
+      "d0": {
+        "suff": 1.0,
+        "coord": 0.030478260869565208,
+        "features": []
+      },
+      "d1": {
+        "suff": 1.0,
+        "r2_train": 1.0,
+        "features": [
+          "q_peak_absdiff"
+        ],
+        "coef": [
+          1.0
+        ],
+        "intercept": 0.0
+      },
+      "d2": {
+        "suff": 1.0,
+        "r2_train": 1.0,
+        "features": [
+          "q_peak_absdiff",
+          "q_centroid_absdiff"
+        ],
+        "coef": [
+          -1.0574270890789142e-10,
+          -1.4904060971487887e-10
+        ],
+        "intercept": 0.03047826086956521
+      },
+      "corr_eta_landmark_d1": null,
+      "eta_d1": [
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09,
+        -3.469446939916552e-09
+      ],
+      "landmarks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "chosen_d": 0,
+      "mobility": 2.6020852139652106e-15
+    },
+    "admission": "NOT_ADMITTED_ridge_immobile"
+  },
+  "stage_b": null,
+  "admission_stage_a": "NOT_ADMITTED_ridge_immobile",
+  "final_verdict": "REJECTED_STAGE_A:ridge_immobile",
+  "n_twins": 30,
+  "wall_s": 0.03435775000252761,
+  "generated_at": "2026-07-11T19:54:25"
+}

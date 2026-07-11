@@ -1,0 +1,2 @@
+[n4] stage=real-admit smoke=False
+[real-admit] LFP_3xBin: dyn_mob=6.5 admit=True static_reject=True

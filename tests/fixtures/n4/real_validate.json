@@ -1,0 +1,64 @@
+{
+  "_config": {
+    "smoke": false,
+    "tau_B": 0.15,
+    "criteria": {
+      "min_ratio": 3.0,
+      "min_frames": 50,
+      "min_static": 8
+    }
+  },
+  "generated_at": "2026-07-08T15:49:04",
+  "series": [
+    {
+      "name": "LFP_unbinned",
+      "mobility_ratio": 5.320512866843446,
+      "total_dynamic_drift": 4.321323375026623,
+      "median_e0_sigma": 0.8122005308842299,
+      "n_frames": 194,
+      "has_static_block": true,
+      "n_dynamic_blocks": 2,
+      "n_static_blocks": 2,
+      "drift_contrast": {
+        "mean": -0.057493363987313695,
+        "ci_lo": -0.1209504197057365,
+        "ci_hi": 0.006685687299859634
+      },
+      "qualified": true
+    },
+    {
+      "name": "LFP_3xBin",
+      "mobility_ratio": 9.74479705233449,
+      "total_dynamic_drift": 4.350662942771123,
+      "median_e0_sigma": 0.4464600873066788,
+      "n_frames": 65,
+      "has_static_block": true,
+      "n_dynamic_blocks": 2,
+      "n_static_blocks": 2,
+      "drift_contrast": {
+        "mean": 0.07616356884848459,
+        "ci_lo": 0.02758013869874127,
+        "ci_hi": 0.12995740898114333
+      },
+      "qualified": true
+    },
+    {
+      "name": "FMT_3xBin",
+      "mobility_ratio": 0.0,
+      "total_dynamic_drift": 0.0,
+      "median_e0_sigma": 6.389330856305456,
+      "n_frames": 25,
+      "has_static_block": true,
+      "n_dynamic_blocks": 4,
+      "n_static_blocks": 4,
+      "drift_contrast": {
+        "mean": -14.578768454396489,
+        "ci_lo": -18.56385641613533,
+        "ci_hi": -10.615620831315406
+      },
+      "qualified": false
+    }
+  ],
+  "primary": "LFP_3xBin",
+  "verdict": "QUALIFIED"
+}

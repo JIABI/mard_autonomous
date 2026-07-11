@@ -1,0 +1,28 @@
+nohup: ignoring input
+[run_n4] stage=all
+[run_n4] N4b: ./scripts/run_n4.sh real-all  (~5 min). Run --smoke first (<3 min).
+Traceback (most recent call last):
+  File "/home/ubuntu/miniconda3/envs/icwm/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ubuntu/miniconda3/envs/icwm/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/PyCharmMiscProject/icwm/scripts/n4.py", line 847, in <module>
+    main()
+  File "/home/ubuntu/PyCharmMiscProject/icwm/scripts/n4.py", line 839, in main
+    real_admit(sm); real_replay(sm); report(sm)
+  File "/home/ubuntu/PyCharmMiscProject/icwm/scripts/n4.py", line 595, in report
+    have_real = bool(ra and not ra["is_synthetic"])
+KeyError: 'is_synthetic'
+[n4] stage=all smoke=False
+[fcheck] twin_family=1.00 ridge_corr=0.999 passed=True
+[discovery] corr(eta,2theta*)=1.000 feat=['q_centroid_absdiff'] generic_library=True stageA=ADMITTED_mobile_ridge
+[admission] xrd_transient: headroom=+0.50 -> ADMITTED
+[admission] xrd_static: headroom=+0.00 -> REJECTED_STAGE_B:substitutable
+[mrad] x0 d=0.4 W=5: mrad=0.81 best_OL=0.57 margin=[+0.14,+0.34] admit=True
+[mrad] x1 d=0.6 W=4: mrad=0.62 best_OL=0.50 margin=[+0.03,+0.23] admit=True
+[mrad] x2 d=0.8 W=4: mrad=0.65 best_OL=0.50 margin=[+0.04,+0.26] admit=True
+[mrad] x3 d=1.0 W=4: mrad=0.64 best_OL=0.50 margin=[+0.03,+0.25] admit=True
+[mrad] pooled admitted margin=[+0.11,+0.21] never_worse=True dominance=True
+[real-admit] LFP_3xBin: dyn_mob=6.5 admit=True static_reject=True
+[real-replay] LFP_3xBin: mrad_cov=0.97 best_ol=best_fixed margin_ci=[+0.02,+0.53] dominates=True
+[run_n4] stage=all FAILED with exit 1

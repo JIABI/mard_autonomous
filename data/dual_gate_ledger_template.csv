@@ -1,0 +1,29 @@
+bank_id,bank_class,stage_a_recovered,stage_b_status,stage_c_status,final_verdict
+I01,Immobile,false,R,R,R
+I02,Immobile,false,R,R,R
+I03,Immobile,false,R,R,R
+I04,Immobile,false,R,R,R
+I05,Immobile,false,R,R,R
+I06,Immobile,false,R,R,R
+I07,Immobile,false,R,R,R
+MS01,Mobile substitutable,true,R,R,R
+MS02,Mobile substitutable,true,R,R,R
+MS03,Mobile substitutable,true,R,R,R
+MS04,Mobile substitutable,true,R,R,R
+MS05,Mobile substitutable,true,R,R,R
+MS06,Mobile substitutable,true,R,R,R
+MS07,Mobile substitutable,true,R,R,R
+B01,Boundary,true,R,R,R
+B02,Boundary,true,R,R,R
+B03,Boundary,true,R,R,R
+B04,Boundary,true,B,A,B
+B05,Boundary,true,B,A,B
+B06,Boundary,true,A,A,A
+MN01,Mobile non-substitutable,true,A,A,A
+MN02,Mobile non-substitutable,true,A,A,A
+MN03,Mobile non-substitutable,true,A,A,A
+MN04,Mobile non-substitutable,true,A,A,A
+MN05,Mobile non-substitutable,true,A,A,A
+MN06,Mobile non-substitutable,true,A,A,A
+MN07,Mobile non-substitutable,true,A,A,A
+MN08,Mobile non-substitutable,true,A,A,A

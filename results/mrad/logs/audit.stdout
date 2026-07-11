@@ -1,0 +1,21 @@
+/Users/bella/anaconda3/lib/python3.11/site-packages/numpy/lib/function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/Users/bella/anaconda3/lib/python3.11/site-packages/numpy/lib/function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+[audit-leakage] train_seeds n=120 range=0..119
+[audit-leakage] eval_seeds  n=30  range=200..229
+[audit-leakage] overlap: NONE
+[audit-leakage] disjoint: True
+[audit-config] active physical params match canonical: True
+[audit-rerun] loading cached learned checkpoints
+[audit-rerun] mean-timed best on eval: id=0.87 @ qc=0.064 t=10  (vs canonical fixed qc=0.033 t=8)
+[audit-rerun] complete (473s):
+  oracle                        : id=0.97  [0.93,1.00]
+  mrad                          : id=0.91  [0.84,0.97]
+  mean_timed_R3_optimal         : id=0.87  [0.80,0.93]
+  mean_timed_round2_fixed       : id=0.63  [0.54,0.73]
+  head_fixed                    : id=0.54  [0.44,0.64]
+  head_buggy_round2             : id=0.89  [0.82,0.96]
+  amortized_fixed               : id=0.68  [0.58,0.76]
+  random                        : id=0.63  [0.53,0.72]
+[audit-reconcile] wrote results/mrad/audit/AUDIT.md

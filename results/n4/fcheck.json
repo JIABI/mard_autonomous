@@ -1,0 +1,17 @@
+{
+  "_config": {
+    "smoke": true,
+    "tau_B": 0.15,
+    "n": 128
+  },
+  "generated_at": "2026-07-11T19:54:18",
+  "assay": "xrd_transient",
+  "checks": {
+    "FC_survey_indist": 1.0,
+    "FC_resolve_dist": 1.0,
+    "FC_twin_family": 1.0,
+    "FC_ridge_tracks_landmark": 0.9994960280312244
+  },
+  "passed": true,
+  "note": "XRD pseudo-Voigt two-phase/solid-solution twin: coarse survey cannot resolve the peak split (survey-indist) but a high-res on-peak window can (resolve-dist); the discriminating ridge tracks 2theta*(a)."
+}

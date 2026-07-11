@@ -1,0 +1,45 @@
+[C0.1] primary bank 16 eps, full bank 30 eps
+[C0.1] generating 2000 train + 60 val episodes (n_jobs=8, n_per_class=1000)...
+[C0.1] data gen wall=1298s
+[C0.1] training 24-model grid with early stopping...
+       npe/small/s0  val_nll=2.138  stop@8000  wall=101s
+       npe/small/s1  val_nll=1.797  stop@8000  wall=84s
+       npe/small/s2  val_nll=2.909  stop@8000  wall=70s
+       npe/large/s0  val_nll=1.005  stop@8000  wall=140s
+       npe/large/s1  val_nll=1.083  stop@8000  wall=141s
+       npe/large/s2  val_nll=1.018  stop@8000  wall=125s
+  ensemble/small/s0  val_nll=1.560  stop@8000  wall=244s
+  ensemble/small/s1  val_nll=1.526  stop@8000  wall=193s
+  ensemble/small/s2  val_nll=1.529  stop@8000  wall=193s
+  ensemble/large/s0  val_nll=1.121  stop@8000  wall=280s
+  ensemble/large/s1  val_nll=1.151  stop@8000  wall=261s
+  ensemble/large/s2  val_nll=0.752  stop@8000  wall=275s
+[C0.1] fitting temperatures...
+[C0.1] cached oracle rollouts...
+[C0.1] graded-regret alpha=0.630
+[C0.1] evaluating models...
+       npe/small/s0/raw    L=1862.9 cov_dev=0.02 G_prim=183620.0 regret_prim=37.39 id_prim=0.31
+       npe/small/s0/recal  L=2361.1 cov_dev=0.02 G_prim=182330.9 regret_prim=32.74 id_prim=0.31
+       npe/small/s1/raw    L=1073.8 cov_dev=0.02 G_prim=181938.5 regret_prim=41.84 id_prim=0.69
+       npe/small/s1/recal  L=1127.9 cov_dev=0.02 G_prim=181938.5 regret_prim=41.84 id_prim=0.69
+       npe/small/s2/raw    L=1104.8 cov_dev=0.01 G_prim=182593.4 regret_prim=38.43 id_prim=0.62
+       npe/small/s2/recal  L=1441.9 cov_dev=0.01 G_prim=186526.2 regret_prim=32.63 id_prim=0.75
+       npe/large/s0/raw    L=1358.3 cov_dev=0.02 G_prim=179866.7 regret_prim=38.95 id_prim=0.75
+       npe/large/s0/recal  L=1684.9 cov_dev=0.03 G_prim=178471.3 regret_prim=28.24 id_prim=0.62
+       npe/large/s1/raw    L=1201.0 cov_dev=0.04 G_prim=180418.5 regret_prim=37.73 id_prim=0.75
+       npe/large/s1/recal  L=1625.3 cov_dev=0.04 G_prim=180418.5 regret_prim=37.73 id_prim=0.75
+       npe/large/s2/raw    L=1210.3 cov_dev=0.01 G_prim=177908.1 regret_prim=33.41 id_prim=0.88
+       npe/large/s2/recal  L=1061.8 cov_dev=0.01 G_prim=177908.1 regret_prim=33.41 id_prim=0.88
+  ensemble/small/s0/raw    L=1294.7 cov_dev=0.02 G_prim=181929.6 regret_prim=46.15 id_prim=0.31
+  ensemble/small/s0/recal  L=1553.6 cov_dev=0.02 G_prim=181818.8 regret_prim=47.08 id_prim=0.31
+  ensemble/small/s1/raw    L=2376.7 cov_dev=0.02 G_prim=181519.1 regret_prim=47.69 id_prim=0.06
+  ensemble/small/s1/recal  L=1860.1 cov_dev=0.02 G_prim=181772.2 regret_prim=47.70 id_prim=0.06
+  ensemble/small/s2/raw    L=1491.1 cov_dev=0.00 G_prim=181266.5 regret_prim=42.91 id_prim=0.25
+  ensemble/small/s2/recal  L=1392.1 cov_dev=0.00 G_prim=181776.8 regret_prim=46.32 id_prim=0.25
+  ensemble/large/s0/raw    L=4100.4 cov_dev=0.01 G_prim=182185.1 regret_prim=48.45 id_prim=0.00
+  ensemble/large/s0/recal  L=4620.9 cov_dev=0.01 G_prim=181713.0 regret_prim=48.45 id_prim=0.00
+  ensemble/large/s1/raw    L=3362.5 cov_dev=0.04 G_prim=182882.7 regret_prim=42.85 id_prim=0.00
+  ensemble/large/s1/recal  L=3079.5 cov_dev=0.04 G_prim=181728.1 regret_prim=48.45 id_prim=0.00
+  ensemble/large/s2/raw    L=1149.9 cov_dev=0.02 G_prim=181283.1 regret_prim=46.04 id_prim=0.25
+  ensemble/large/s2/recal  L=1087.2 cov_dev=0.02 G_prim=181829.9 regret_prim=46.82 id_prim=0.25
+[C0.1] verdict=FAIL

@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-07-11T19:53:57",
+  "tau_B": 0.15,
+  "rows": [
+    {
+      "control": "dose_limited_transient",
+      "abstraction_headroom": 0.9249999970197678,
+      "abstraction_decision": "admit",
+      "sim_headroom": 0.75,
+      "sim_best_ol": "survey_park",
+      "sim_decision": "admit",
+      "expect": "admit",
+      "agree": true,
+      "hostable": true
+    },
+    {
+      "control": "hidden_qstar_accumulation",
+      "abstraction_headroom": 0.050000011920928955,
+      "abstraction_decision": "reject",
+      "sim_headroom": 0.0,
+      "sim_best_ol": "survey_park",
+      "sim_decision": "reject",
+      "expect": "reject",
+      "agree": true,
+      "hostable": true
+    },
+    {
+      "control": "fixed_peak_distractor",
+      "abstraction_headroom": NaN,
+      "abstraction_decision": "reject",
+      "sim_headroom": 0.0,
+      "sim_best_ol": "survey_park",
+      "sim_decision": "reject",
+      "expect": "reject",
+      "agree": true,
+      "hostable": false
+    }
+  ],
+  "all_decisions_agree": true,
+  "rank_order_preserved": true,
+  "abst_order": [
+    "dose_limited_transient",
+    "hidden_qstar_accumulation"
+  ],
+  "sim_order": [
+    "dose_limited_transient",
+    "hidden_qstar_accumulation"
+  ]
+}

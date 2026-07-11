@@ -1,0 +1,11 @@
+{
+  "mean_timed": 0.5333333333333333,
+  "timing_only": 0.7777777777777778,
+  "targeting_only": 0.8777777777777778,
+  "full_oracle": 0.9222222222222223,
+  "value_when": 0.24444444444444446,
+  "value_where": 0.34444444444444444,
+  "interp": "both load-bearing",
+  "mt_q": 0.06442857142857143,
+  "mt_tscan": 10
+}

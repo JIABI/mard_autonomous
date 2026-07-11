@@ -1,0 +1,77 @@
+{
+  "canonical": {
+    "H": 20,
+    "N_SCANS": 4,
+    "W_WINDOW": 5,
+    "QC_LO": 0.011,
+    "QC_HI": 0.075,
+    "DRIFT_FRAC": 0.5,
+    "SURVEY_RES": 0.9,
+    "SURVEY_COUNT": 1.2,
+    "RESOLVE_RES": 0.02,
+    "RESOLVE_COUNT": 300.0,
+    "DECAY": 0.7,
+    "THRESH_LOGR": 6.0,
+    "A_PEAK": 0.5,
+    "FRAC_S": 0.025,
+    "EVAL_SEED_LO": 200,
+    "EVAL_SEED_HI": 230,
+    "N_NOISE": 3,
+    "R3_TRAIN_SEED_LO": 0,
+    "R3_TRAIN_SEED_HI": 90,
+    "R3_DAGGER_SEED_LO": 90,
+    "R3_DAGGER_SEED_HI": 120,
+    "MEAN_TIMED_QC": 0.033,
+    "MEAN_TIMED_TSCAN": 8
+  },
+  "active": {
+    "H": 20,
+    "N_SCANS": 4,
+    "W_WINDOW": 5,
+    "QC_LO": 0.011,
+    "QC_HI": 0.075,
+    "DRIFT_FRAC": 0.5,
+    "SURVEY_RES": 0.9,
+    "SURVEY_COUNT": 1.2,
+    "RESOLVE_RES": 0.02,
+    "RESOLVE_COUNT": 300.0,
+    "DECAY": 0.7,
+    "THRESH_LOGR": 6.0,
+    "A_PEAK": 0.5,
+    "FRAC_S": 0.025
+  },
+  "drift": {},
+  "historical": {
+    "GateA_full": {
+      "eval_seeds": "range(0, 30)",
+      "n_noise": 3,
+      "random_policy": "pp.make_random(rng.default_rng(ns)), single-rng-per-noise",
+      "mean_timed": "grid search over q x t_scan (best on train seeds)",
+      "notes": "random 0.02 comes from a single-noise-seed RNG shared across all seeds -> low-diversity fixed schedule that mostly misses."
+    },
+    "R3": {
+      "eval_seeds": "range(200, 230)",
+      "n_noise": 3,
+      "random_policy": "pp.make_random per-noise (same as Gate A)",
+      "mean_timed": "grid over qc x t_scan; reports mt_id computed on eval seeds",
+      "head_arm": "proper feature update loop (prev_feat from actual observation)",
+      "notes": "head 0.64 on 200..229 with correct featurizer."
+    },
+    "MRAD_round1_smoke": {
+      "eval_seeds": "range(300, 300+n_episodes)",
+      "n_noise": 3,
+      "random_policy": "_p_random(seed_bias) \u2014 SEEDED ONCE at policy construction and reused across every (s, ns) -> deterministic",
+      "mean_timed": "fixed (qc=0.033, t_scan=8) \u2014 NOT re-grid-optimized",
+      "head_arm": "omitted",
+      "notes": "random 0.57 = fixed lucky draw. mean-timed at 0.033/8 -> different id-rate from R3's optimized mean-timed. Head absent."
+    },
+    "MRAD_round2_patched": {
+      "eval_seeds": "range(200, 200+n_episodes)  # patched to R3 range",
+      "random_policy": "_p_random(s*10_000+ns) fresh per episode (Patch 1 fix)",
+      "mean_timed": "fixed (qc=0.033, t_scan=8)",
+      "head_arm": "present but prev['feat'] never updated -> head reads all-zero features every step (BUG). Runs essentially open-loop with learned time-varying preferences.",
+      "notes": "Explains head 0.93 = open-loop learned schedule that happens to identify often on 200..229. NOT genuine adaptivity."
+    }
+  },
+  "drift_free": true
+}

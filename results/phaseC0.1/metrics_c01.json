@@ -1,0 +1,87 @@
+{
+  "verdict": "FAIL",
+  "rationale": "V1+V2 hold. raw G is SATURATED (e/gamma>>1, quartile ratio ~1) so its failure is uninformative; the bounded companion (decision-changed fraction) was tested as the pre-registered fallback and ALSO did not predict regret beyond prediction metrics. Neither raw G nor the bounded companion beat prediction metrics (best predictor: |Spearman|=0.75). This is a real negative for the pilot's headline claim.",
+  "V1": true,
+  "V2": {
+    "pass_": true,
+    "pred_good": true,
+    "best_quartile_cov_dev": 0.012279153906680954,
+    "regret_varies": true
+  },
+  "verdicts": {
+    "primary": {
+      "q_ratio": [
+        1.0203735696623637,
+        1.0080208232008152,
+        1.026119348209439
+      ],
+      "partial_G": [
+        0.1443478260869565,
+        -0.47004347826086956,
+        0.47491304347826074
+      ],
+      "partial_dec": [
+        0.03217391304347826,
+        -0.6547826086956522,
+        0.10223913043478255
+      ],
+      "q_ratio_dec": 1.001658374792703,
+      "spearman": {
+        "L_obs": 0.3565217391304348,
+        "ECE": 0.7521739130434782,
+        "ens_var": 0.6704347826086956
+      },
+      "best_pred": 0.7521739130434782,
+      "A3": {
+        "n_pairs": 12,
+        "median_delta_G": 0.0,
+        "median_delta_regret": 0.0012841272028722983,
+        "frac_G_reduced": 0.4166666666666667,
+        "frac_regret_reduced": 0.25
+      },
+      "regret_cv": 0.14579709739797195,
+      "spreads": false,
+      "dominates": false,
+      "spreads_dec": false,
+      "dominates_dec": false,
+      "recal_ok": true
+    },
+    "full": {
+      "q_ratio": [
+        1.0280150265968528,
+        1.0125580989729694,
+        1.0335150537168953
+      ],
+      "partial_G": [
+        0.28695652173913044,
+        -0.3338913043478261,
+        0.727586956521739
+      ],
+      "partial_dec": [
+        0.09478260869565218,
+        -0.6256739130434783,
+        0.13308695652173907
+      ],
+      "q_ratio_dec": 1.0001856602754522,
+      "spearman": {
+        "L_obs": 0.3391304347826087,
+        "ECE": 0.768695652173913,
+        "ens_var": 0.6852173913043478
+      },
+      "best_pred": 0.768695652173913,
+      "A3": {
+        "n_pairs": 12,
+        "median_delta_G": 149.9096176854364,
+        "median_delta_regret": 0.21579885944914068,
+        "frac_G_reduced": 0.25,
+        "frac_regret_reduced": 0.25
+      },
+      "regret_cv": 0.14413765992602584,
+      "spreads": false,
+      "dominates": false,
+      "spreads_dec": false,
+      "dominates_dec": false,
+      "recal_ok": true
+    }
+  }
+}

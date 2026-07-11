@@ -1,0 +1,35 @@
+{
+  "oracle": {
+    "id": 0.85,
+    "regret": 7.45
+  },
+  "best_constant": {
+    "id": 1.0,
+    "regret": 1.175,
+    "qc": 0.013
+  },
+  "best_2switch": {
+    "id": 0.975,
+    "regret": 2.125
+  },
+  "first_obs": {
+    "id": 1.0,
+    "regret": 1.55
+  },
+  "survey_park": {
+    "id": 1.0,
+    "regret": 1.55
+  },
+  "random": {
+    "id": 0.8,
+    "regret": 9.55
+  },
+  "gap": -0.15000000000000002,
+  "verdict": "STOP",
+  "guard2": {
+    "corr_dist_pint": -0.1205044876508072,
+    "near": 0.997322652375739,
+    "far": 0.9845965901846456,
+    "ok": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "n": 200,
+  "kappa_argmax_agreement": 0.0,
+  "kappa_top3_overlap": 0.0,
+  "kappa_rank_spearman": 0.13883043478260867,
+  "rho_rel_error": 0.7829953221517636,
+  "witness_accuracy": 0.845
+}

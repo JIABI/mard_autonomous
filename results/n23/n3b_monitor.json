@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-07-11T19:54:26",
+  "_config": {
+    "smoke": true,
+    "tau_B": 0.15,
+    "budgets": [
+      10,
+      20,
+      40
+    ],
+    "deltas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "budget_rec": 40,
+    "delta_rec": 0.1,
+    "n_resample": 8,
+    "n_boot": 200,
+    "n_seeds": 5,
+    "n_noise": 1,
+    "n_episodes": 5
+  },
+  "role": "DIAGNOSTIC (no safety claim)",
+  "curve": [
+    {
+      "threshold": 0.05,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.1,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.15,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.2,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.25,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.3,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.35,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.4,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.45,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.5,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.55,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.6,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.65,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.7,
+      "fp_nominal": 0.2,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.75,
+      "fp_nominal": 0.4,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.8,
+      "fp_nominal": 0.6,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.85,
+      "fp_nominal": 0.6,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.9,
+      "fp_nominal": 0.6,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    },
+    {
+      "threshold": 0.95,
+      "fp_nominal": 0.6,
+      "detect_A": 0.2,
+      "detect_sigma": 0.4
+    }
+  ],
+  "ratio_percentiles": {
+    "nominal": [
+      0.28843247937795924,
+      0.7803962835914033,
+      1.0358893718158992
+    ],
+    "A_x0.5": [
+      0.399999886115842,
+      0.9999999999999533,
+      1.0000024861950194
+    ],
+    "sigma_x0.5": [
+      0.0,
+      0.9999999999959223,
+      1.0000000177229933
+    ]
+  },
+  "best_operating": {
+    "threshold": 0.05,
+    "fp_nominal": 0.2,
+    "detect_A": 0.2,
+    "detect_sigma": 0.4
+  },
+  "note": "chi2-GOF is structurally blind to amplitude mismatch (global scale-fit absorbs it); the evidence-rate statistic SEES it (nominal best-ratio median ~0.78 vs mismatch ~0.0) but is noisy at 3-4 resolve events/episode, and the sequential immediate rule saturates -> honest diagnostic, no safety claim."
+}

@@ -1,0 +1,1 @@
+stage=report device=cpu seed=0 n_ep=30

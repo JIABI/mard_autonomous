@@ -1,0 +1,60 @@
+{
+  "_config": {
+    "smoke": true,
+    "tau_B": 0.15,
+    "n_banks": 2
+  },
+  "generated_at": "2026-07-11T19:54:19",
+  "banks": {
+    "x0": {
+      "drift": 0.4,
+      "window": 5,
+      "oracle": 1.0,
+      "mrad": 0.8166666666666667,
+      "best_ol": 0.5666666666666667,
+      "best_ol_name": "mean_timed",
+      "random": 0.1,
+      "headroom": 0.43333333333333335,
+      "admitted": true,
+      "mrad_margin": {
+        "mean": 0.25,
+        "ci_lo": 0.1,
+        "ci_hi": 0.4
+      },
+      "mrad_coverage": 0.7200000000000001,
+      "mrad_capture": 0.8166666666666667,
+      "beats_all": true
+    },
+    "x3": {
+      "drift": 1.0,
+      "window": 4,
+      "oracle": 1.0,
+      "mrad": 0.6333333333333333,
+      "best_ol": 0.5,
+      "best_ol_name": "mean_timed",
+      "random": 0.08333333333333333,
+      "headroom": 0.5,
+      "admitted": true,
+      "mrad_margin": {
+        "mean": 0.13333333333333333,
+        "ci_lo": -0.016666666666666666,
+        "ci_hi": 0.3
+      },
+      "mrad_coverage": 0.7883333333333334,
+      "mrad_capture": 0.6333333333333333,
+      "beats_all": true
+    }
+  },
+  "pooled_admitted_margin": {
+    "mean": 0.19166666666666668,
+    "ci_lo": 0.08333333333333333,
+    "ci_hi": 0.3
+  },
+  "static_rejected_margin": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0
+  },
+  "never_worse": true,
+  "conditional_dominance": true
+}

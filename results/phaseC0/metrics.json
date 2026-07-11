@@ -1,0 +1,74 @@
+{
+  "A1": {
+    "quartile_ratio": 1.0193525073783423,
+    "ci": [
+      1.0083144066266558,
+      1.023408870685217
+    ]
+  },
+  "A2": {
+    "partial_spearman_G": [
+      -0.09913043478260869,
+      -0.6464347826086957,
+      0.24776086956521703
+    ],
+    "spearman_L_obs": [
+      -0.6408695652173914,
+      -0.34249999999999997,
+      0.4085434782608693
+    ],
+    "spearman_ECE": [
+      0.7095652173913043,
+      -0.3426086956521739,
+      0.411391304347826
+    ],
+    "spearman_ens_var": [
+      0.9443478260869566,
+      -0.11704347826086955,
+      0.6771739130434776
+    ]
+  },
+  "A3": {
+    "n_pairs": 12,
+    "median_delta_G": 1030.6063224120444,
+    "median_delta_regret": 0.0,
+    "frac_G_reduced": 0.25,
+    "frac_regret_reduced": 0.0
+  },
+  "A4": [
+    {
+      "backbone": "npe",
+      "cap": "small",
+      "seed": 2,
+      "calib": "recal",
+      "model_regret": 300.0,
+      "oracle_i_sub_regret": 0.0,
+      "repair_delta": 300.0
+    },
+    {
+      "backbone": "ensemble",
+      "cap": "small",
+      "seed": 2,
+      "calib": "recal",
+      "model_regret": 300.0,
+      "oracle_i_sub_regret": 0.0,
+      "repair_delta": 300.0
+    },
+    {
+      "backbone": "ensemble",
+      "cap": "small",
+      "seed": 0,
+      "calib": "raw",
+      "model_regret": 300.0,
+      "oracle_i_sub_regret": 0.0,
+      "repair_delta": 300.0
+    }
+  ],
+  "verdict": {
+    "verdict": "FAIL",
+    "reasons": [
+      "G within-band spread only 1.02x",
+      "partial rho_G (-0.10) does not dominate best prediction metric (0.94)"
+    ]
+  }
+}

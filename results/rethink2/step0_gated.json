@@ -1,0 +1,25 @@
+{
+  "oracle_primary": {
+    "id_rate": 0.75,
+    "gated_regret": 18.75
+  },
+  "oracle_full": {
+    "id_rate": 0.7666666666666667,
+    "gated_regret": 17.533333333333335
+  },
+  "random_primary": {
+    "id_rate": 0.375,
+    "gated_regret": 28.125
+  },
+  "random_full": {
+    "id_rate": 0.4666666666666667,
+    "gated_regret": 25.033333333333335
+  },
+  "dpilot_arm3_check": {
+    "arm1_id": 0.4375,
+    "arm3_id": 0.14583333333333334,
+    "arm1_gated_approx": 26.875,
+    "arm3_gated_approx": 35.625,
+    "fail_confirmed": true
+  }
+}

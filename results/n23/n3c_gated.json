@@ -1,0 +1,88 @@
+{
+  "_config": {
+    "smoke": true,
+    "tau_B": 0.15,
+    "budgets": [
+      10,
+      20,
+      40
+    ],
+    "deltas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "budget_rec": 40,
+    "delta_rec": 0.1,
+    "n_resample": 8,
+    "n_boot": 200,
+    "n3c_banks": [
+      "b0",
+      "f0"
+    ],
+    "gate_budget": 6,
+    "gate_delta": 0.1
+  },
+  "gate": "certified LCB(1-0.1) >= TAU_B=0.15",
+  "budget_rec": 6,
+  "coordinate": "manual (simulator q* belief); N1 validated OFFLINE that the discovered eta ~= q* is the correct coordinate to track",
+  "banks": {
+    "b0": {
+      "drift": 0.2,
+      "window": 8,
+      "lcb": 0.0,
+      "admitted": false,
+      "headroom_true": 0.4,
+      "margin": 0.0,
+      "oracle": 1.0,
+      "open_loop": 0.6,
+      "mrad": 1.0,
+      "gated_paired": {
+        "n_pairs": 20,
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "mcnemar_n10": 0,
+        "mcnemar_n01": 0,
+        "mcnemar_p": 1.0
+      },
+      "worse": false
+    },
+    "f0": {
+      "drift": 0.25,
+      "window": 8,
+      "lcb": 0.0,
+      "admitted": false,
+      "headroom_true": 0.3,
+      "margin": 0.0,
+      "oracle": 1.0,
+      "open_loop": 0.7,
+      "mrad": 1.0,
+      "gated_paired": {
+        "n_pairs": 20,
+        "mean_diff": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "mcnemar_n10": 0,
+        "mcnemar_n01": 0,
+        "mcnemar_p": 1.0
+      },
+      "worse": false
+    }
+  },
+  "pooled": {
+    "admitted": null,
+    "rejected": {
+      "n_pairs": 40,
+      "mean_diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "mcnemar_n10": 0,
+      "mcnemar_n01": 0,
+      "mcnemar_p": 1.0
+    },
+    "n_admitted": 0,
+    "n_rejected": 2,
+    "never_worse": true
+  }
+}

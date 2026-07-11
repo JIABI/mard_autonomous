@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/miniconda3/envs/icwm/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ubuntu/miniconda3/envs/icwm/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/PyCharmMiscProject/icwm/scripts/n4.py", line 847, in <module>
+    main()
+  File "/home/ubuntu/PyCharmMiscProject/icwm/scripts/n4.py", line 828, in main
+    elif args.stage == "report": report(sm)
+  File "/home/ubuntu/PyCharmMiscProject/icwm/scripts/n4.py", line 671, in report
+    f"T={ra['T']} frames, Q={ra['Q']}.",
+KeyError: 'T'
+[n4] stage=report smoke=False

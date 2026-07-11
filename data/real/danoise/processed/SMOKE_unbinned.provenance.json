@@ -1,0 +1,56 @@
+{
+  "parser_version": "danoise-1.0",
+  "source_dat": "data/real/danoise/smoke/SMOKE_unbinned.dat",
+  "source_excel": "data/real/danoise/smoke/SMOKE_segments.csv",
+  "doi_data": "10.5281/zenodo.14922524",
+  "doi_paper": "10.1039/D5JA00155B",
+  "license": "CC-BY 4.0",
+  "md5": "d944463bb9aefb253459126aa012da0d",
+  "parse_log": {
+    "path": "data/real/danoise/smoke/SMOKE_unbinned.dat",
+    "n_energy": 200,
+    "n_spectra": 120,
+    "e_lo": 7080.0,
+    "e_hi": 7179.5,
+    "e_step": 0.5,
+    "n_masked_points_repaired": 595
+  },
+  "e0_guess": 7116.0,
+  "norm_logs": [
+    {
+      "pre_win": [
+        7066.0,
+        7101.0
+      ],
+      "post_win": [
+        7146.0,
+        7236.0
+      ],
+      "edge_step": 0.9204659838707672,
+      "fallback": false
+    },
+    {
+      "pre_win": [
+        7066.0,
+        7101.0
+      ],
+      "post_win": [
+        7146.0,
+        7236.0
+      ],
+      "edge_step": 0.9351435257900744,
+      "fallback": false
+    }
+  ],
+  "segment_log": {
+    "source": "excel",
+    "state_col": "state",
+    "range_col": "1xBinning spectra",
+    "n": 120,
+    "counts": {
+      "charge": 60,
+      "rest": 60,
+      "discharge": 0
+    }
+  }
+}

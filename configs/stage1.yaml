@@ -1,0 +1,76 @@
+# Stage-1 falsification harness — master config.
+# Logged verbatim with every run. Phase A uses the `benchmark` section; later
+# phases (population/training/analysis) read the rest.
+
+seed: 0
+
+device:
+  prefer: auto        # auto | cuda | mps | cpu   (auto: cuda > mps > cpu)
+  float64: true       # forced to false on MPS (no float64 there)
+
+forward:
+  backend: analytic   # analytic (torch, Stage-1) | sasmodels (deferred; see README)
+  resolution: 0.05    # fractional q-resolution smearing (dq/q); 0 disables
+
+noise:
+  model: poisson_gaussian   # poisson_gaussian | gaussian | bounded
+  rel_floor: 0.02           # relative systematic floor
+
+action:
+  n_q: 64             # points per q-window
+  # C0.1 lever F — action-contrast of the degeneracy. The shell-matching
+  # contrast (solvent SLD == sld_shell ~ 1.0) is the ONE discriminating action;
+  # other contrasts are spread away so typical actions stay confusable. This
+  # raises kappa(a*) without making the classes globally more separable, curing
+  # the D2 "actions don't matter" pathology. Verified by V1c (kappa_max/median).
+  contrasts: [1.0, 3.0, 4.5, 6.3]   # 1.0 matches the tightened shell-SLD band
+  counts: [30.0, 300.0]              # short (noisy) vs long (discriminating)
+  windows:                           # (q_lo, q_hi)
+    - [0.003, 0.03]                  # low-q Guinier (confusable)
+    - [0.01, 0.12]                   # mid-q form-factor oscillations
+    - [0.05, 0.4]                    # high-q internal structure (shell)
+
+belief:
+  # Empirically, 2500/class with decay 0.70 clears Gate B; larger pools are
+  # non-monotone (distractor cross-class candidates can win the witness).
+  # A proper SMC / particle resample would push higher — flagged as future work.
+  n_per_class: 2500   # candidate pool per model class (§6 coarsen knob) -> 5000 total
+  decay: 0.70         # exponential forgetting on accumulated chi2 (nonstationary safeguard)
+
+oracle:
+  tau_n_sigma: 3.0    # consistent set: chi^2 <= min chi^2 + max(delta, n_sigma^2 * P)
+  min_consistent: 40  # relax tau until at least this many candidates are inside
+
+controller:
+  rho_stop: 0.0       # declare identification when rho <= rho_stop; 0 disables
+
+dynamics:
+  # C0.1 F2 task-difficulty tuning. A+B (H=36,B=8000) made the task
+  # brute-forceable (V1b separation -> 0: random matched oracle). The F2 sweep
+  # showed separation comes from SCARCITY: at H=20, tightening B from 3000->2000
+  # moved oracle-random separation +0.12 -> +0.37 while holding oracle ~0.79.
+  # A tight budget punishes random's wasted measurements; oracle's deliberate
+  # choice of the (lever-F) discriminating action still identifies.
+  horizon: 20         # H
+  min_dwell: 4        # A2: states persist >= this many steps
+  # F2 sweep #2: budget scarcity is the dominant V1b lever (grid dilution to 8
+  # contrasts HURT — it weakens the oracle's kappa signal too). At H=20, 4c grid:
+  # B=2000 -> sep +0.33; B=1500 -> oracle 0.83, random 0.30, sep +0.53.
+  budget: 1500.0      # total action-cost budget B  (scarcity drives V1b)
+
+# Phase-A timing: sizes used only to EXTRAPOLATE full-run cost.
+benchmark:
+  forward_batch: 1000     # candidate batch for one forward eval timing
+  n_forward_reps: 20
+  n_interface_reps: 5
+  rollout_horizon: 24
+  n_rollout_reps: 3
+  # planned full run, for extrapolation:
+  planned_models: 120     # population size (seeds x capacity x reg x objective x head)
+  planned_seed_ic_pairs: 40   # (seed, initial-condition) pairs for oracle rollouts
+
+# Pre-registered go/no-go thresholds (read in Phase D; surfaced here per §7).
+gonogo:
+  c1_auc_G_min: 0.75
+  c1_auc_obs_max: 0.60
+  c3_ratio_min: 2.0

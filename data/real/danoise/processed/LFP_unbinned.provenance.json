@@ -1,0 +1,56 @@
+{
+  "parser_version": "danoise-1.0",
+  "source_dat": "data/real/danoise/01_XANES/LFP/LFP_raw_0-Binning_01-194.dat",
+  "source_excel": "data/real/danoise/LFP-spectra-assignment.xlsx",
+  "doi_data": "10.5281/zenodo.14922524",
+  "doi_paper": "10.1039/D5JA00155B",
+  "license": "CC-BY 4.0",
+  "md5": "d944463bb9aefb253459126aa012da0d",
+  "parse_log": {
+    "path": "data/real/danoise/01_XANES/LFP/LFP_raw_0-Binning_01-194.dat",
+    "n_energy": 2005,
+    "n_spectra": 194,
+    "e_lo": 6404.221,
+    "e_hi": 8408.221,
+    "e_step": 1.0,
+    "n_masked_points_repaired": 23456
+  },
+  "e0_guess": 7126.221,
+  "norm_logs": [
+    {
+      "pre_win": [
+        7076.221,
+        7111.221
+      ],
+      "post_win": [
+        7156.221,
+        7246.221
+      ],
+      "edge_step": 1.1861222902310091,
+      "fallback": false
+    },
+    {
+      "pre_win": [
+        7076.221,
+        7111.221
+      ],
+      "post_win": [
+        7156.221,
+        7246.221
+      ],
+      "edge_step": 1.1893314222010094,
+      "fallback": false
+    }
+  ],
+  "segment_log": {
+    "source": "excel",
+    "state_col": "Unnamed: 0",
+    "range_col": "1xBinning spectra",
+    "n": 194,
+    "counts": {
+      "charge": 107,
+      "rest": 48,
+      "discharge": 39
+    }
+  }
+}

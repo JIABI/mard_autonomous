@@ -1,0 +1,29 @@
+{
+  "_config": {
+    "smoke": true,
+    "tau_B": 0.15
+  },
+  "generated_at": "2026-07-08T15:49:02",
+  "rows": [
+    {
+      "variant": "xrd_transient",
+      "oracle": 1.0,
+      "best_open_loop": 0.45,
+      "mrad": 0.675,
+      "headroom": 0.55,
+      "stage_b": "NON_SUBSTITUTABLE",
+      "final": "ADMITTED"
+    },
+    {
+      "variant": "xrd_static",
+      "oracle": 1.0,
+      "best_open_loop": 1.0,
+      "mrad": 1.0,
+      "headroom": 0.0,
+      "stage_b": "SUBSTITUTABLE",
+      "final": "REJECTED_STAGE_B:substitutable"
+    }
+  ],
+  "transient_admitted": true,
+  "static_rejected": true
+}

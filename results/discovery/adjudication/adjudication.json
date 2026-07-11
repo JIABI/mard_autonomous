@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-07-07T18:48:23",
+  "device": "cpu",
+  "n_twins": 400,
+  "twin_stats": {
+    "tries": 24576,
+    "rounds": 3,
+    "accepted": 400,
+    "survey_pass_rate": 0.021280924479166668,
+    "resolve_pass_rate": 0.9961344401041666
+  },
+  "R_range": [
+    25.03158089455461,
+    54.88983225213449
+  ],
+  "ffmin_range": [
+    0.08186231977098574,
+    0.17950959705375616
+  ],
+  "action_grid_q_hi": 0.2,
+  "frac_ffmin_on_grid": 1.0,
+  "corr_ridge_ffmin": 0.9940919089093277,
+  "corr_ridge_ffmin_ongrid": 0.9940919089093277,
+  "corr_ridge_invR": 0.9940919089093277,
+  "corr_eta_Rbar": -0.9806277306945503,
+  "discovery_d1_features": [
+    "q_centroid_plus"
+  ],
+  "descriptor_corr_with_ridge": {
+    "q_centroid_plus": 0.9940142241152361,
+    "q_centroid_absdiff": 0.9933457734178222,
+    "Rg_mean": -0.9931320460206893,
+    "q_centroid_diff2": 0.9931058264660515,
+    "Rg_minus": -0.9931002675486411,
+    "Rg_plus": -0.9930400705483153,
+    "spectral_width_absdiff": 0.9573044141165911,
+    "log_diff_energy": -0.9199507648510211,
+    "Rg_diff": 0.026106548512665466,
+    "q_peak_absdiff": null,
+    "q_peak_plus": null
+  },
+  "mobility": 4.549805975681489,
+  "chosen_d": 1,
+  "verdict": "MISDESIGN_ffmin_ridge",
+  "wall_s": 2.5223312920425087
+}

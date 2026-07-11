@@ -1,0 +1,12 @@
+{
+  "_config": {
+    "smoke": false,
+    "tau_B": 0.15
+  },
+  "generated_at": "2026-07-08T15:49:04",
+  "samples": [
+    "LFP_unbinned",
+    "LFP_3xBin",
+    "FMT_3xBin"
+  ]
+}

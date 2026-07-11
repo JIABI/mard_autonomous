@@ -1,0 +1,2 @@
+[n4] stage=real-replay smoke=False
+[real-replay] LFP_3xBin: mrad_cov=0.97 best_ol=best_fixed margin_ci=[+0.02,+0.53] dominates=True

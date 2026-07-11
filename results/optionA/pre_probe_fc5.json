@@ -1,0 +1,24 @@
+{
+  "oracle": {
+    "id": 0.9,
+    "regret": 13.95
+  },
+  "best_constant": {
+    "id": 0.075,
+    "qc": 0.032999999999999995
+  },
+  "best_2switch": {
+    "id": 0.0
+  },
+  "survey_park": {
+    "id": 0.0
+  },
+  "first_obs": {
+    "id": 0.0
+  },
+  "random": {
+    "id": 0.0
+  },
+  "gap": 0.8250000000000001,
+  "verdict": "PASS"
+}

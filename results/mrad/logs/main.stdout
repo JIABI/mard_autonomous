@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/bella/Downloads/icwm/scripts/mrad_experiment.py", line 718, in <module>
+    main()
+  File "/Users/bella/Downloads/icwm/scripts/mrad_experiment.py", line 714, in main
+    STAGES[args.stage](args)
+  File "/Users/bella/Downloads/icwm/scripts/mrad_experiment.py", line 482, in stage_main
+    arms = _build_arms(cfg, bcfg, args.seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bella/Downloads/icwm/scripts/mrad_experiment.py", line 391, in _build_arms
+    learned = _get_learned_arms(seed_bias)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bella/Downloads/icwm/scripts/mrad_experiment.py", line 435, in _get_learned_arms
+    torch.save([m.state_dict() for m in head_models], head_pt)
+  File "/Users/bella/anaconda3/lib/python3.11/site-packages/torch/serialization.py", line 849, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bella/anaconda3/lib/python3.11/site-packages/torch/serialization.py", line 716, in _open_zipfile_writer
+    return container(name_or_buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bella/anaconda3/lib/python3.11/site-packages/torch/serialization.py", line 687, in __init__
+    super().__init__(torch._C.PyTorchFileWriter(self.name))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Parent directory results/mrad/learned does not exist.
+[main] 30 held-out eps x 3 noise seeds
+[main] training learned arms inline (R3-style, ~2 min)...

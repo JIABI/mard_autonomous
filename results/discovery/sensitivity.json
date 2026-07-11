@@ -1,0 +1,128 @@
+{
+  "rows": [
+    {
+      "tau_survey_mul": 0.5,
+      "tau_resolve_mul": 0.5,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 0.998046875,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 0.5,
+      "tau_resolve_mul": 1.0,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 0.998046875,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 0.5,
+      "tau_resolve_mul": 1.5,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 0.998046875,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 1.0,
+      "tau_resolve_mul": 0.5,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 1.0,
+      "tau_resolve_mul": 1.0,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 1.0,
+      "tau_resolve_mul": 1.5,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 1.5,
+      "tau_resolve_mul": 0.5,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 1.5,
+      "tau_resolve_mul": 1.0,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    },
+    {
+      "tau_survey_mul": 1.5,
+      "tau_resolve_mul": 1.5,
+      "n_twins": 30,
+      "admission": "ADMITTED_mobile_ridge",
+      "accept_rate": 0.05859375,
+      "survey_pass_rate": 1.0,
+      "resolve_pass_rate": 1.0,
+      "suff_d1": 0.993961984760823,
+      "corr": 0.9895918451059987
+    }
+  ],
+  "base": {
+    "tau_survey": 3.0,
+    "tau_resolve": 100.0
+  },
+  "binding_diagnostic": {
+    "chi2_survey_pct": {
+      "10": 0.166547976546103,
+      "50": 0.6712516267504114,
+      "90": 0.9208629758409208
+    },
+    "maxDelta_pct": {
+      "10": 864.5106006147656,
+      "50": 948.5270201100261,
+      "90": 1006.2688878076034
+    },
+    "tau_survey_range": [
+      1.5,
+      4.5
+    ],
+    "tau_resolve_range": [
+      50.0,
+      150.0
+    ],
+    "note": "Rows identical across tau_resolve because maxDelta p50 >> tau_resolve*1.5 and chi2_survey p50 << tau_survey*0.5: within +/-50% NO pair changes class, so the accepted set (and suff/corr) is invariant. This is robustness, not a bug; tau_resolve begins to bind near maxDelta p50."
+  }
+}

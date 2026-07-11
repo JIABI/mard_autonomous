@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-07-11T19:54:01",
+  "_config": {
+    "smoke": true,
+    "tau_B": 0.15,
+    "budgets": [
+      10,
+      20,
+      40
+    ],
+    "deltas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "budget_rec": 40,
+    "delta_rec": 0.1,
+    "n_resample": 8,
+    "n_boot": 200,
+    "n_banks": 3,
+    "bank_names": [
+      "B00",
+      "B01",
+      "B02"
+    ],
+    "pool_size": 6,
+    "eval_size": 4
+  },
+  "tau_B": 0.15,
+  "pos_thresh": 0.15,
+  "n_banks": 3,
+  "wall_s": 3.9400143750099232,
+  "banks": {
+    "B00": {
+      "drift": 0.1,
+      "window": 10,
+      "tuned_ol": [
+        0.043,
+        6
+      ],
+      "headroom_true": 0.0,
+      "best_ol_eval": "mean_timed_tuned",
+      "means_eval": {
+        "oracle": 1.0,
+        "mean_timed": 1.0,
+        "survey_park": 1.0
+      },
+      "n_eval": 4,
+      "positive": false,
+      "pool_headroom": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "best_ol_pool": "survey_park",
+      "means_pool": {
+        "oracle": 1.0,
+        "mean_timed": 0.8333333333333334,
+        "survey_park": 1.0
+      },
+      "n_pool": 6
+    },
+    "B01": {
+      "drift": 0.7,
+      "window": 3,
+      "tuned_ol": [
+        0.013,
+        6
+      ],
+      "headroom_true": 0.5,
+      "best_ol_eval": "mean_timed_tuned",
+      "means_eval": {
+        "oracle": 1.0,
+        "mean_timed": 0.5,
+        "survey_park": 0.25
+      },
+      "n_eval": 4,
+      "positive": true,
+      "pool_headroom": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "best_ol_pool": "survey_park",
+      "means_pool": {
+        "oracle": 0.6666666666666666,
+        "mean_timed": 0.0,
+        "survey_park": 0.3333333333333333
+      },
+      "n_pool": 6
+    },
+    "B02": {
+      "drift": 0.9,
+      "window": 4,
+      "tuned_ol": [
+        0.043,
+        6
+      ],
+      "headroom_true": 0.75,
+      "best_ol_eval": "survey_park",
+      "means_eval": {
+        "oracle": 1.0,
+        "mean_timed": 0.0,
+        "survey_park": 0.25
+      },
+      "n_eval": 4,
+      "positive": true,
+      "pool_headroom": [
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "best_ol_pool": "mean_timed_tuned",
+      "means_pool": {
+        "oracle": 1.0,
+        "mean_timed": 0.3333333333333333,
+        "survey_park": 0.16666666666666666
+      },
+      "n_pool": 6
+    }
+  }
+}

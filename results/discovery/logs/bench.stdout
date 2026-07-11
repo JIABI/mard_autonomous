@@ -1,0 +1,8 @@
+[discovery_run] stage=bench device=cuda batch_pairs=8192 seed=0
+[bench] device=cuda dtype=torch.float64 batch_pairs=8192
+[bench] contrast_matching          round=   83.4 ms accept≈0.0060 est_assay≈0.9s
+[bench] fixed_peak_distractor      round=   31.0 ms accept≈1.0000 est_assay≈0.0s
+[bench] hidden_qstar_accumulation  round=   30.4 ms accept≈1.0000 est_assay≈0.0s
+[bench] distractor_ffmin           round=   24.3 ms accept≈0.0176 est_assay≈0.1s
+[bench] dose_limited_transient     round=   31.0 ms accept≈1.0000 est_assay≈0.0s
+[bench] EXTRAPOLATED `all` (Stage A) ≈ 1s (0.0 min) on cuda; Stage B + sens add ~1-2 min.

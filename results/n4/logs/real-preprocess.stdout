@@ -1,0 +1,7 @@
+[n4] stage=real-preprocess smoke=False
+[parse] LFP_raw_0-Binning_01-194.dat: 194 spectra x 2005 energy pts [6404.2,8408.2] eV
+[real-preprocess] LFP_unbinned: T=194 E0=[7124.5,7128.7] labels={'charge': 107, 'rest': 48, 'discharge': 39}
+[parse] LFP_3xBin_01-65.dat: 65 spectra x 1882 energy pts [6404.2,8286.2] eV
+[real-preprocess] LFP_3xBin: T=65 E0=[7124.6,7128.4] labels={'charge': 36, 'rest': 16, 'discharge': 13}
+[parse] FMT-3xBinning_001-0025.dat: 25 spectra x 1654 energy pts [5796.9,7449.9] eV
+[real-preprocess] FMT_3xBin: T=25 E0=[7201.1,7239.2] labels={'charge': 4, 'rest': 21, 'discharge': 0}

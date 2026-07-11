@@ -1,0 +1,18 @@
+[R3] generating oracle + exploration traces...
+[R3] 150 traces (6s)
+[R3] training 5-member ensemble...
+[R3] DAgger round...
+[R3] evaluating (held-out seeds 200..229 x3 noise)...
+[R3] amortized-posterior arm...
+
+=== R3 RESULTS (held-out) ===
+  head+sigma   : id=0.64 regret=19.6
+  oracle       : id=0.97
+  mean-timed   : id=0.80
+  best constant: id=0.14
+  random       : id=0.03
+  amortized    : id=0.67
+  head-meantimed paired diff = -0.16 [-0.28,-0.03] (CI-disjoint>0: False)
+  adaptivity: corr(center,q*)=+0.14 diversity=4 scan_time_std=4.6 scans_in_window=0.89 -> adaptive=False
+  === R3 VERDICT: FAIL ===
+[R3] wall=130s
