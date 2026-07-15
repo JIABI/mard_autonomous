@@ -1,15 +1,7 @@
-# Stage-1 falsification harness — pinned deps.
-# torch is CUDA-capable; install the CUDA build on the A100 host (see README).
-numpy>=1.26,<2.2
-scipy>=1.11
-pandas>=2.1
-openpyxl>=3.1      # required: N4b DANOISE reads .xlsx spectra-assignment sheets
-pyarrow>=15
-matplotlib>=3.8
-scikit-learn>=1.4
-pyyaml>=6.0
-tqdm>=4.66
-joblib>=1.3
-torch>=2.2
-# Optional CPU physics cross-check (not on the hot path). Uncomment to enable:
-# sasmodels>=1.0
+numpy>=1.26,<2.3
+scipy>=1.11,<2
+pandas>=2.1,<3
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4
+pyyaml>=6.0,<7
+pytest>=8,<9

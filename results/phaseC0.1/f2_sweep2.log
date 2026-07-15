@@ -1,8 +1,0 @@
-H=20 dwell=4 decay=0.7 npc=1000
- grid      B  |A| | oracle random    sep
-   4c   1500   24 |   0.83   0.30  +0.53  <== V1a&b
-   4c   2000   24 |   0.83   0.50  +0.33  <== V1a&b
-   8c   1500   48 |   0.77   0.43  +0.33
-   8c   2000   48 |   0.73   0.57  +0.17
-
-BEST V1a&b cell: contrasts=4c B=1500 oracle=0.83 sep=+0.53

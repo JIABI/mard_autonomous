@@ -1,2 +1,0 @@
-[n4] stage=fcheck smoke=True
-[fcheck] twin_family=1.00 ridge_corr=0.999 passed=True

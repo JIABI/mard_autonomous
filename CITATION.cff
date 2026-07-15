@@ -1,25 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper and this repository."
-title: "Auto-MRAD: discovery, admission, certification and tracking of decision-sufficient landmarks for adaptive scattering measurement"
+title: "mrad: discovery, admission, certification and tracking of decision-sufficient landmarks for adaptive scattering measurement"
 authors:
-  - family-names: "idcoh authors"
+  - name: "mrad authors"
 version: 1.0.0
-date-released: 2026-07-08
 license: MIT
-repository-code: "https://github.com/OWNER/idcoh"
+repository-code: "https://github.com/OWNER/mrad"
 references:
   - type: data
     title: "DANOISE operando XAS dataset"
     doi: "10.5281/zenodo.14922524"
     license: CC-BY-4.0
-    notes: "Auto-downloaded and md5-verified by the N4b pipeline; not redistributed here."
   - type: article
     title: "DANOISE (originating paper for the dataset)"
     doi: "10.1039/D5JA00155B"
-preferred-citation:
-  type: article
-  title: "PLACEHOLDER — paper title"
-  authors:
-    - family-names: "PLACEHOLDER"
-  year: 2026
-  doi: "PLACEHOLDER"

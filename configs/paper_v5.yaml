@@ -1,0 +1,211 @@
+# Every numeric choice affecting generated ledgers is declared here.  Frozen
+# manuscript values are intentionally absent: they belong in reconciliation
+# tests, never in the generator.
+release:
+  name: MRAD paper reproduction
+  generator_version: v5.2_SCIENTIFIC_RECONSTRUCTION
+  default_mode: paper_v5_2_complete
+  master_seed: 20260715
+  action_normalization: L2_three_coordinate
+  J_normalization: weighted_mean_unit_interval
+
+experiment:
+  decision_times: [1, 2, 3]
+  coordinates: [c1, c2, c3]
+  lambda_weights: [0.34, 0.33, 0.33]
+  projection_episodes: 5
+  evaluation_seeds: 8
+  evaluation_episodes: 96
+  deployment_episodes: 10
+  future_episodes: 96
+
+cohorts:
+  earlier_validation:
+    Immobile: 13
+    Mobile substitutable: 12
+    Boundary: 10
+    Mobile non-substitutable: 25
+  challenge:
+    Immobile: 5
+    Mobile substitutable: 5
+    Boundary: 4
+    Mobile non-substitutable: 10
+  confirmatory:
+    Immobile: 21
+    Mobile substitutable: 21
+    Boundary: 18
+    Mobile non-substitutable: 40
+  future:
+    Immobile: 25
+    Mobile substitutable: 25
+    Boundary: 25
+    Mobile non-substitutable: 25
+
+development:
+  total_banks: 28
+  class_counts:
+    Immobile: 0
+    Mobile substitutable: 0
+    Boundary: 3
+    Mobile non-substitutable: 25
+  expected_verdict_by_class:
+    Immobile: REJECT
+    Mobile substitutable: REJECT
+    Boundary: BAND
+    Mobile non-substitutable: ADMIT
+
+class_parameters:
+  Immobile:
+    base_scale: 0.22
+    velocity_scale: 0.0
+    innovation_scale: 0.0
+    persistence: 0.0
+    observation_noise: 0.035
+    opportunity_mean: 0.48
+    capture_mean: 0.48
+    heterogeneity: 0.025
+    gate_opportunity_scale: 0.20
+    gate_capture_scale: 0.20
+  Mobile substitutable:
+    base_scale: 0.22
+    velocity_scale: 0.10
+    innovation_scale: 0.0
+    persistence: 0.0
+    observation_noise: 0.035
+    opportunity_mean: 0.52
+    capture_mean: 0.50
+    heterogeneity: 0.025
+    gate_opportunity_scale: 0.20
+    gate_capture_scale: 0.20
+  Boundary:
+    base_scale: 0.22
+    velocity_scale: 0.08
+    innovation_scale: 0.32
+    persistence: 0.78
+    observation_noise: 0.055
+    opportunity_mean: 0.76
+    capture_mean: 0.51
+    heterogeneity: 0.025
+    gate_opportunity_scale: 0.82
+    gate_capture_scale: 0.30
+  Mobile non-substitutable:
+    base_scale: 0.22
+    velocity_scale: 0.08
+    innovation_scale: 0.30
+    persistence: 0.84
+    observation_noise: 0.045
+    opportunity_mean: 0.82
+    capture_mean: 0.80
+    heterogeneity: 0.025
+    gate_opportunity_scale: 0.85
+    gate_capture_scale: 0.82
+
+instruments:
+  Inst_A:
+    jacobians:
+      - [[1.00, 0.16, 0.02], [0.10, 0.92, 0.12], [0.03, 0.14, 0.80]]
+      - [[0.92, 0.20, 0.04], [0.08, 1.03, 0.16], [0.05, 0.10, 0.86]]
+      - [[0.86, 0.10, 0.08], [0.13, 0.96, 0.10], [0.08, 0.16, 0.92]]
+    noise_sd: [0.80, 0.86, 0.92]
+    stage_a_weight: 1.0
+    success_shift: 0.0
+  Inst_B:
+    jacobians:
+      - [[0.86, 0.22, 0.06], [0.16, 0.79, 0.18], [0.05, 0.19, 0.69]]
+      - [[0.78, 0.25, 0.08], [0.12, 0.86, 0.20], [0.07, 0.15, 0.75]]
+      - [[0.72, 0.17, 0.11], [0.18, 0.80, 0.16], [0.10, 0.21, 0.78]]
+    noise_sd: [0.92, 0.98, 1.04]
+    stage_a_weight: 0.88
+    success_shift: -0.08
+
+drift_scenarios:
+  "None":
+    innovation_multiplier: 1.0
+    observation_noise_multiplier: 1.0
+    opportunity_shift: 0.0
+    capture_shift: 0.0
+    success_shift: 0.0
+  Macro_Shift:
+    innovation_multiplier: 1.25
+    observation_noise_multiplier: 1.35
+    opportunity_shift: -0.08
+    capture_shift: -0.10
+    success_shift: -0.18
+
+projection:
+  training_episodes: 64
+  ridge_alpha: 0.02
+
+curvature:
+  saturation: 0.22
+  regularization: 0.000001
+
+certificate:
+  alpha_grid: [0.005, 0.01, 0.025, 0.05, 0.1, 0.2]
+  effective_sample_size: 64
+  radius_scale: 0.35
+  eta_fraction: 0.08
+  eta_floor: 0.0005
+  canonical_error_scale: 0.018
+  max_conditioning_draws: 100000
+
+canonical:
+  initial_budget: 100
+  replacement_cost: 5
+  base_shape: 2.0
+  base_scale: 0.08
+  slack_min: 0.001
+  slack_max: 0.02
+
+gate:
+  stage_a_threshold: 0.20
+  paired_lcb_threshold: 0.02
+  baseline_success: 0.55
+  common_random_fraction: 0.72
+  probe_episodes_opportunity: 256
+  probe_episodes_capture: 256
+  high_budget_episodes_per_seed: 2048
+  high_budget_seeds: 8
+
+policies:
+  names:
+    - privileged_reference
+    - MRAD_ungated
+    - MRAD_gated
+    - nonmyopic_sequential
+    - full_latent_PF
+    - flexible_one_look
+    - myopic_EIG
+    - frozen_fallback
+    - random_acquisition
+  action_bounds: [[-1.2, 1.2], [-1.2, 1.2], [-1.2, 1.2]]
+  nonmyopic_history_weight: 0.58
+  particle_count: 256
+  pf_history_weight: 0.68
+  myopic_step: 0.12
+  loss_temperature: 0.72
+  success_intercept: -2.35
+  success_slope: 4.45
+  deployment_budget: 50
+  cost_per_decision: 5
+  shadow_reference_score: 0.65
+
+transport:
+  calibration_version: identity_v5_2
+  g_calibration_id: identity_cal_01
+  g_model_id: identity
+  g_fit_split: nuisance
+  g_derivative_method: analytic_identity
+  g_prime_units: Rate_Gain_per_Normalized_J
+  g_prime_lower: 1.0
+  g_prime_upper: 1.0
+  nonridge_residual_sd: 0.004
+  clock_residual_sd: 0.004
+
+prospective:
+  instrument: Inst_B
+  drift_scenario: Macro_Shift
+
+output:
+  float_precision: 12
+  canonical_sort: true
