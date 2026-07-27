@@ -1,0 +1,23 @@
+{
+  "batch_means_role": "the batch-means variance ratio (~1.006) is a REPLICATE-CORRELATION DIAGNOSTIC; it does NOT mathematically prove the finite library represents the continuous population.",
+  "campaign_score_information_role": {
+    "definition": "mean greedy net-value delta of the frozen global-model policy vs the deployed K0 over 200 synthetic banks, computed with POTENTIAL OUTCOMES (counterfactual success/net-value).",
+    "deployment_isomorphism": "the policy sees only the survey signal + the frozen global model; the latent need and potential outcomes are evaluation-only and never enter the decision.",
+    "endpoint_type": "SIMULATION_EVALUATION_DIAGNOSTIC_ENDPOINT",
+    "must_not_be_overstated_as": "a physically deployed, field-validated, real-time observable at a real facility.",
+    "not_a_deployed_field_measurement": true,
+    "not_a_real_time_observable": true,
+    "scorer_equivalence_to_frozen": {
+      "equivalent": true,
+      "frozen_score_source_sha256": "3ae915e2a68c12feb2625cefbc6c38e6420311d5bfcb443bc83dd062df1424d9",
+      "max_abs_diff": 0.0,
+      "n_checks": 200
+    }
+  },
+  "created_utc": "2026-07-25T15:49:14Z",
+  "design_certification_role": "the certification outer-replicate exact-CP assurance is a DESIGN guarantee under the frozen independent empirical fixture library and registered RNG; it is not a formal experimental result.",
+  "does_not_change_frozen_statistical_design": true,
+  "formal_validation_requirement": "the formal D6 independent validation MUST draw FRESH fixtures from the registered continuous mechanism population; it may not reuse the certification library.",
+  "primary_cp_unit": "the formal primary Clopper-Pearson n is the number of INDEPENDENT distinct fixtures; it does not depend on any certification-library reuse.",
+  "schema": "OPAL_FRONTIER_G3_D6_CERTIFICATION_SCOPE_NOTE_V1"
+}

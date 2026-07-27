@@ -1,0 +1,43 @@
+{
+  "schema": "OPAL_HTE_EXACT_CONFIG_V1",
+  "protocol_status": "DRAFT_DATASET_SPECIFIC_VALUES_REQUIRED",
+  "run_role": "OFFLINE_EXACT_COUNTERFACTUAL_MEASURED_HTE",
+  "external_evaluation_authorized": false,
+  "synthetic_fixture": false,
+  "source_id": null,
+  "source_snapshot_commit_or_doi": null,
+  "dataset_specific_protocol_path": null,
+  "dataset_specific_protocol_sha256": null,
+  "power_report_path": null,
+  "power_report_sha256": null,
+  "registered_actions": null,
+  "action_bundle_registry_sha256": null,
+  "outcome_orientation": "higher_is_better",
+  "outcome_bounds": null,
+  "truth_strata": {
+    "g0": null,
+    "g1": null,
+    "ambiguous_is_descriptive_only": true
+  },
+  "costs": {
+    "information_cost_per_unit": null,
+    "action_cost_source": null
+  },
+  "policy": {
+    "policy_id": "HTE_SAFE_VALUE_V1",
+    "ridge_alpha": null,
+    "tau_grid": null,
+    "null_false_activation_target": null,
+    "risk_alpha": null,
+    "same_score_different_thresholds_only": true,
+    "fallback_action_when_no_threshold_eligible": "DEVELOPMENT_SELECTED_FIXED_ACTION"
+  },
+  "formal_gate": {
+    "requires_compatibility_audit_pass": true,
+    "requires_family_level_disjoint_split": true,
+    "requires_complete_measured_action_coverage": true,
+    "requires_dataset_specific_design_freeze": true,
+    "requires_power_and_assurance_report": true,
+    "requires_locked_evaluation_outcomes_unseen_during_mapping": true
+  }
+}

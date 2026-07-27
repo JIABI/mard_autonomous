@@ -1,0 +1,67 @@
+{
+  "conditional_estimand": "F ~ P_F(. | regime, oracle_fixed_K==1); C ~ fresh campaign randomness; D(F,C;tau)=1{diagnostic_score>tau}. NULL risk = P{D=1 | F in NULL}; sensitivity = P{D=1 | F in POSITIVE}.",
+  "continuous_axes": {
+    "common_success_shift": {
+      "dist": "uniform",
+      "high": 0.05,
+      "interpretation": "K-invariant batch difficulty shift",
+      "low": -0.05,
+      "unit": "probability"
+    },
+    "over_penalty": {
+      "dist": "uniform",
+      "high": 0.3,
+      "interpretation": "over-provision waste per level",
+      "low": 0.05,
+      "unit": "prob/level"
+    },
+    "p_match": {
+      "dist": "uniform",
+      "high": 0.92,
+      "interpretation": "matched-capacity base success",
+      "low": 0.7,
+      "unit": "probability"
+    },
+    "routing_cost_multiplier": {
+      "dist": "uniform",
+      "high": 1.2,
+      "interpretation": "facility routing-cost multiplier",
+      "low": 0.8,
+      "unit": "dimensionless"
+    },
+    "signal_p": {
+      "dist": "uniform",
+      "high": 0.97,
+      "interpretation": "survey separability of latent demand",
+      "low": 0.34,
+      "unit": "diagonal accuracy"
+    },
+    "under_penalty": {
+      "dist": "uniform",
+      "high": 0.3,
+      "interpretation": "under-provision loss per level",
+      "low": 0.05,
+      "unit": "prob/level"
+    }
+  },
+  "created_utc": "2026-07-25T05:13:32Z",
+  "independence_audit": {
+    "D5B_fixture_ids_absent": true,
+    "continuous_axis_values_not_rounded_to_old_grid": true,
+    "d6_ids_overlapping_D5B": 0,
+    "no_D5_D5B_lattice_point": true,
+    "on_exact_lattice_axis_values": 0,
+    "rounded_to_grid": 0,
+    "samples_checked": 8000
+  },
+  "need_distribution": {
+    "dist": "Dirichlet(alpha=[2,2,2]) on the 3-capacity simplex",
+    "interpretation": "continuous capacity-demand mix (AXIS-R)",
+    "unit": "categorical distribution"
+  },
+  "population_id": "CONTINUOUS_MECHANISM_POPULATION_V1",
+  "primary_unit": "distinct continuous fixture with ONE fresh campaign (M_primary=1)",
+  "sampler": "sample_population_exact returns EXACTLY n distinct fixtures (unique parameter hashes) or raises D6_CONTINUOUS_<regime>_POPULATION_SAMPLING_NOT_FEASIBLE; vectorised oracle verified to reproduce the frozen scalar classification exactly.",
+  "schema": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1_CONTINUOUS_POPULATION_REGISTRY",
+  "structural_independence_from_D5B_lattice": "the discrete D5/D5B lattice has Lebesgue measure 0 under the continuous sampling distribution; no continuous draw equals a lattice point almost surely (audited)."
+}

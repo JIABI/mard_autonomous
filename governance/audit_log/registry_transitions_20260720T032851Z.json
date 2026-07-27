@@ -1,0 +1,51 @@
+[
+  {
+    "source_id": "DS01",
+    "old_status": "BLOCKED_PENDING_PIN",
+    "new_status": "PASS",
+    "evidence": "pinned; license present and in allowlist",
+    "utc": "2026-07-20T03:28:51.137428+00:00"
+  },
+  {
+    "source_id": "DS03",
+    "old_status": "BLOCKED_PENDING_PIN_AND_COMPATIBILITY",
+    "new_status": "PASS",
+    "evidence": "pinned; license present and in allowlist",
+    "utc": "2026-07-20T03:28:51.137435+00:00"
+  },
+  {
+    "source_id": "DS04",
+    "old_status": "BLOCKED_PENDING_PIN",
+    "new_status": "PASS",
+    "evidence": "pinned; license present and in allowlist",
+    "utc": "2026-07-20T03:28:51.137437+00:00"
+  },
+  {
+    "source_id": "DS05",
+    "old_status": "BLOCKED_PENDING_SNAPSHOT",
+    "new_status": "PASS_CITE_ONLY",
+    "evidence": "facility snapshot hashed",
+    "utc": "2026-07-20T03:28:51.137439+00:00"
+  },
+  {
+    "source_id": "DS06",
+    "old_status": "BLOCKED_PENDING_SNAPSHOT",
+    "new_status": "PASS_CITE_ONLY",
+    "evidence": "facility snapshot hashed",
+    "utc": "2026-07-20T03:28:51.137441+00:00"
+  },
+  {
+    "source_id": "DS07",
+    "old_status": "BLOCKED_PENDING_SNAPSHOT",
+    "new_status": "PASS_CITE_ONLY",
+    "evidence": "facility snapshot hashed",
+    "utc": "2026-07-20T03:28:51.137442+00:00"
+  },
+  {
+    "source_id": "DS08",
+    "old_status": "BLOCKED_PENDING_SNAPSHOT",
+    "new_status": "PASS_CITE_ONLY",
+    "evidence": "facility snapshot hashed",
+    "utc": "2026-07-20T03:28:51.137446+00:00"
+  }
+]

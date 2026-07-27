@@ -1,0 +1,49 @@
+{
+  "authoritative_interpretation": {
+    "diagnostic_tau": "(1-alpha_rate)=0.99 percentile of NULL-calibration greedy statistic",
+    "fixed_K": "SINGLE GLOBAL argmax_K V_cal(K) on pooled calibration; applied to all validation fixtures",
+    "lambda_safe": "SINGLE GLOBAL cohort-safe lambda on NULL calibration fixtures only",
+    "note": "config/protocol are authoritative; any fixture-specific K_base wording in design-stage comments is NOT adopted",
+    "weak_stratum": "NOT_SAMPLED_IN_V3_PRIMARY_BUDGET"
+  },
+  "binding_pools": {
+    "NULL": 180,
+    "POSITIVE": 1176
+  },
+  "checks": {
+    "2_1_global_fixed_K": true,
+    "2_2_global_lambda_safe_null_cal": true,
+    "2_3_tau_null_cal_percentile": true,
+    "2_4_binding_pool": true,
+    "2_5_weak_not_sampled": true,
+    "2_6_numeric_agreement": true,
+    "doc_conflicts_detected_and_reported": true,
+    "estimand_generalization": true,
+    "freeze_binds_config": true,
+    "ready_status": true
+  },
+  "config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+  "conflicts": [],
+  "documentation_conflicts": [
+    {
+      "classification": "DOCUMENTATION_INCONSISTENCY",
+      "executed_value": 0.99,
+      "future_requirement": "protocol amendment to 99th percentile before lock-validation",
+      "id": "tau_percentile",
+      "machine_contract": "diagnostic_tau_percentile=0.99 (=1-alpha_rate)",
+      "protocol_prose": "97th percentile",
+      "tau_recomputed": false
+    },
+    {
+      "classification": "DOCUMENTATION_TO_MACHINE_CONTRACT_INCONSISTENCY",
+      "future_requirement": "revise and re-freeze protocol text before lock-validation",
+      "id": "multiplicity",
+      "machine_contract": "three preallocated alpha blocks 0.01/0.035/0.005 (total 0.05)",
+      "multiplicity_reconstructed_from_results": false,
+      "protocol_prose": "one multiplicity family (7 members)"
+    }
+  ],
+  "protocol_sha256": "1dbdac08206c3a39213fd2dc39e17f19d125a7f2bfdc56ea017d5b534f930777",
+  "schema": "OPAL_FRONTIER_G3_D5_IMPLEMENTATION_CONTRACT_AUDIT_V1",
+  "status": "IMPLEMENTATION_CONTRACT_AUDIT_PASS"
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "opal_s2_d4_design_v1.json",
+  "runtime": {
+    "config_id": "opal_s2_d4_internal_validation",
+    "run_role": "INTERNAL_VALIDATION_EVIDENTIARY_NOT_CONFIRMATORY",
+    "smoke": false,
+    "master_seed": 24072421,
+    "episodes_per_bank": 64,
+    "campaigns_by_fixture": {
+      "F_NULL": 1678,
+      "F_WEAK": 365,
+      "F_NONACTIONABLE": 1678,
+      "F_TRANSITION": 365,
+      "F_ACTIONABLE": 3356
+    },
+    "bootstrap_reps": 5000,
+    "scientific_claims_evaluated": true
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "D3B_DEPLOYMENT_ISOMORPHISM_V2_COMPLETION_LEDGER",
+  "created_utc": "2026-07-24T00:15:51.267307+00:00",
+  "authorization": "D3B_DEPLOYMENT_ISOMORPHISM_AND_H4_ASSURANCE_CORRIGENDUM_V2",
+  "author_approval_status": "AUTHOR_APPROVED_NOT_SIGNED",
+  "author_signature": null,
+  "run_role": "DEVELOPMENT_CORRECTIVE_NOT_CONFIRMATORY",
+  "terminal_state": "D3B_DEPLOYMENT_MATCHED_DIAGNOSTIC_NOT_FEASIBLE",
+  "readiness_token_emitted": false,
+  "pilot_v2_development_permitted": false,
+  "items": {
+    "PRESERVE_INVALID_RUN": {
+      "status": "FIXED_VERIFIED",
+      "note": "549 files preserved+hashed as D3B_INVALID_IMPLEMENTATION_PILOT_CALIBRATION_MISMATCH; scientific_evidence_eligible=false; interpretation=PROHIBITED_AS_DEPLOYMENT_MATCHED_H3_EVIDENCE; --h3h4-development and --development both refuse (exit 3)"
+    },
+    "ISOMORPHISM_INVARIANT": {
+      "status": "FIXED_VERIFIED",
+      "note": "DEPLOYMENT_INFORMATION_SET_ISOMORPHISM registered for ALL future OPAL experiments in the corrigendum + decision record"
+    },
+    "PILOT_SELECTOR": {
+      "status": "FIXED_VERIFIED",
+      "note": "d3b_pilot_v2.select_pilot_indices: SHA-256 over (namespace, seed, cell_id, bank_index) only; exactly q unique banks; deployment = exact complement; deterministic, cell-specific, latent/outcome invariant; unbiased 949-1037 per bank position over 4000 cells at q=4 (expected 1000)"
+    },
+    "SHARED_SCORER": {
+      "status": "FIXED_VERIFIED",
+      "note": "score_cell_from_deployment_pilot is the single callable for tuning, lock, smoke, evaluation and validator replay; consumes only the q pilot votes via vote_fn; returns no latent/oracle field; validator reproduces recorded scores exactly"
+    },
+    "TUNING_LOCK_SPLIT": {
+      "status": "FIXED_VERIFIED",
+      "note": "disjoint stage-prefixed cell ids and disjoint seed namespaces; no evaluation input; lock validates one already-selected pair; no fallback"
+    },
+    "EXACT_CP": {
+      "status": "FIXED_VERIFIED",
+      "note": "one-sided Clopper-Pearson at alpha=0.025/3; duality with the exact tail unit-tested; lock n recomputed to 378/234/234"
+    },
+    "H4_ASSURANCE": {
+      "status": "METHOD_REGISTERED_NOT_INSTANTIATED",
+      "note": "exact-binomial N from p_lb=min(CP_L(H2),CP_L(H3)) with beta=0.025 implemented and unit-tested (fixtures 0.523816/0.953338/0.002081/0.958213; N=10792 at p_lb=.95, 10912 at .94); NOT instantiated because no lock ran"
+    },
+    "RUNNER": {
+      "status": "FIXED_VERIFIED",
+      "note": "--pilot-v2-status/-calibrate[--resume]/-smoke-only/-development[--gate-check-only|--resume]/-validate-only; old modes retired; no rm -rf of a development dir"
+    },
+    "VALIDATOR": {
+      "status": "FIXED_VERIFIED",
+      "note": "validate_pilot_v2: 35/35 PASS on the real calibration output and on smoke"
+    },
+    "TESTS": {
+      "status": "FIXED_VERIFIED",
+      "note": "57 new behaviour tests; full suite 565 passed / 0 failed"
+    },
+    "FREEZE_V4": {
+      "status": "FIXED_VERIFIED",
+      "note": "v4 active; v1/v2/v3 preserved; v3->v4 diff empty on every scientific field"
+    },
+    "CALIBRATION": {
+      "status": "NOT_FEASIBLE",
+      "note": "no q in {4,6,8} admits a tau_high meeting H1>=0.90, H2>=0.95, H3>=0.95 simultaneously"
+    }
+  },
+  "not_feasible_evidence": {
+    "binding_endpoint": "H1_actionable_sensitivity",
+    "target": 0.9,
+    "per_q": {
+      "4": {
+        "eligible_thresholds": 0,
+        "best_achievable_tau_high": 0.0,
+        "best_achievable_H1": 0.6722222222222223,
+        "best_achievable_H2": 0.9744444444444444,
+        "best_achievable_H3": 0.9511111111111111,
+        "min_margin_to_target": -0.22777777777777775,
+        "binding_endpoint": "H1_actionable_sensitivity",
+        "H1_shortfall_vs_0.90": 0.227778,
+        "total_pilot_cost_per_cell": 0.15897594107029347,
+        "deployment_banks": 12
+      },
+      "6": {
+        "eligible_thresholds": 0,
+        "best_achievable_tau_high": 0.0,
+        "best_achievable_H1": 0.6511111111111111,
+        "best_achievable_H2": 0.9944444444444445,
+        "best_achievable_H3": 0.9855555555555555,
+        "min_margin_to_target": -0.24888888888888894,
+        "binding_endpoint": "H1_actionable_sensitivity",
+        "H1_shortfall_vs_0.90": 0.248889,
+        "total_pilot_cost_per_cell": 0.24303199117047347,
+        "deployment_banks": 10
+      },
+      "8": {
+        "eligible_thresholds": 0,
+        "best_achievable_tau_high": 0.0,
+        "best_achievable_H1": 0.8966666666666666,
+        "best_achievable_H2": 0.9844444444444445,
+        "best_achievable_H3": 0.9622222222222222,
+        "min_margin_to_target": -0.0033333333333334103,
+        "binding_endpoint": "H1_actionable_sensitivity",
+        "H1_shortfall_vs_0.90": 0.003333,
+        "total_pilot_cost_per_cell": 0.32158092720019343,
+        "deployment_banks": 8
+      }
+    },
+    "mechanism": "an ACTIONABLE cell holds 8 banks with k*=0 and 8 with k*=K0=2, so an UNBIASED pilot of size q sees a hypergeometric mix; the registered cell score uses lcb = mean - 1.645*sqrt(var/q) over per-bank gains, which requires at least 2 of 4 (q=4), 3 of 6 (q=6) or 3 of 8 (q=8) gain-banks. The resulting call rates match the closed-form hypergeometric prediction (0.715/0.696/0.934 predicted vs 0.672/0.651/0.897 observed), including the non-monotonic dip at q=6 caused by the discreteness of the required fraction.",
+    "why_the_old_run_looked_better": "the retired fixed prefix (banks 0-3) was entirely k*=0 for every R_POSITIVE cell, which inflated H1 to 4202/4268 and simultaneously destroyed H3 (2996/5373): both ACTIONABLE and NONACTIONABLE cells presented an all-k*=0 pilot",
+    "lock_executed": false,
+    "lock_reason": "the lock validates a single already-selected (q, tau_high) pair and may never be used to search for one",
+    "p_lb": null,
+    "h4_eligible_N": null,
+    "prohibited_remedies": [
+      "adding pilot sizes beyond {4,6,8}",
+      "changing the tau grid",
+      "lowering H1/H2/H3 targets",
+      "lowering the H4 margin or required n",
+      "reducing probe/pilot/latency/shared costs",
+      "modifying the environment generator or latent ordering",
+      "reselecting after the lock",
+      "rerunning to obtain a different outcome"
+    ]
+  },
+  "unchanged": {
+    "endpoints": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5"
+    ],
+    "targets": {
+      "H1": 0.9,
+      "H2": 0.95,
+      "H3": 0.95
+    },
+    "H4_NI_margin": -0.005,
+    "H5_recovery_threshold": 0.5,
+    "required_actual_K0_routed_n": 10208,
+    "truth_strata": "unchanged",
+    "environment_mixture_and_latent_ordering": "unchanged",
+    "value_success_cost_model": "unchanged",
+    "K_levels": "unchanged",
+    "probe_cost": "unchanged",
+    "shared_cost": "unchanged",
+    "H_scenarios": "unchanged",
+    "multiplicity_family": "outer_holm_closed_testing",
+    "confirmatory_status": "NOT confirmatory"
+  },
+  "protected_history": {
+    "invalid_h3h4_run_intact": true,
+    "official_v2_evaluation_output_exists": false,
+    "freeze_v4_ok": true
+  },
+  "software": {
+    "python": "3.11.5",
+    "scipy": "1.17.1",
+    "tail_definition": "scipy.stats.binom.sf(k - 1, n, p) = P(X >= k)",
+    "cp_definition": "scipy.stats.beta.ppf(alpha, k, n - k + 1), 0 when k == 0"
+  }
+}

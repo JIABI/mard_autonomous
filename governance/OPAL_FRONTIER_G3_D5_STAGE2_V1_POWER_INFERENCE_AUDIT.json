@@ -1,0 +1,27 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_STAGE2_V1_POWER_INFERENCE_AUDIT_V1",
+  "status": "DESIGN_POWER_INFERENCE_AUDIT_FAILED_NOT_READY_TO_IMPLEMENT",
+  "audited": "Stage-2 v1 (design/frontier_stage2, config/opal_frontier_g3_d5_frozen.json)",
+  "v1_retained": true,
+  "v1_not_overwritten": true,
+  "findings": [
+    {
+      "id": "F1_maxt_not_implemented",
+      "detail": "config declares max-t but compute_frontier_power used pointwise 1.645*SE LCB; PC4 (F_pos-F_null>delta_F) had NO confidence interval and was not in the 7-member family; PC2/PC3 also pointwise -> the claimed strong control never entered the power decision"
+    },
+    {
+      "id": "F2_point_proportion_power",
+      "detail": "power certified by 300-sim point proportions with no Monte-Carlo CP interval; NULL FP reported 0.020/0.0367/0.047 -> 0.0367~11/300 has a one-sided 95% CP upper bound > 0.05, so NULL FP was not certified; cp_lower existed but was unused and no cp_upper existed"
+    },
+    {
+      "id": "F3_bank_independence",
+      "detail": "boot_ci documented 'Cluster-agnostic bank bootstrap'; 400 banks treated as independent while the protocol claims campaign/fixture clustering, with only 3 fixtures/stratum -> cross-fixture/campaign uncertainty severely understated"
+    },
+    {
+      "id": "F4_unreliable_N400",
+      "detail": "N=400 selected under pointwise/non-cluster/non-max-t criteria; PC5 used ~100 sims"
+    }
+  ],
+  "resolution": "OPAL_FRONTIER_G3_D5_STAGE2_POWER_INFERENCE_CORRIGENDUM_V2 (this corrigendum)",
+  "v1_readiness_marked": "DESIGN_POWER_INFERENCE_AUDIT_FAILED_NOT_READY_TO_IMPLEMENT"
+}

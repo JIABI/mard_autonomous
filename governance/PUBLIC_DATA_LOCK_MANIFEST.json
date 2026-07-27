@@ -1,0 +1,30 @@
+{
+  "generated_utc": "2026-07-20T05:09:10.982926+00:00",
+  "repositories": {
+    "DS01": {
+      "commit_sha": "440b6b58ebfcaa2391cff7e94b570fb4fda98d68",
+      "license": "MIT",
+      "license_sha256": "954c5cce3c2e24556ac14b940dfb071bc15947b03e9eb62acf4c7e7d1946f3f1",
+      "scope": "software",
+      "slug": "aspuru-guzik-group/olympus",
+      "status": "PASS"
+    },
+    "DS03": {
+      "commit_sha": "6da4e646cf62bc902f87911c866298a8c98ad2eb",
+      "license": "CC BY 4.0",
+      "license_sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "scope": "data",
+      "slug": "juangamella/causal-chamber",
+      "status": "PASS"
+    },
+    "DS04": {
+      "commit_sha": "9fb5d82e391bb91a89a64f2e1c9b6ae8e7aed6d6",
+      "license": "MIT",
+      "license_sha256": "f79cc1e6f13c15edc7580de7c278cc5d04ab969f4b4796d5b001f32eeeeec1ef",
+      "scope": "software",
+      "slug": "juangamella/causal-chamber-package",
+      "status": "PASS"
+    }
+  },
+  "salt": "OPAL-G3-PUBLIC-DATA-20260720-v1"
+}

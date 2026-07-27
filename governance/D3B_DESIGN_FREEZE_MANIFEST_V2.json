@@ -1,0 +1,85 @@
+{
+  "schema": "D3B_DESIGN_FREEZE_MANIFEST_V2",
+  "study_id": "OPAL_S_G3_D3B",
+  "status": "D3B_DESIGN_FROZEN_READY_FOR_IMPLEMENTATION_AND_RUN_GATE",
+  "frozen_utc": "2026-07-23T20:48:53.385120+00:00",
+  "author_signed": false,
+  "author_approval_status": "AUTHOR_APPROVED_TEST_HYGIENE_SUPERSESSION_NOT_SIGNED",
+  "authorization": "D3B_DESIGN_FREEZE_TEST_HYGIENE_SUPERSESSION_V1",
+  "means": "Re-issued design freeze. ONLY the design-test lifecycle assertion changed; every scientific design artifact is byte-identical to v1.",
+  "supersedes_manifest": "governance/D3B_DESIGN_FREEZE_MANIFEST.json",
+  "supersedes_sha256": "26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225",
+  "supersession_addendum": {
+    "path": "governance/D3B_DESIGN_FREEZE_SUPERSESSION_ADDENDUM_V1.json",
+    "sha256": "8643ea7275e4002a601672e67d7630f4ed6e1fd1dc968b95ceb09451a326c563"
+  },
+  "archived_v1_design_test": {
+    "path": "governance/archive/D3B_DESIGN_PHASE_TEST_V1_FROZEN.py",
+    "sha256": "68f119ac2f11d0cf27aecf9d79229c8e90d6b09a5511aa65202e1d34e375531d",
+    "equals_v1_recorded_hash": true
+  },
+  "updated_design_test": {
+    "path": "tests/test_opal_s_g3_d3b_design.py",
+    "sha256_v1": "68f119ac2f11d0cf27aecf9d79229c8e90d6b09a5511aa65202e1d34e375531d",
+    "sha256_v2": "592e12504ef625a91135b1a46da19b253d63cbc5f75a2ae591898d503e9412ee",
+    "change": "replaced point-in-time lifecycle assertion test_no_d3b_experiment_code_present with durable post-implementation invariant test_d3b_scientific_design_artifacts_unchanged_after_implementation"
+  },
+  "scientific_design_files_identical_to_v1": {
+    "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md": true,
+    "protocol/OPAL_S_G3_D3B_POWER_ANALYSIS_V1.md": true,
+    "config/opal_s_g3_d3b.template.json": true,
+    "design/power_opal_s_g3_d3b.py": true,
+    "design/opal_s_g3_d3b_power_scenarios_v1.json": true,
+    "design/opal_s_g3_d3b_author_selected_design_inputs.json": true,
+    "governance/D3B_PROVENANCE_AND_SCOPE.md": true,
+    "governance/D3B_DESIGN_DECISION_RECORD.json": true,
+    "governance/D3B_DESIGN_COMPLETION_LEDGER.json": true
+  },
+  "design_file_hashes": {
+    "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md": "b98eeb21ff1ad721ea7176f353f2c4ae823c8cae1a7af2f43c3647e136b42096",
+    "protocol/OPAL_S_G3_D3B_POWER_ANALYSIS_V1.md": "c4aa872287a372a31b4d92b7fb63a1f2356a201d3febe03c6207aad528c9f1b9",
+    "config/opal_s_g3_d3b.template.json": "e10949036ba8152682034f2ddb3179752c895cd7ebb3f4a7ef3296e165bdf9eb",
+    "design/power_opal_s_g3_d3b.py": "32ca0c2394ee742a6b066af93548a8306919d5a40678706440365b1d66d6b3da",
+    "design/opal_s_g3_d3b_power_scenarios_v1.json": "3ebd90820ef646d2140139feeb618b0cf55015f954524a87edc91ff86513ba4c",
+    "design/opal_s_g3_d3b_author_selected_design_inputs.json": "766f3dd9d87776104333c6202cb9a56b793e6c698ca3e5a6d91eced509b83929",
+    "governance/D3B_PROVENANCE_AND_SCOPE.md": "37837bfa39d0ccb7a773203946f60ff3b6c4cd9f3df1d36f567366c57a56e14c",
+    "governance/D3B_DESIGN_DECISION_RECORD.json": "ecaede3b18a750a36bd238c3c7ea3f062aae8848063d1775ef8ea05321372457",
+    "governance/D3B_DESIGN_COMPLETION_LEDGER.json": "2241aa6a2b386e6233a7f4652efa5bcd80bc6e3fcf6e466116e018bd792a1b4a",
+    "tests/test_opal_s_g3_d3b_design.py": "592e12504ef625a91135b1a46da19b253d63cbc5f75a2ae591898d503e9412ee"
+  },
+  "d3_provenance_hashes": {
+    "governance/D3_CORRECTIVE_V2_PC1_CONFLICT.json": "77668f3cea69a6a70a9a03bb2e8328e681be93baa4a3aa4e2c96bfdea50536e5",
+    "governance/D3_CORRECTIVE_V1_CALIBRATION_FAILURE_MANIFEST.json": "fe6b17a46f00b41a932de6df9ebb3dd842c2aaa79ffdb9863ad7035edd138881",
+    "governance/D3_DESIGN_FREEZE_MANIFEST.json": "5e938954b0751e0693471e7a217482cfc4978f19fcaeadba6a9aec0f9950ed3a",
+    "design/opal_s_g3_d3_power_scenarios_v3.json": "3ea3746c4be2d1daa79ab86732e462ddb807b24acac17835447e77f1a72fd7c6"
+  },
+  "d3_provenance_identical_to_v1": {
+    "governance/D3_CORRECTIVE_V2_PC1_CONFLICT.json": true,
+    "governance/D3_CORRECTIVE_V1_CALIBRATION_FAILURE_MANIFEST.json": true,
+    "governance/D3_DESIGN_FREEZE_MANIFEST.json": true,
+    "design/opal_s_g3_d3_power_scenarios_v3.json": true
+  },
+  "power_feasibility": {
+    "status": "AUTHOR_DESIGN_INPUTS_POWER_FEASIBLE",
+    "per_endpoint_n": {
+      "H1_actionable_sensitivity": 412,
+      "H2_latent_null_specificity": 1244,
+      "H3_nonactionable_abstention": 1244,
+      "H4_safe_fallback_NI": 10208,
+      "H5_actionable_recovery": 4268
+    },
+    "fleet_multiplier": 4,
+    "total_cells": 16184,
+    "total_eval_episodes": 16572416,
+    "counterfactual_rows": 99434496,
+    "approx_storage_gib": 23.7052
+  },
+  "scientific_parameter_changes": [],
+  "endpoint_changes": [],
+  "power_changes": [],
+  "truth_strata_changes": [],
+  "cost_changes": [],
+  "sample_size_changes": [],
+  "active_freeze_pointer": "governance/D3B_DESIGN_FREEZE_MANIFEST_V2.json",
+  "next_step": "D3B implementation run gate (./run_opal_s_g3_d3b.sh --development --gate-check-only then --development)"
+}

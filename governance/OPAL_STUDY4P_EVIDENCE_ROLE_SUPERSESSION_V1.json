@@ -1,0 +1,50 @@
+{
+  "schema": "OPAL_STUDY4P_EVIDENCE_ROLE_SUPERSESSION_V1",
+  "created_utc": "2026-07-26T03:20:21Z",
+  "supersedes": {
+    "OPAL_STUDY4P_DESIGN_FREEZE_V1.json": {
+      "relpath": "governance/OPAL_STUDY4P_DESIGN_FREEZE_V1.json",
+      "sha256": "d5226e38c90c3eda4a8ca562527460b16e22ab62fc696665cb9ef1f4c0a51b81",
+      "exists": true
+    },
+    "OPAL_STUDY4P_COMPLETION_LEDGER_V1.json": {
+      "relpath": "governance/OPAL_STUDY4P_COMPLETION_LEDGER_V1.json",
+      "sha256": "50d36a41040768b94317f7843ef79051f70216d3d969343c940d2f04cef814a8",
+      "exists": true
+    },
+    "OPAL_STUDY4P_RESULTS_SEAL_V1.json": {
+      "relpath": "governance/OPAL_STUDY4P_RESULTS_SEAL_V1.json",
+      "sha256": "d948f45e2a8eb65f2769a39b2ef1ca36f1e4bfa0d8bca271c0773db348c9363c",
+      "exists": true
+    },
+    "study4p_analysis_manifest.json": {
+      "relpath": "outputs/opal_study4p_public_physical_constructibility_v1/reports/study4p_analysis_manifest.json",
+      "sha256": "52a10059e5d410ae3e94da21c14a972f448788dc1cdead3a9d08220f00485486",
+      "exists": true
+    },
+    "study4p_adjudication.json": {
+      "relpath": "outputs/opal_study4p_public_physical_constructibility_v1/reports/study4p_adjudication.json",
+      "sha256": "1c1871750be1857d73788d71931a0dfff75a2d11163a0e3802d896817e553eb4",
+      "exists": true
+    },
+    "STUDY4P_MANUSCRIPT_INTEGRATION_MEMO.md": {
+      "relpath": "outputs/opal_study4p_public_physical_constructibility_v1/reports/STUDY4P_MANUSCRIPT_INTEGRATION_MEMO.md",
+      "sha256": "0e3830af46aa4f6249d36c0321a0680c2598d23b1d1d4c02c0068b6a008ee653",
+      "exists": true
+    }
+  },
+  "original_files_modified": false,
+  "original_numeric_outputs_valid_as_descriptive": true,
+  "original_freeze_claim_superseded": true,
+  "original_specification_locked_claim_superseded": true,
+  "original_results_seal_preserved_for_history": true,
+  "current_evidence_role": "DESCRIPTIVE_POST_SELECTION_PHYSICAL_CONSTRUCTIBILITY",
+  "current_adjudication": "COMPLETE_POST_SELECTION_CONSTRUCTIBILITY_WITH_ARCHIVAL_PREDICTIVE_ADVANTAGE_NOT_OBSERVED",
+  "reason": "A real-data temp full descriptive run was executed and its locked-suffix comparator results were inspected before the protocol and design freeze (see STUDY4P_EXECUTION_ORDER_AUDIT_V1.json). The original design_freeze claim frozen_before_locked_evaluation=true and the specification-locked framing are therefore not valid. The numeric outputs remain valid strictly as POST-SELECTION DESCRIPTIVE evidence; they are preserved unchanged. Re-running the same unblinded DS03 data cannot restore independence.",
+  "authoritative_status_pointer": "governance/OPAL_STUDY4P_CURRENT_STATUS_V2.json",
+  "study4a": false,
+  "formal_study4a_started": false,
+  "causal_policy_value_eligible": false,
+  "risk_control_claim_eligible": false,
+  "confirmatory_eligible": false
+}

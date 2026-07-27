@@ -1,0 +1,70 @@
+{
+  "schema": "D2_V4_STAGE1_V2_BASELINE_COST_ESTIMAND_CORRIGENDUM_CONFIG_V1",
+  "run_role": "DESCRIPTIVE_EXPLORATORY_BASELINE_COST_ESTIMAND_CORRIGENDUM",
+  "confirmatory": false,
+  "scientific_evidence_eligible": false,
+  "changes_original_D2_S2_D4_claims": false,
+  "selects_best_lambda": false,
+  "author_signed": false,
+  "new_generation_experiment": false,
+  "frozen_source_dir": "outputs/opal_g3_d2_adoption_v4_development_HREF1000",
+  "frozen_source_manifest": "governance/D2_V4_CORRECTED_FREEZE_MANIFEST.json",
+  "v1_code_dir": "design/frontier_reanalysis",
+  "v1_output_dir": "outputs/d2_v4_selector_frontier_stage1_v1",
+  "output_dir": "outputs/d2_v4_selector_frontier_stage1_v2_corrected",
+  "k_levels": [0, 1, 2],
+  "executed_path_semantics": {"executor": "MRAD", "commitment_mode": "fully_reversible", "exercise_mode": "microgate", "phi_source": "config friction.primary_phi"},
+  "baseline_objects": [
+    {"id": "FOLD_LEARNED_K_BASE", "estimand": "E1", "K": 1, "selection_source": "argmax_K mean training-fold V_obs (label)", "learned_model_dependent": true, "note": "K-only surrogate baseline; NOT an executed policy"},
+    {"id": "GLOBAL_ALL_BANKS_DESCRIPTIVE_FIXED_K", "estimand": "E1", "K": 1, "selection_source": "argmax_K all-banks V_obs (label)", "learned_model_dependent": true, "note": "descriptive reproduction"},
+    {"id": "LEGACY_BEST_FIXED_K_ARM", "estimand": "legacy", "K": 2, "selection_source": "resource_cost_ledger arm best_fixed_k", "learned_model_dependent": true, "bears_shared_model_cost": true, "note": "legacy MODEL_DEP registered arm; K=2"},
+    {"id": "FACTORIAL_GLOBAL_FIXED_K_NO_PROBE", "estimand": "E2", "K": 2, "selection_source": "single_best_fixed_K over executed value", "learned_model_dependent": false, "note": "executed fixed comparator; does NOT bear learned-model shared cost"},
+    {"id": "FACTORIAL_GLOBAL_LEARNED_K_NO_PROBE", "estimand": "E2", "K": "per-bank selector", "selection_source": "cross_fitted_ridge_selector", "learned_model_dependent": true},
+    {"id": "FACTORIAL_SOFT_EXPERTS_K_NO_PROBE", "estimand": "E2", "K": "per-bank soft/ridge", "selection_source": "soft_experts_then_ridge_fallback (modal_expert_count=0 -> ridge)", "learned_model_dependent": true}
+  ],
+  "baseline_identity_rules": {
+    "no_cost_dependency_transfer_across_policies": true,
+    "same_K_but_different_generation_or_cost_semantics_are_distinct_policies": true,
+    "legacy_best_fixed_k_not_equal_factorial_global_fixed_k": "same K=2 but different model-dependency/cost identity -> distinct"
+  },
+  "estimand_definitions": {
+    "E1_K_ONLY_EQUAL_INFRASTRUCTURE_VALUE": "V_obs(b, lambda_K(b)) - V_obs(b, FOLD_LEARNED_K_BASE); surrogate decision estimand; no deployment/lifecycle claim by itself",
+    "E2_FULL_EXECUTED_POLICY_OPERATIONAL_VALUE": "U_exec(b, lambda_K(b)) - U_exec(b, FACTORIAL_GLOBAL_FIXED_K=2); executed factorial no_probe_survey utility, CF-reconstructed per K",
+    "E3_FULL_POLICY_ADOPTION_VALUE": "E2 operational + Scenario A/B lifecycle cost at frozen H scenarios"
+  },
+  "cost_scenarios": {
+    "A_SIMPLE_FIXED_DEPLOYMENT": {
+      "delta_lifecycle": "delta_operational - C_incremental/H",
+      "C_learned_total": 2845.152,
+      "C_fixed_selection": "NOT_IDENTIFIABLE_FROM_FROZEN_LEDGER",
+      "C_incremental_endpoints": [2737.152, 2845.152],
+      "C_incremental_endpoint_meaning": ["characterization pool (108) treated as common -> only training (2737.152) incremental", "ledger position: fixed bears nothing -> full shared cost (2845.152) incremental"],
+      "primary_framing": "simple-policy adoption"
+    },
+    "B_COMMON_INFRASTRUCTURE": {
+      "delta_lifecycle": "delta_operational",
+      "C_incremental": 0.0,
+      "framing": "equal-infrastructure sensitivity; NOT the simple-policy adoption primary; must not be passed off as A"
+    }
+  },
+  "cost_pools": {"shared_training_cost": 2737.152, "shared_characterization_cost": 108.0, "total": 2845.152,
+                 "contract": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json"},
+  "h_scenarios": [250, 1000, 3000, 10000, 100000],
+  "core_lambda_grid_v1": [
+    {"policy_id": "greedy", "lambda": 0.0, "gated": false},
+    {"policy_id": "legacy_lambda_0p25", "lambda": 0.25, "gated": true},
+    {"policy_id": "lambda_alpha_0p20", "lambda": 0.8416212335729143, "gated": true},
+    {"policy_id": "lambda_alpha_0p10", "lambda": 1.2815515655446004, "gated": true},
+    {"policy_id": "lambda_alpha_0p05", "lambda": 1.6448536269514722, "gated": true},
+    {"policy_id": "lambda_alpha_0p003", "lambda": 2.7477813854449926, "gated": true}
+  ],
+  "tie_tolerance": 1e-12,
+  "epsilon_se": 1e-09,
+  "min_calibration_support": 8,
+  "reconstruction_tolerance": 1e-09,
+  "decomposition_residual_tolerance": 1e-09,
+  "bootstrap": {"reuse_frozen_plan": true, "plan_path": "raw/primary_bootstrap_resample_plan.csv",
+                "seed": 12718676792945686027, "reps": 2000, "independent_unit": "bank", "stratification": "mechanism_cell"},
+  "no_best_lambda_rule": true,
+  "no_new_generation_rule": true
+}

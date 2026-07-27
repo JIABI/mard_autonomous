@@ -1,0 +1,46 @@
+{
+  "schema": "D3_CORRECTIVE_V1_CALIBRATION_FAILURE_MANIFEST_V1",
+  "append_only": true,
+  "created_utc": "2026-07-23T15:41:25.084617+00:00",
+  "preserved_directory": "outputs/opal_s_g3_d3_development_corrective_v1",
+  "preserved_file_count": 3,
+  "run_status": "D3_CORRECTIVE_V1_CALIBRATION_FAIL_CLOSED",
+  "scientific_evaluation_started": false,
+  "heldout_evaluation_started": false,
+  "development_frozen_created": false,
+  "iteration2_manifest_created": false,
+  "shard_checkpoint_created": false,
+  "resume_eligible": false,
+  "scientific_evidence_eligible": false,
+  "calibration_facts": {
+    "calibration_ledger_present": true,
+    "n_calibration_cells": 976,
+    "all_ghat_x_gx_lcb_gx_ucb_zero": true
+  },
+  "failure_cause": "v1 observable-feature contract pooled all AXIS-T levels: feature_key used (survey_vote, freq_bucket) WITHOUT signal_context, so T_LATE/T_PARTIAL/T_EARLY banks trained one pooled model that never routed -> every calibration cell Ghat_X = 0 -> D3_DIAGNOSTIC_CALIBRATION_NOT_FEASIBLE before any freeze",
+  "observed_events": [
+    "976 diagnostic calibration cells; all ghat_x / gx_lcb / gx_ucb = 0",
+    "reports/development_frozen.json absent (no iteration-1 freeze)",
+    "reports/iteration2_manifest.json absent",
+    "reports/shard_checkpoint.json absent",
+    "held-out evaluation never started",
+    "user-issued --resume raised FileNotFoundError reading the absent development_frozen.json (v1 resume state machine defect; fixed in v2 run_state machine)",
+    "v1 partial output is NOT completed D3 evidence and counts for nothing scientific"
+  ],
+  "must_not_be_deleted_renamed_overwritten_or_resumed": true,
+  "superseded_by": "corrective_v2 (config/opal_s_g3_d3_corrective_v2.json)",
+  "per_file_sha256": {
+    "raw/diagnostic_calibration_ledger.csv": {
+      "sha256": "a1397b5b9d62f1c07998de81f90dcc9cac8999e411d0806c104f69b46b26ae89",
+      "size": 44415
+    },
+    "reports/iteration1_manifest.json": {
+      "sha256": "40e072cc3a3384695c02d068b4e6d024a2a6399e409df352b1e5d4fa72fadef7",
+      "size": 328
+    },
+    "reports/value_model.json": {
+      "sha256": "f58cc5378c9b8d29c6b4728df8ca1f1df9b3e4b591581ee52e89d018944a8af4",
+      "size": 3576
+    }
+  }
+}

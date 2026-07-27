@@ -1,0 +1,11 @@
+{
+  "V2_may_not_authorize_formal_run": true,
+  "authoritative_readiness_now": "governance/OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V3.json",
+  "created_utc": "2026-07-25T18:28:26Z",
+  "old_readiness_deleted": false,
+  "reason": "RUNTIME_BOUND_HASHES_WERE_RECORDED_BUT_NOT_ENFORCED_BY_FORMAL_RUN_GATE",
+  "schema": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V2_SUPERSESSION",
+  "superseded_readiness": "governance/OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V2.json",
+  "superseded_readiness_sha256": "968e44425e5899a67281b7943487798ad03ad6eff9a104e8b0fc319c063281c1",
+  "superseded_status_was": "D6_FORMAL_EXECUTION_PATH_V2_FIXED_VERIFIED"
+}

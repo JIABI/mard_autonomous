@@ -1,0 +1,33 @@
+{
+  "author_signed": false,
+  "confirmatory": false,
+  "findings": [
+    {
+      "detail": "build_pool() computes each fixture statistic once; all outer power repetitions reuse the same stochastic pool. Only the positive subset / bootstrap indices / RNG state change, so the pass/fail replicates are not independent studies and cannot carry a Clopper-Pearson power certification.",
+      "id": "OMC1_outer_power_pseudo_replication"
+    },
+    {
+      "detail": "The 12 NULL fixture statistics are byte-identical in every outer repetition.",
+      "id": "OMC2_null_fixture_statistics_identical_across_reps"
+    },
+    {
+      "detail": "Config reports fixtures_per_stratum=40 while fixtures_null=12; true design is F_positive=40, F_null=12 and must be reported separately.",
+      "id": "OMC3_F_positive_F_null_mislabeled"
+    },
+    {
+      "detail": "campaigns_per_fixture=1 but fixture_stats() runs a calibration cohort AND a validation cohort, so M_calibration + M_validation >= 2 must be accounted explicitly.",
+      "id": "OMC4_campaign_count_understated"
+    },
+    {
+      "detail": "Calibration and validation used the same fixture population; no disjoint fixture split.",
+      "id": "OMC5_calibration_validation_fixture_populations_not_separated"
+    }
+  ],
+  "new_experiment_started": false,
+  "resolution": "Superseded by corrigendum_v3 independent outer Monte Carlo with disjoint calibration/validation fixtures, real campaign accounting, and CP-certified power.",
+  "schema": "OPAL_FRONTIER_G3_D5_STAGE2_V2_OUTER_MC_AUDIT_V1",
+  "status": "STAGE2_V2_POWER_OUTER_MONTE_CARLO_AUDIT_FAILED_NOT_READY_TO_IMPLEMENT",
+  "supersedes": "OPAL_FRONTIER_G3_D5_STAGE2_V2_READINESS (retained historically; NOT edited)",
+  "v2_readiness_path": "governance/OPAL_FRONTIER_G3_D5_STAGE2_V2_READINESS.json",
+  "v2_readiness_sha256_baseline": "baa8e8ef011f1ad2e20ce591bb94d612dfea981ed98e0273faccc63d8dfddfc3"
+}

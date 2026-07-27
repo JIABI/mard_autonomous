@@ -1,0 +1,94 @@
+{
+  "schema": "OPAL_S_G3_D3_CORRECTIVE_V1_FINAL_READINESS",
+  "written_utc": "2026-07-23T15:09:26.691363+00:00",
+  "author_signed": false,
+  "corrective_development_permitted": true,
+  "authorization": "D3_CORRECTIVE_IMPLEMENTATION_RERUN_V1",
+  "run_command": "./run_opal_s_g3_d3.sh --corrective-development-v1",
+  "resume_command": "./run_opal_s_g3_d3.sh --corrective-development-v1 --resume",
+  "new_output_directory": "outputs/opal_s_g3_d3_development_corrective_v1",
+  "must_not_overwrite_invalid_run": "outputs/opal_s_g3_d3_development",
+  "frozen_reference_hashes": {
+    "d2_freeze": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+    "d3_design_freeze": "5e938954b0751e0693471e7a217482cfc4978f19fcaeadba6a9aec0f9950ed3a",
+    "invalid_run_manifest": "00f2fe1b437958703f24d0f9d58a95ede6d3020c39a99263eec3213d920dcb43",
+    "sample_size_contract": "578d2112cd689b1e5aee58e17c100c5684d2333babf60e9c4c6b5d52a4b5b762",
+    "power_v3": "3ea3746c4be2d1daa79ab86732e462ddb807b24acac17835447e77f1a72fd7c6"
+  },
+  "corrective_code_hashes": {
+    "src/opal/generate_d3_corrective.py": "fa30e046d633c20f18517e0a5adf80d8b5524ad97c2d626c2194e7cae4a81339",
+    "src/opal/reduce_d3_corrective.py": "f4d0856b48a9ad3b851599afa3de25afe56cdbd5c1b448abbd561fd9baf76f02",
+    "src/opal/validate_d3_corrective.py": "5bae0f6ef682f7f80e5b437f3b418f651e0d3a2be33736873082238ea13d29d8",
+    "src/opal/d3_policy.py": "7f062eae49088dc41ab469a06445ddb1416e23d02751d29a77913e18c40a5395",
+    "src/opal/d3_features.py": "4b557917dc3a6410f9bd69c2b59e84e3d8a582deb35d2f28413d4c6a07c395c7",
+    "src/opal/d3_folds.py": "451d71bf6833e5c8f7389ef916a588e63732e9876a55138bd1a13ae608799ff8",
+    "src/opal/d3_crn.py": "f58668b6741a6b24e9b2b1be93bba3b29178dc3e12c1462da72aa0c55ad0ae03",
+    "src/opal/d3_inference.py": "92fbfd7c0a4cf971ed2939ba16ea59a9a0686b150aa1a80e3f5f309752864fed",
+    "src/opal/d3_sample_size.py": "3da1600cf67833bd95c3747053282bbc920ab5e2347f857754cad1bf08618574",
+    "src/opal/d3_invalid_run.py": "f2baab590c3550d5f2ea44f0ed16c1edacf6260d8781f81df0c2e71d7b97d824",
+    "src/opal/d3_corrective_gate.py": "55298297083fbfc23da348165f0b76db0b8ee2082f9d5951956549da8bb64b1b",
+    "src/opal/d3_environment.py": "d2150d66c3a61ba31e6407692e7510d20ec27fb1ccb5dffb357c9db17b20163b",
+    "src/opal/d3_cost.py": "4662501794f17c69cc4d161b13c8b20101429d25663e7bab80efc6ccc9de27a8",
+    "src/opal/d3_diagnostic.py": "42632af761fd3b83392328207103b7ccec7af9eedc9cfaae03f16d838ac19a29",
+    "src/opal/d3_safe_k.py": "a30d3566d183a694c527fb2c9e00b5e43cdc04e7e807fcd9cfa6857d64dbc43c",
+    "src/opal/d3_safe_probe.py": "4eb87fd2028cd53a9da38585d82afa3f1f538c8cf8fb7e4ad1069ab1e84c0db8",
+    "run_opal_s_g3_d3.sh": "8039e270ddb83ad3f78f4a577a0fae0fe7b56a07eda3453c2e8c763c55229d0b",
+    "tests/test_opal_s_g3_d3_corrective.py": "8c0f8edbd6b4f0ba7a375c4fb890b47799675fbaed37835dd7cab5f66f5e704b",
+    "config/opal_s_g3_d3_corrective_v1.json": "953b021e1397da03f3faa1abe527c2d73e6d36e6a7f4e2bfaa8a4d5433b9cf2b",
+    "config/opal_s_g3_d3_corrective_smoke.json": "491510768040ac90a8aef7d3f604e6df394c5e899b51e0e50dfce95de92cdad5"
+  },
+  "dev_config_preflight": {
+    "provisioned_cells_per_endpoint": {
+      "H1": 5032,
+      "H2": 4959,
+      "H3": 4959,
+      "H4": 5032
+    },
+    "required_cells_per_endpoint": {
+      "H1": 688,
+      "H2": 938,
+      "H3": 4866,
+      "H4": 2034
+    },
+    "endpoint_meets_floor": {
+      "H1": true,
+      "H2": true,
+      "H3": true,
+      "H4": true
+    },
+    "all_meet": true,
+    "eval_cells": 15053,
+    "total_cells": 18900,
+    "total_episodes": 19353600,
+    "within_episode_cap": true,
+    "meets_all_and_within_cap": true
+  },
+  "corrective_smoke_validation": {
+    "status": "PASS",
+    "n_checks": 20,
+    "n_failed": 0,
+    "checks": {
+      "01_freeze_no_drift": true,
+      "02_invalid_run_preserved_intact": true,
+      "03_sample_size_contract_consistent": true,
+      "04_cell_stage_isolation": true,
+      "05_k0_selected_once": true,
+      "06_k0_is_global_not_per_cell_oracle": true,
+      "07_value_model_keys_observable": true,
+      "08_learned_action_recomputes_from_observables": true,
+      "09_paired_crn_replay": true,
+      "10_canonical_bootstrap_hash": true,
+      "11_exact_binomial_recompute": true,
+      "12_h3_h4_pvalues_recompute": true,
+      "13_holm_recompute": true,
+      "14_all_primary_p_in_unit_interval": true,
+      "15_unevaluable_endpoint_conservative_p1": true,
+      "16_no_blank_p_no_smoke_label_in_family": true,
+      "17_manifest_role_consistent": true,
+      "18_delta_reconstructs_from_raw": true,
+      "19_no_author_pending_or_nonfinite": true,
+      "20_development_power_and_evidentiary_gates": true
+    }
+  },
+  "means": "Corrective D3 pipeline implemented + smoke-validated (independent recompute) + tests pass + invalid run preserved + sample-size sized to power-V3 minima within caps; the full 5M-episode corrective development run is PERMITTED but was NOT started."
+}

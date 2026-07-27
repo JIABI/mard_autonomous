@@ -1,0 +1,42 @@
+{
+  "schema": "OPAL_HTE_FULL_FACTORIAL_MAPPING_V1",
+  "status": "DRAFT_BUNDLE_SELECTION_ALGORITHM_NOT_FROZEN",
+  "source_id": null,
+  "source_url": null,
+  "source_version": null,
+  "license_status": null,
+  "dataset_id": null,
+  "family_columns": null,
+  "unit_columns": null,
+  "condition_columns": null,
+  "outcome_column": null,
+  "outcome_bounds": null,
+  "registered_actions": ["K0", "K1", "K2"],
+  "action_bundle_sizes": {
+    "K0": 1,
+    "K1": 2,
+    "K2": 4
+  },
+  "bundle_selection_method": "GREEDY_MAX_MEAN_BEST_MEASURED_YIELD_DEVELOPMENT_ONLY",
+  "bundle_selection_algorithm_frozen_before_any_outcome_access": false,
+  "action_bundles": {
+    "K0": null,
+    "K1": null,
+    "K2": null
+  },
+  "action_costs": {
+    "K0": null,
+    "K1": null,
+    "K2": null
+  },
+  "family_partition": null,
+  "numeric_feature_columns": null,
+  "categorical_feature_levels": null,
+  "replicate_aggregation": null,
+  "mapping_frozen_before_locked_outcome_access": false,
+  "physical_design_contract": {
+    "static_potential_outcomes_supported": null,
+    "carryover_or_order_effect_status": null,
+    "interference_status": null
+  }
+}

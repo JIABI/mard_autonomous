@@ -1,0 +1,23 @@
+{
+  "author_signed": false,
+  "campaigns_per_fixture_required_census": 371,
+  "corrected_coverage_valid_candidates": [],
+  "d5_and_d5_corrective_results_unchanged": true,
+  "d5b_rerun_prohibited": true,
+  "d5b_scientific_validation_ran": false,
+  "d5b_v1_adjudication_superseded_for": "design arithmetic and coverage validity ONLY",
+  "design_status": "D5B_DESIGN_NOT_FEASIBLE_FROZEN",
+  "independent_validation_permitted": false,
+  "n_total_260_power": 0.0025,
+  "next_study": "OPAL_FRONTIER_G3_D6",
+  "pos_margin_above_target": 0.00162,
+  "pos_sensitivity_true": 0.90162,
+  "prior_v1_status": "OPAL_FRONTIER_G3_D5B_DESIGN_NOT_FEASIBLE",
+  "schema": "OPAL_FRONTIER_G3_D5B_FINAL_ADJUDICATION_V2",
+  "status": "D5B_DESIGN_CORRIGENDUM_V2_PASS",
+  "supersedes": "OPAL_FRONTIER_G3_D5B_FINAL_ADJUDICATION (design arithmetic/coverage only)",
+  "total_campaigns_required": 415520,
+  "unused_grid_independent_validation_eligible": false,
+  "unused_grid_status": "D5B_UNUSED_GRID_MECHANISM_TRUTH_EXPOSED_FOR_DESIGN",
+  "v1_coverage_valid_candidates_erroneous": 28
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "D3B_H4_ROUTING_ASSURANCE_POWER_V2",
+  "registered_utc": "2026-07-23T23:50:47.345071+00:00",
+  "authorization": "D3B_DEPLOYMENT_ISOMORPHISM_AND_H4_ASSURANCE_CORRIGENDUM_V2",
+  "status": "METHOD_REGISTERED_NOT_INSTANTIATED",
+  "reason": "p_lb and N are defined only after the lock PASSES; calibration terminated D3B_DEPLOYMENT_MATCHED_DIAGNOSTIC_NOT_FEASIBLE at the tuning stage",
+  "gamma_OC_total": 0.025,
+  "alpha_per_endpoint": 0.008333333333333333,
+  "beta_H4_routing": 0.025,
+  "overall_assurance_lower_bound": 0.95,
+  "required_actual_K0_routed_n": 10208,
+  "p_lb_rule": "min(CP_L(H2 lock, alpha), CP_L(H3 lock, alpha))",
+  "N_rule": "min N such that scipy.stats.binom.sf(10208 - 1, N, p_lb) >= 1 - beta_H4_routing",
+  "cp_rule": "scipy.stats.beta.ppf(alpha, k, n - k + 1); CP_L(0,n,alpha)=0",
+  "allocation_rule": "ceil(N/2) LATENT_NULL, floor(N/2) LATENT_POSITIVE_NONACTIONABLE, never below an existing per-stratum minimum; TRANSITION/WEAK may contribute to the realised cohort but never to the a-priori guarantee",
+  "lock_sample_sizes": {
+    "H1": {
+      "n": 378,
+      "critical_value": 354,
+      "power_at_p1": 0.9032430462397291,
+      "type_I_at_p0": 0.008269393502422876,
+      "p0": 0.9,
+      "p1": 0.95,
+      "alpha": 0.008333333333333333,
+      "power_target": 0.9,
+      "cp_lower_at_critical": 0.9000461769716115
+    },
+    "H2": {
+      "n": 234,
+      "critical_value": 230,
+      "power_at_p1": 0.9125100367789833,
+      "type_I_at_p0": 0.008152811586493947,
+      "p0": 0.95,
+      "p1": 0.99,
+      "alpha": 0.008333333333333333,
+      "power_target": 0.9,
+      "cp_lower_at_critical": 0.950128896821925
+    },
+    "H3": {
+      "n": 234,
+      "critical_value": 230,
+      "power_at_p1": 0.9125100367789833,
+      "type_I_at_p0": 0.008152811586493947,
+      "p0": 0.95,
+      "p1": 0.99,
+      "alpha": 0.008333333333333333,
+      "power_target": 0.9,
+      "cp_lower_at_critical": 0.950128896821925
+    }
+  },
+  "lock_design_alternatives_power_only": {
+    "H1": [
+      0.9,
+      0.95
+    ],
+    "H2": [
+      0.95,
+      0.99
+    ],
+    "H3": [
+      0.95,
+      0.99
+    ]
+  },
+  "lock_power_target": 0.9,
+  "endpoint_targets_unchanged": {
+    "H1": 0.9,
+    "H2": 0.95,
+    "H3": 0.95
+  },
+  "regression_fixtures": {
+    "tail_N10746_p0.95": 0.5238160890787542,
+    "tail_N10785_p0.95": 0.9533377233070258,
+    "tail_N10785_p0.94": 0.0020811054833941222,
+    "tail_N10905_p0.94": 0.9582130313704691,
+    "N_at_p_lb_0.95": 10792,
+    "N_at_p_lb_0.94": 10912
+  },
+  "p_lb": null,
+  "computed_eligible_N": null,
+  "allocation_split": null,
+  "compute_cap_episodes": 20000000,
+  "compute_cap_storage_gib": 64.0,
+  "infeasible_token_if_cap_breached": "D3B_H4_ASSURANCE_INFEASIBLE_UNDER_COMPUTE_CAP",
+  "software": {
+    "python": "3.11.5",
+    "scipy": "1.17.1",
+    "tail_definition": "scipy.stats.binom.sf(k - 1, n, p) = P(X >= k)",
+    "cp_definition": "scipy.stats.beta.ppf(alpha, k, n - k + 1), 0 when k == 0"
+  }
+}

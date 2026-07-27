@@ -1,0 +1,52 @@
+{
+  "schema": "D3B_DEPLOYMENT_ISOMORPHISM_V2_TEST_EVIDENCE",
+  "generated_utc": "2026-07-24T00:15:51.267307+00:00",
+  "authorization": "D3B_DEPLOYMENT_ISOMORPHISM_AND_H4_ASSURANCE_CORRIGENDUM_V2",
+  "pytest_command": "PYTHONPATH=src python3 -m pytest tests/ -q",
+  "results": {
+    "collected": 565,
+    "passed": 565,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "exit_code": 0,
+    "duration_seconds": 327.04
+  },
+  "per_suite": {
+    "tests/test_opal_s_g3_d3b_deployment_isomorphism_v2.py": "57 passed (NEW)",
+    "tests/test_opal_s_g3_d3b_design.py": "25 passed",
+    "tests/test_opal_s_g3_d3b_freeze_v2.py": "20 passed",
+    "tests/test_opal_s_g3_d3b_h3h4.py": "42 passed",
+    "tests/test_opal_s_g3_d3b.py": "52 passed",
+    "remainder": "369 passed (D1/D2/D3 legacy suites)"
+  },
+  "no_deselect_no_skip_no_xfail": true,
+  "code_tree_hash": "416d099afb25547f88b01ade68c5c42d0addf7d2c2e28b09372c4b0be7182e79",
+  "code_hashes": {
+    "src/opal/d3b_pilot_v2.py": "b6291390976396cd57c9068359f6808c1d31f669c676f3bd1d2bba7d74f2a604",
+    "src/opal/d3b_calibrate_v2.py": "c69057edf290f488ec976010634a8caba84d88cca2a16e62343cdae8b24a036f",
+    "src/opal/validate_pilot_v2.py": "8abb537a345fa96baee240405bb1276b9fabe048f2ce034b0852d27cc3ea8d0e",
+    "src/opal/d3b_pilot_v2_gate.py": "43fa9f4cf78b62febf528d9bdd20c81b569a04636a94272c5f57ec3d87656e13",
+    "src/opal/d3b_pilot_mismatch_preserve.py": "7ef7c9a77912fbc8c6f7b1c6a9320a0e6940467d0692408a9d7a577912c0d896"
+  },
+  "config_hashes": {
+    "config/opal_s_g3_d3b_pilot_calibration_v2.json": "8ef657d7584fe3f3a081713badcd1656691ec0fbd4071719dd1ddf33fd7dc933",
+    "config/opal_s_g3_d3b_pilot_v2_smoke.json": "cdfebf629431d603eb350e835d1b4caa778da38ef20bb6f89bd2c9d1c43e85e3"
+  },
+  "freeze_v4_sha256": "d9eaa8d173f41ec9e56795d6471df1ab29d7f5625f6d14c00bf16c70ea0fca52",
+  "freeze_v3_to_v4_diff_sha256": "f0af167b479980ea867150aa1d9715b85fd53d2842dc459981b88e7794a7a6d0",
+  "calibration_freeze_hash": "bac35874b3b7e15a619e41f3b036e4374fffa9585cffc7a5ea5c90f55a867d39",
+  "calibration_status_hash": "eea5a91cbb0b33ba93f5cd48488da7fb884558383c2c1588c9770b76c8ede652",
+  "lock_frozen_hash": "527b721d78280d7ab39a4ade8d3bf4d2cfbb8c64b19c83645e6c4d47dd075c1d",
+  "h4_assurance_frozen_hash": "bc05caa610f82931dd08909b2c60624aed2d6615a736b058ab3f0ce303282f6c",
+  "calibration_validation_hash": "c2cdaf46f467ca603c8263f11a9ed8e1bbcd02a333b19e4c961bb9aa956655e6",
+  "smoke_validation_hash": "c2cdaf46f467ca603c8263f11a9ed8e1bbcd02a333b19e4c961bb9aa956655e6",
+  "invalid_run_manifest_hash": "cd6ea21eba0ec4b62618eec71f8e2e34849ed10fca7191b7a0d36920b856db7f",
+  "software": {
+    "python": "3.11.5",
+    "scipy": "1.17.1",
+    "tail_definition": "scipy.stats.binom.sf(k - 1, n, p) = P(X >= k)",
+    "cp_definition": "scipy.stats.beta.ppf(alpha, k, n - k + 1), 0 when k == 0"
+  }
+}

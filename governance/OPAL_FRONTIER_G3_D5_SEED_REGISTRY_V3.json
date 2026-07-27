@@ -1,0 +1,33 @@
+{
+  "config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+  "crn_rule": "K=0/1/2 potential outcomes share ONE per-bank uniform from the 'outcome_CRN' stream; value-estimate noise is independent per (bank,K) via 'estimate_k{K}'; forced exploration only in calibration via 'probe_explore'.",
+  "derivation": "unit_seed = sha256('study|run_role|phase|stratum_group|fixture_id|campaign_id|bank_id|action_K|stream')",
+  "fixture_assignment_hash": "eba289f1acf181efa2c46d4fc4ef3ddea357c62cf7f048c9a6ca84dd541695a5",
+  "forced_exploration_phase": "calibration_only",
+  "forced_exploration_propensity": 0.21,
+  "namespaces": {
+    "development": "DEVELOPMENT",
+    "lock_validation": "LOCK_VALIDATION_EXTERNAL_SHADOW",
+    "smoke": "NON_EVIDENTIARY_SMOKE"
+  },
+  "overlap_audit": {
+    "calibration_validation_overlap": 0,
+    "formal_campaign_units": 144,
+    "smoke_campaign_units": 24,
+    "smoke_formal_overlap": 0
+  },
+  "schema": "OPAL_FRONTIER_G3_D5_SEED_REGISTRY_V3",
+  "streams": [
+    "need",
+    "signal",
+    "outcome_CRN",
+    "estimate_k0",
+    "estimate_k1",
+    "estimate_k2",
+    "probe_explore",
+    "probe_signal",
+    "moe_cv",
+    "bootstrap_plan"
+  ],
+  "study": "OPAL_FRONTIER_G3_D5"
+}

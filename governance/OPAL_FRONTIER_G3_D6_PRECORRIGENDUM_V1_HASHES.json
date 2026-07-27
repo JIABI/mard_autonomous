@@ -1,0 +1,236 @@
+{
+  "created_utc": "2026-07-25T04:56:26Z",
+  "files": {
+    "config/opal_frontier_g3_d6.template.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:41:02Z",
+      "present": true,
+      "sha256": "08dfa4e0d6dc4f5f3bffe00da74b6f48190cff884f4c6f5457a946fa0ecb6de9",
+      "size": 1518
+    },
+    "config/opal_frontier_g3_d6_frozen.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:42:37Z",
+      "present": true,
+      "sha256": "401de7de51675cd589d12f1e042337b781f910addb0499ec916204c815e120a3",
+      "size": 1201
+    },
+    "design/frontier_d6/compute_d6_power.py": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:39:07Z",
+      "present": true,
+      "sha256": "caf3317470be956480520a2841d0607a6eb650d591248a468d90dfa1d9498f4a",
+      "size": 19622
+    },
+    "design/frontier_d6/continuous_population.py": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:23:00Z",
+      "present": true,
+      "sha256": "076b62c6bb43949af9c50400aaf8d635ff163297e45e4dfa94e684c85e1a9e07",
+      "size": 5753
+    },
+    "design/frontier_d6/d6_common.py": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:20:27Z",
+      "present": true,
+      "sha256": "94098364a3b8ed4cb433ce79d5f4ca354b5328ea9b1fe08f55280ed117b36dd5",
+      "size": 8797
+    },
+    "design/frontier_d6/freeze_d6_design.py": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:42:27Z",
+      "present": true,
+      "sha256": "d4818a97df9a4bb4fa8771e85fd2a4237d8666ec2bfa7244fcd8bca02959292a",
+      "size": 5334
+    },
+    "design/frontier_d6/validate_d6_design.py": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:41:44Z",
+      "present": true,
+      "sha256": "99ffc9a6fa9d10a63a27b51bcee22b16973ab0d60d96db9d871fc849ad98160a",
+      "size": 6659
+    },
+    "governance/OPAL_FRONTIER_G3_D6_CONTINUOUS_POPULATION_REGISTRY.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:23:07Z",
+      "present": true,
+      "sha256": "267db2123f9b93c50f9a22e0a4659069fab58d64bc686e1e0528e88105e4ef8e",
+      "size": 2707
+    },
+    "governance/OPAL_FRONTIER_G3_D6_DESIGN_FREEZE_MANIFEST.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:42:37Z",
+      "present": true,
+      "sha256": "b296272fbb575b5b592f3d319e7a9c2959918f5657d5214e90ed9a5c3e4cc6c9",
+      "size": 2995
+    },
+    "governance/OPAL_FRONTIER_G3_D6_DESIGN_READINESS.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:42:37Z",
+      "present": true,
+      "sha256": "161dce6e1a4a81a588288a55df7a0f92a7064f4dfedaa2fa1a68253729924ece",
+      "size": 1168
+    },
+    "governance/OPAL_FRONTIER_G3_D6_SEED_COMMITMENT.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:23:07Z",
+      "present": true,
+      "sha256": "07245ea759c809558f063f5175d4f51a482170628dad1a751fac0a95bf0aecaa",
+      "size": 1099
+    },
+    "protocol/OPAL_FRONTIER_G3_D6_PREREGISTRATION.md": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:40:40Z",
+      "present": true,
+      "sha256": "0e960db39d70dda2bab8ddaf68b6cfa02fcbc88ce9666b261702d42aa11ab36a",
+      "size": 7090
+    },
+    "reports/opal_frontier_g3_d6_design/01_continuous_axis_registry.csv": {
+      "csv_rows": 7,
+      "mtime_utc": "2026-07-25T02:41:02Z",
+      "present": true,
+      "sha256": "dca24a6dfd62c75a4fe91663f59bfecf5a0683256f4196a89f4baf78b5a4cec5",
+      "size": 645
+    },
+    "reports/opal_frontier_g3_d6_design/02_population_independence_audit.csv": {
+      "csv_rows": 1,
+      "mtime_utc": "2026-07-25T02:41:02Z",
+      "present": true,
+      "sha256": "61fd23cced50129b0c82dfe55bcdf081b78b2744deb18e99d3a002d47e0875a8",
+      "size": 154
+    },
+    "reports/opal_frontier_g3_d6_design/03_threshold_class_registry.csv": {
+      "csv_rows": 21,
+      "mtime_utc": "2026-07-25T02:39:14Z",
+      "present": true,
+      "sha256": "2ae519c40732c946d2988e7d38b4137767cc930153b739d5fd02efe7eccfd44d",
+      "size": 586
+    },
+    "reports/opal_frontier_g3_d6_design/04_calibration_method_candidates.csv": {
+      "csv_rows": 2,
+      "mtime_utc": "2026-07-25T02:39:14Z",
+      "present": true,
+      "sha256": "2604738a1c02061f456c1ba28118ffeead6406f12578eb371809471c8ea1229b",
+      "size": 292
+    },
+    "reports/opal_frontier_g3_d6_design/05_coverage_oc.csv": {
+      "csv_rows": 21,
+      "mtime_utc": "2026-07-25T02:39:14Z",
+      "present": true,
+      "sha256": "3dc283e78afc0553120155239ed0b5c310d897980eeebb60baf6d67c4892b1df",
+      "size": 2520
+    },
+    "reports/opal_frontier_g3_d6_design/06_knife_edge_audit.csv": {
+      "csv_rows": 4,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "f93f6fc01b65e431e27a18a74baadc9502a33d29e0d7edb1f8fc24a46192225d",
+      "size": 493
+    },
+    "reports/opal_frontier_g3_d6_design/07_candidate_design_grid.csv": {
+      "csv_rows": 16,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "1a0384a68b92c70f56e34a67f6605193dae586a646ed2da18500b9a6bea3429d",
+      "size": 609
+    },
+    "reports/opal_frontier_g3_d6_design/08_risk_control_assurance.csv": {
+      "csv_rows": 16,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "cddfc5a085aff2a78bfebc1ee8c7ebc72a4a71028ec14268a45765ec20f1ce7d",
+      "size": 718
+    },
+    "reports/opal_frontier_g3_d6_design/09_sensitivity_precision.csv": {
+      "csv_rows": 16,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "34858e2e80b1ecf1097497c00393f74bffb900fd77789ffb7ec02fa1a763307e",
+      "size": 619
+    },
+    "reports/opal_frontier_g3_d6_design/10_safe_policy_power.csv": {
+      "csv_rows": 1,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "5bd3ecf296be512a27175b5fd8eb01ba9992bf769b5bae063fa685764277b2fe",
+      "size": 206
+    },
+    "reports/opal_frontier_g3_d6_design/11_compute_budget.csv": {
+      "csv_rows": 1,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "a8f3007b567c06032714e14e8b1d29207106c234b02bef5e26601a80221fa353",
+      "size": 111
+    },
+    "reports/opal_frontier_g3_d6_design/12_selected_design.csv": {
+      "csv_rows": 1,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "5296a27e8b4064a3a4a7072ec904ab6b16cc46d39950fa13072ec0cb142c849f",
+      "size": 369
+    },
+    "reports/opal_frontier_g3_d6_design/13_alpha_registry.csv": {
+      "csv_rows": 3,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "526f6fda5fec57dfa35d605547ad3da7ac926743384fffe5a8fb3768ff2493b5",
+      "size": 134
+    },
+    "reports/opal_frontier_g3_d6_design/14_seed_namespace_registry.csv": {
+      "csv_rows": 3,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "4661bbb103b74c93d6725e23629db1a921259dc6f125523ca709bba90e28b087",
+      "size": 176
+    },
+    "reports/opal_frontier_g3_d6_design/15_design_integrity_checks.csv": {
+      "csv_rows": 8,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "94c19f0b65c19cda18f0a92928d323b4c311dc38477d1d8cb3b3617956d26d65",
+      "size": 360
+    },
+    "reports/opal_frontier_g3_d6_design/D6_DESIGN_REPORT.md": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "480e5936f8b6b7fba7f5e08b3e1bd03f460805f705e7f5cdf0aec22a9c58e2b5",
+      "size": 1690
+    },
+    "reports/opal_frontier_g3_d6_design/D6_DESIGN_RESULT.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:39:31Z",
+      "present": true,
+      "sha256": "0311c56df64f298632980bbc58e019b7e2ad6d828fcf4b08fb0a9c2676a40b70",
+      "size": 1216
+    },
+    "reports/opal_frontier_g3_d6_design/_cache_null.npy": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:27:06Z",
+      "present": true,
+      "sha256": "bd249e4be6eb3841f78ddd5da76d93416d8c117afd8b8586591e124b89b92a8f",
+      "size": 5672
+    },
+    "reports/opal_frontier_g3_d6_design/_cache_pos.npy": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:27:06Z",
+      "present": true,
+      "sha256": "b0118f3fce5c76fff501bacac35598416b381e62fab67459b73a0767527d8d55",
+      "size": 37088
+    },
+    "reports/opal_frontier_g3_d6_design/d6_design_validation.json": {
+      "csv_rows": null,
+      "mtime_utc": "2026-07-25T02:41:54Z",
+      "present": true,
+      "sha256": "ab3439a3c54ee561defd419fa067ccb22f631c4a863581b33c3fdf00d2475202",
+      "size": 1194
+    }
+  },
+  "n_files": 32,
+  "old_code_tree_hash": "bfa7781310bf46cdac4cc2c86df09a988df23d03d88c4a84acfbdb7aa53e4b7e",
+  "old_frozen_config_sha256": "401de7de51675cd589d12f1e042337b781f910addb0499ec916204c815e120a3",
+  "old_readiness_sha256": "161dce6e1a4a81a588288a55df7a0f92a7064f4dfedaa2fa1a68253729924ece",
+  "old_readiness_status": "READY_TO_IMPLEMENT_OPAL_FRONTIER_G3_D6",
+  "purpose": "Immutable snapshot of the old (revoked) D6 design; the corrigendum writes only NEW paths.",
+  "schema": "OPAL_FRONTIER_G3_D6_PRECORRIGENDUM_V1_HASHES"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_SMOKE_CONFIG_V1",
+  "study_id": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1",
+  "run_role": "SMOKE",
+  "evidentiary": false,
+  "parent_hashes": {
+    "frozen_config": "config/opal_frontier_g3_d6_corrigendum_v1_frozen.json",
+    "certification_status": "governance/OPAL_FRONTIER_G3_D6_DESIGN_CERTIFICATION_V1_STATUS.json"
+  },
+  "primary_unit": "distinct_fixture_one_fresh_campaign",
+  "m_primary": 1,
+  "banks_per_campaign": 200,
+  "K0": 1,
+  "risk_alpha": 0.005,
+  "fpr_target": 0.05,
+  "n_pos_cal": 0,
+  "partition_counts": {
+    "NULL_TUNING": 110,
+    "NULL_RISK_LOCK": 150,
+    "NULL_VALIDATION": 150,
+    "POSITIVE_VALIDATION": 150
+  },
+  "seed": {
+    "mode": "public",
+    "public_namespace": "D6C_IMPLEMENTATION_SMOKE_V1",
+    "note": "smoke uses a PUBLIC SHA-256 namespace; no secret seed; non-evidentiary mechanical check only"
+  },
+  "frozen_score_source": "design/frontier_d6/corrigendum_v1/d6c_common.py",
+  "author_signed": false
+}

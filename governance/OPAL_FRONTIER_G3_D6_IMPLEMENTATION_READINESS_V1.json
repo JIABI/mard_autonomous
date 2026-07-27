@@ -1,0 +1,31 @@
+{
+  "author_signed": false,
+  "calibration_run_permitted": false,
+  "conditions": {
+    "audit_only_pass": true,
+    "d6_behavior_tests_ge_30": true,
+    "full_regression_pass": true,
+    "implementation_gate_pass": true,
+    "run_gate_refuses_validation_without_calibration": true,
+    "run_gate_refuses_without_commitment": true,
+    "scorer_equivalence": true,
+    "smoke_validator_pass": true,
+    "zero_history_drift": true
+  },
+  "created_utc": "2026-07-25T16:15:00Z",
+  "d6_behavior_tests_passed": 35,
+  "experiment_run_permitted": false,
+  "full_regression_tests_passed": 815,
+  "implementation_permitted": true,
+  "independent_validation_permitted": false,
+  "next_step": "author runs the external SECRET seed ceremony (register commitments, calibration, then independent validation); this task did not create seeds or run formal calibration/validation",
+  "not_ready_reasons": [],
+  "readiness_marker": "READY_FOR_D6_SECRET_SEED_CEREMONY",
+  "schema": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V1",
+  "scorer_equivalence": {
+    "equivalent": true,
+    "max_abs_diff": 0.0
+  },
+  "smoke_passed": true,
+  "status": "D6_IMPLEMENTATION_V1_FIXED_VERIFIED"
+}

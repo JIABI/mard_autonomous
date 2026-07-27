@@ -1,0 +1,15 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_STAGE2_V2_FREEZE_MANIFEST_V1",
+  "power_status": "STAGE2_V2_POWER_CERTIFIED",
+  "chosen_fixtures_per_stratum": 40,
+  "frozen_config_sha256": "8c17c0f1de4321e1fcc3bd2bf7c619de21db19c6ecc7b1650f992d4672719ad7",
+  "audit_sha256": "209a5dbf4423afd377e5e443e2e09ca54e4ee8ca7d81e4e9bd745cbaafefb0d3",
+  "power_report_sha256": "ba0d978a654010f8f8e1d781b23b670803353cc44fa5b967dac7ab42b74ce28b",
+  "v1_freeze_sha256": "163422c1e819a3e12b832fc7975ef6aa3bd81f96a793c02dd1973affc9e3b633",
+  "code_sha256": {
+    "compute_power_inference_v2.py": "79871ab32781c01449a77b3a8c9938aa093b2b24c12598c7402f7b843707f7c6",
+    "freeze_stage2_v2.py": "509cff19bdbdea8df10ab48cf0f3b2eecc19437227bed9544122edef651fe7c0",
+    "stage2_v2_common.py": "b9b93627a48fde1ad67ae5ddf453cfc55c7a476fd06b7393c4f014b6bdf4654d",
+    "validate_stage2_v2.py": "ac91671680b9425c3c609f4f1378b7528da2b8923d02787d8d876e481215aac7"
+  }
+}

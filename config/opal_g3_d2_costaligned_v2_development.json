@@ -1,0 +1,621 @@
+{
+  "schema_version": "OPAL-G3-D2-COSTALIGNED-v2",
+  "run_role": "development",
+  "protocol_status": "DRAFT_COSTALIGNED_V2_NOT_FROZEN",
+  "selection_salt": "OPAL-G3-PUBLIC-DATA-20260720-v1",
+  "governance": {
+    "data_selection_protocol": "governance/OPAL_DATA_SELECTION_PROTOCOL.md",
+    "data_source_registry": "governance/OPAL_DATA_SOURCE_REGISTRY.csv",
+    "license_audit": "governance/OPAL_LICENSE_AUDIT.md",
+    "third_party_notices": "governance/THIRD_PARTY_NOTICES.md",
+    "method_protocol": "protocol/OPAL_METHOD_PROTOCOL.md",
+    "power_report": "protocol/OPAL_POWER_AND_COMPUTE_REPORT.md",
+    "external_evaluation_authorized": false,
+    "confirmatory_authorized": false,
+    "note": "All external/confirmatory phases are fail-closed. This config drives development and non-evidentiary smoke only. Formal sample sizes and freeze come from the power report."
+  },
+  "phase_gates": {
+    "development": "OPEN",
+    "public_data_ingestion": "REQUIRES_REGISTRY_PASS",
+    "specification_locked_external": "BLOCKED_UNTIL_FREEZE",
+    "confirmatory_simulation": "BLOCKED_UNTIL_FREEZE_AND_UNSEEN_SEED"
+  },
+  "seeds": {
+    "development": 20260901,
+    "internal_validation": 20260902,
+    "confirmatory": 20260903,
+    "future": 20260904,
+    "smoke": 7
+  },
+  "simulator": {
+    "mechanism_families": [
+      "stable_immobile",
+      "trackable_nonsubstitutable_drift",
+      "substitutable_drift",
+      "chase_noise_execution_dominant",
+      "boundary_mixed_ood"
+    ],
+    "planning_cohort_sizes": {
+      "development": 720,
+      "internal_validation": 300,
+      "confirmatory": 600,
+      "smoke": 45
+    },
+    "planning_defaults_note": "Planning defaults only; formal sizes are fixed by the frozen power report, not here.",
+    "episodes_per_bank_seed": 96,
+    "smoke_episodes_per_bank_seed": 8,
+    "episodes_per_cell": 96,
+    "smoke_episodes_per_cell": 8,
+    "sample_unit_note": "episodes_per_bank_seed is the operative D2 field: 96 episodes are passed to evaluate_k() separately for each (bank, seed, K, executor). The legacy name episodes_per_cell is retained ONLY as a migration alias (identical value) and is recorded in the generation manifest.",
+    "evaluation_seeds": 8,
+    "smoke_evaluation_seeds": 4,
+    "crn_enabled": true,
+    "family_dims": 3,
+    "history_steps": 3
+  },
+  "friction": {
+    "grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "primary_phi": 1.0,
+    "phi_max": 2.0,
+    "contract_components": {
+      "success_value": 1.0,
+      "reservation_cost_per_unit": 0.0099,
+      "setup_cost_per_block": 0.0099,
+      "idle_reserved_cost_per_unit": 0.004,
+      "cancellation_cost_per_unit": 0.006,
+      "spot_purchase_premium": 0.02,
+      "adaptive_decision_cost": 0.0033,
+      "delay_cost_per_unit": 0.0,
+      "probe_cost_per_episode": 0.06585,
+      "info_cost_scales_with_phi": false
+    },
+    "phi_scaling_note": "phi scales ONLY the registered commitment-friction components (reservation, setup, idle, cancellation) per the contract; info/decision costs are not assumed to share the coefficient unless the frozen contract says so."
+  },
+  "capacity": {
+    "levels": [
+      0,
+      1,
+      2
+    ],
+    "max_level": 2,
+    "level_semantics": "K post-time-zero adaptive decisions reservable at bank/block level"
+  },
+  "underwrite": {
+    "model_family": "mechanism_aware_moe_v1",
+    "expert_count_selection": "development_split_bic",
+    "expert_count_search": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ridge_penalty": 1.0,
+    "observable_features": [
+      "survey_variance",
+      "trend_signal_norm",
+      "history_step_variance",
+      "tracker_residual_variance",
+      "process_proxy_variance",
+      "execution_noise_ratio_estimate",
+      "execution_noise_ratio_ci_width"
+    ],
+    "forbidden_features": [
+      "generator_class",
+      "latent_state",
+      "counterfactual_outcome",
+      "future_observation",
+      "binary_success",
+      "oracle"
+    ],
+    "abstain_on_unsupported_family": true,
+    "abstention_ood_quantile": 0.98,
+    "include_static_moe_ablation": true
+  },
+  "acquire": {
+    "probe_menu": [
+      {
+        "probe_id": "cheap_survey",
+        "cost": 0.02,
+        "noise": 0.3,
+        "latency": 0,
+        "mechanism_sensitivity": "survey"
+      },
+      {
+        "probe_id": "tracker_probe",
+        "cost": 0.06585,
+        "noise": 0.1,
+        "latency": 1,
+        "mechanism_sensitivity": "execution_noise"
+      },
+      {
+        "probe_id": "drift_probe",
+        "cost": 0.09,
+        "noise": 0.08,
+        "latency": 2,
+        "mechanism_sensitivity": "drift"
+      }
+    ],
+    "evoi_levels": [
+      "bank",
+      "fleet"
+    ],
+    "min_net_evoi": 0.0,
+    "max_probes_per_bank": 8,
+    "evoi_note": "A probe is acquired only if expected downstream policy-value improvement exceeds probe cost (decision-focused EVOI), never for generic uncertainty reduction."
+  },
+  "exercise": {
+    "frozen_executor": "MRAD",
+    "second_executor": "tracker_running_mean",
+    "adaptive_noise_only_for_adaptive_policies": true,
+    "nominal_tracker_to_process_ratio": 0.5,
+    "microgate_margin": 0.0,
+    "microgate_margin_note": "0.0 is the mathematical definition (exercise iff estimated net value > 0), not an empirically tuned value.",
+    "exercise_lcb_level": 0.5,
+    "spot_microgate_margin": 0.05,
+    "delta_p_uncertainty_scale": 0.1,
+    "incremental_value_model": {
+      "model": "frozen_observable_calibrated_success_shape",
+      "tol_base": 0.25,
+      "tol_subst_gain": 0.5,
+      "nominal_difficulty": 0.475,
+      "scale_base": 0.15,
+      "scale_proc_gain": 0.1,
+      "residual_base": 0.15,
+      "residual_r_gain": 0.5,
+      "tie_jitter": 0.0,
+      "note": "FEASIBLE incremental-success-probability model: registered calibrated shape driven by the observable coordinate posterior (s) and observable process scale (proc_hat) and execution ratio (r). Never consumes generator truth. Parameters are the registered nominal calibration, not tuned to outcomes; nominal_difficulty is the fleet-prior difficulty (true per-bank difficulty is latent and not used)."
+    }
+  },
+  "observable_information_contract": {
+    "coordinates": [
+      "r",
+      "d",
+      "s"
+    ],
+    "coordinate_grid_keys": {
+      "r": "exec_process_ratio",
+      "d": "normalized_drift",
+      "s": "cell_substitutability"
+    },
+    "fleet_prior": {
+      "r": 1.0,
+      "d": 0.7,
+      "s": 0.45,
+      "d_var": 0.6,
+      "s_var": 0.25,
+      "trend_ref": 0.7,
+      "r_var": 4.0
+    },
+    "coordinate_support": {
+      "r": [
+        0.1,
+        8.0
+      ],
+      "d": [
+        0.0,
+        3.0
+      ],
+      "s": [
+        0.0,
+        0.95
+      ]
+    },
+    "coordinate_transform": {
+      "r": "log",
+      "note": "execution/process ratio modeled on log scale internally; posterior means/vars are clipped to the registered support derived from the D1/D2 mechanism grid + OOD band, NOT from outcomes. Non-identifiable MA(1) -> fleet prior + wide-but-finite variance."
+    },
+    "prior_variance_floor": 0.02,
+    "trend_to_drift_gain": 0.2,
+    "value_model_ridge": 1.0,
+    "characterization_obs_noise": 0.05,
+    "characterization_declared_cost_per_coord": 0.05,
+    "note": "r partially identified by survey MA(1) ratio; d weakly by trend signal; s ONLY by the substitute-response probe. The coordinate->p(K) value model is cross-fitted on characterized development label banks (acquisition explicitly declared and costed in fleet_label_acquisition_events); mechanism labels never appear as direct feasible-policy features."
+  },
+  "evoi": {
+    "posterior_predictive_mc": 64,
+    "smoke_posterior_predictive_mc": 24,
+    "lcb_level": 1.0,
+    "nondecision_acq_cost_floor": 0.0,
+    "probe_cost_sensitivity_grid": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "note": "decision-focused posterior-predictive EVOI. PRIMARY result is tied to the registered probe cost; the sensitivity grid is a SECONDARY analysis only and must not select the primary cost."
+  },
+  "settle": {
+    "estimators": [
+      "no_recycle",
+      "naive_recycle",
+      "ips",
+      "doubly_robust"
+    ],
+    "audit_rates": [
+      0.0,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "min_overlap": 0.1,
+    "min_ess_fraction": 0.3,
+    "max_weight": 20.0,
+    "time_fleet_split": true,
+    "propensity_mc_replicates": 400,
+    "propensity_mc_se_tolerance": 0.05,
+    "propensity_estimation_note": "budget-matched random-arm propensities estimated by a SEPARATELY seeded Monte-Carlo over the exact constrained allocator; MC replicates registered here; MC error reported and validated against propensity_mc_se_tolerance."
+  },
+  "arms": [
+    "one_look_no_reserve",
+    "reserve_all_mrad",
+    "fixed_eight_probe_g2",
+    "static_moe_qualifier",
+    "am_evoi_no_option",
+    "full_opal",
+    "random_budget_matched",
+    "class_only_low_info",
+    "uncertainty_only_acquisition",
+    "info_gain_untargeted_acquisition"
+  ],
+  "oracle": {
+    "levels": [
+      "contract_oracle",
+      "information_oracle",
+      "full_action_space_oracle"
+    ],
+    "cross_fit_halves": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "descriptive_only": true
+  },
+  "fleet": {
+    "sizes": [
+      25,
+      50,
+      100,
+      200,
+      400
+    ],
+    "replicates_per_size": 30,
+    "smoke_sizes": [
+      5,
+      10
+    ],
+    "smoke_replicates": 3
+  },
+  "inference": {
+    "familywise_alpha": 0.05,
+    "bootstrap_replicates": 2000,
+    "smoke_bootstrap_replicates": 500,
+    "simultaneous_band_method": "max_t_over_friction_grid",
+    "phi_star_censoring": "right_censored_if_no_supported_crossing"
+  },
+  "external": {
+    "olympus_registry": "governance/OPAL_OLYMPUS_BENCHMARK_REGISTRY.csv",
+    "chambers_registry": "governance/OPAL_CAUSAL_CHAMBERS_TASK_REGISTRY.csv",
+    "eligible_pool": "governance/OPAL_EXTERNAL_ELIGIBLE_POOL.csv",
+    "selection_manifest": "governance/OPAL_EXTERNAL_SELECTION_MANIFEST.csv",
+    "min_olympus_families": 3,
+    "min_chamber_physical_tasks": 1
+  },
+  "d2_mechanism_grid": {
+    "execution_process_ratio": [
+      0.25,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "normalized_drift": [
+      0,
+      0.5,
+      1.5
+    ],
+    "substitutability": [
+      0,
+      0.5,
+      0.9
+    ],
+    "cells": 45,
+    "cell_weighting": "equal_balanced_no_tuning",
+    "banks_per_cell": 16,
+    "smoke_banks_per_cell": 1,
+    "ood_banks": 90,
+    "smoke_ood_banks": 3,
+    "total_in_support_banks": 720,
+    "total_generated_banks": 810,
+    "bank_accounting_note": "720 in-support = 45 cells x 16 banks/cell; 90 OOD (separate stratum, excluded from underwriter training / primary cell-balanced estimand / primary threshold selection); 810 total generated."
+  },
+  "d2_commitment_modes": [
+    "fully_reversible",
+    "soft_commitment",
+    "strong_commitment",
+    "hard_commitment"
+  ],
+  "d2_probe_contract": [
+    {
+      "probe_id": "repeated_tracker_probe",
+      "target_coordinate": "execution_process_ratio",
+      "n_measurements": 6,
+      "per_measurement_cost": 0.02,
+      "resource_cost": 0.12,
+      "latency_steps": 1,
+      "obs_noise": 0.6,
+      "effective_obs_noise": 0.24494897427831783,
+      "support_requirement": "paired repeated tracker readings under the same state/action",
+      "likelihood": "Gaussian(mean=true_coord, sd=obs_noise/sqrt(n))",
+      "posterior_update": "conjugate Gaussian (mean and variance move)",
+      "causal_chamber_analogue": "repeated sensor readings at fixed actuator setpoint"
+    },
+    {
+      "probe_id": "temporal_probe",
+      "target_coordinate": "normalized_drift",
+      "n_measurements": 4,
+      "per_measurement_cost": 0.03,
+      "resource_cost": 0.12,
+      "latency_steps": 2,
+      "obs_noise": 0.5,
+      "effective_obs_noise": 0.25,
+      "support_requirement": "ordered temporal measurement sequence",
+      "likelihood": "Gaussian(mean=true_coord, sd=obs_noise/sqrt(n))",
+      "posterior_update": "conjugate Gaussian (mean and variance move)",
+      "causal_chamber_analogue": "time-ordered sensor sequence under drift"
+    },
+    {
+      "probe_id": "substitute_response_probe",
+      "target_coordinate": "substitutability",
+      "n_measurements": 3,
+      "per_measurement_cost": 0.04,
+      "resource_cost": 0.12,
+      "latency_steps": 1,
+      "obs_noise": 0.4,
+      "effective_obs_noise": 0.23094010767585033,
+      "support_requirement": "response to a registered alternative action",
+      "likelihood": "Gaussian(mean=true_coord, sd=obs_noise/sqrt(n))",
+      "posterior_update": "conjugate Gaussian (mean and variance move)",
+      "causal_chamber_analogue": "response to an alternative actuator setting"
+    }
+  ],
+  "d2_development_design": {
+    "total_in_support_banks": 720,
+    "episodes_per_cell": 96,
+    "seeds": 8,
+    "label_crossfit_seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "evaluation_seeds": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "capacity_levels": [
+      0,
+      1,
+      2
+    ],
+    "executors": [
+      "MRAD",
+      "tracker_running_mean"
+    ],
+    "expert_search": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "d2_runs_allowed": 1,
+    "note": "single D2 development run; IV/confirmatory sizes remain UNSET (powered from D2 variance)"
+  },
+  "d2_inference": {
+    "independent_analysis_unit": "bank",
+    "primary_estimand": "cell_balanced_equal_resource_frontier",
+    "cell_weighting": "equal_across_45_cells",
+    "ood_reported_separately": true,
+    "familywise_alpha": 0.05,
+    "target_power": 0.8,
+    "minimum_success_difference": 0.0075,
+    "minimum_cell_balanced_regret": 0.01,
+    "minimum_phase_boundary_shift": 0.5,
+    "phase_boundary_shift_interpretation": "JOINT_TWO_REGIME_MAXT_v4",
+    "minimum_oracle_recovery_fraction": 0.5,
+    "maximum_information_cost": "AUTHOR_PENDING_max_information_cost",
+    "equal_resource_tolerance": 0.02,
+    "equal_resource_target_budget": "AUTHOR_PENDING_target_budget_and_resource_definition",
+    "equal_resource_resource_definition": "AUTHOR_PENDING_which_costs_count_toward_matched_budget",
+    "primary_comparator": "reserve_all_with_microgate",
+    "friction_contrast": "full_opal_minus_primary_comparator",
+    "friction_contrast_selection": "fixed_registered_primary_comparator",
+    "ood_coverage_grid": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "simultaneous_band_method": "max_t_over_pooled_friction_grid_and_registered_contrasts",
+    "studentization": "bootstrap_sd_paired_contrast",
+    "minimum_registered_cells": 45,
+    "minimum_banks_per_cell": 1,
+    "primary_multiplicity_family_members": [
+      "C2_flexible_vs_hard_primary_phi",
+      "C3_friction_response_boundary_existence",
+      "C5_regret_noninferior"
+    ],
+    "max_t_family_id": "OPAL_D2_PRIMARY_POOLED_v1",
+    "ood_high_uncertainty_value": 1000000.0,
+    "c1_common_support_note": "C1 (equal-resource superiority) is included in the primary family ONLY IF the OPAL/comparator resource supports overlap (see reports/C1_COMMON_SUPPORT_FEASIBILITY.md). If they do not overlap it is downgraded to a descriptive feasibility frontier by AUTHOR signature.",
+    "bootstrap_replicates_note": "bootstrap replicate counts live in config.inference (bootstrap_replicates / smoke_bootstrap_replicates), consumed by reduce_d2",
+    "bootstrap_seed_derivation": "sha256(master_seed, arm, executor, phi, mode) via governance.stable_seed (NO python hash())",
+    "design_effect_note": "episodes and seeds within a bank are repeated observations; CIs use bank as the independent unit with a design-effect inflation for within-bank correlation.",
+    "margin_status": "PENDING_AUTHOR_FREEZE",
+    "note": "All scientific margins/thresholds live here (never hard-coded in reducers). Values are freeze-CANDIDATE defaults; the author confirms or revises them before AUTHOR_FROZEN_D2. They were NOT chosen from smoke outcomes.",
+    "maximum_runtime_information_cost": "MECHANICAL_from_probe_contract_max_panel",
+    "maximum_lifecycle_information_cost": "MECHANICAL_operational_plus_shared_over_H",
+    "equal_resource_operational": "AUTHOR_PENDING_operational_equal_resource_definition",
+    "equal_resource_lifecycle": "AUTHOR_PENDING_lifecycle_equal_resource_definition_given_H",
+    "cost_estimand_scales": [
+      "operational",
+      "lifecycle"
+    ]
+  },
+  "result_schema": "OPAL-G3-D2-RESULT-v2",
+  "cost_schema": "OPAL-G3-D2-COST-v4",
+  "costaligned_v2_note": "Future-development estimand redesign. Does NOT modify or reinterpret the existing exploratory run outputs/opal_g3_d2_exploratory_full_rerun_20260721, which remain valid diagnostic-only results. New estimands apply to future development and later phases only. No author signature, no AUTHOR_CONFIRMED, not confirmatory.",
+  "episode_semantics": {
+    "training_label_acquisition": {
+      "role": "one-off supervised label draws to fit coordinate value model / MoE",
+      "cost_treatment": "charged ONCE into shared model-development pool",
+      "source_field": "d2_development_design.label_crossfit_seeds x episodes_per_cell x capacity_levels",
+      "counts_as_information_cost": false
+    },
+    "monte_carlo_integration": {
+      "role": "posterior-predictive / EVOI / bootstrap / CRN integration draws",
+      "cost_treatment": "computational precision only; no information/resource charge unless a compute price is pre-registered",
+      "counts_as_information_cost": false
+    },
+    "evaluation": {
+      "role": "independent policy/oracle scoring and confidence intervals",
+      "cost_treatment": "not information, not training; runtime probe on deployment episodes is the ONLY runtime information cost",
+      "source_field": "d2_development_design.evaluation_seeds",
+      "counts_as_information_cost": false
+    }
+  },
+  "deployment_amortization_contract": {
+    "deployment_amortization_population": 100000,
+    "amortization_population_source": "AUTHOR_SPECIFIED_PREDEVELOPMENT_SIMULATION_REFERENCE_SCENARIO_V1_100000_BANK_LEVEL_DEPLOYMENTS_PER_FROZEN_MODEL_LIFETIME",
+    "must_not_be_derived_from": [
+      "evaluation_sample_size",
+      "C1_overlap",
+      "C7_pass_fail",
+      "any_observed_or_ideal_result"
+    ],
+    "descriptive_sensitivity_grid": [
+      720,
+      10000,
+      100000,
+      1000000
+    ],
+    "sensitivity_grid_rule": "DESCRIPTIVE ONLY; must never auto-select the most favourable H",
+    "fail_closed_code_when_pending": "UNEVALUABLE_DEPLOYMENT_HORIZON_NOT_FROZEN",
+    "note": "development/IV/confirmatory read the SAME frozen H and the SAME development model-cost ledger",
+    "contract_path": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V1.json",
+    "contract_sha256": "f047573a57e70b9942c30ccae4a47e3d2d2c475af37aae823f92aeca5afe6257",
+    "status": "DEVELOPMENT_PRE_SPECIFIED_NOT_AUTHOR_SIGNED",
+    "shared_model_cost_per_deployment": 0.02845152
+  },
+  "cost_estimands": {
+    "operational_resource_cost": [
+      "commitment_cost_scaled",
+      "spot_resource",
+      "decision_cost",
+      "delay_cost",
+      "runtime_probe_information_cost"
+    ],
+    "lifecycle_resource_cost": [
+      "operational_resource_cost",
+      "total_shared_training_cost/H",
+      "total_shared_characterization_cost/H"
+    ],
+    "report_both_scales": true,
+    "prohibition": "significance must NOT be manufactured by choosing a cost scale or an amortization horizon"
+  },
+  "c4_future_regimes": {
+    "active_decision_focused": "full OPAL with registered decision-focused probes, probe-updated posterior",
+    "static_moe_no_probe": "identical frozen underwriter/K/executor/cost/CRN; survey+prior only, NO runtime probe",
+    "comparator": "reserve_all_with_microgate",
+    "phi_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "estimand": "phi_star_static - phi_star_active",
+    "inference": "joint max-t simultaneous band over BOTH regimes and all phi; phi* by simultaneous-band inversion",
+    "censoring_rule": "finite phi* only on a supported sign crossing; either regime censored -> shift INCONCLUSIVE/CENSORED; no extrapolation beyond grid",
+    "minimum_phase_boundary_shift": 0.5,
+    "margin_scope": "FUTURE pre-registered margin ONLY; must not rewrite the current exploratory C4 (which stays CENSORED/no_crossing)",
+    "report_scales": [
+      "operational",
+      "lifecycle"
+    ]
+  },
+  "nested_cv": {
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "unit": "bank",
+    "balance": "mechanism_cell",
+    "expert_search": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "minimum_expert_support": 20,
+    "select_on": "out_of_fold_regret_or_proper_scoring_rule_aligned_with_final_K_decision",
+    "degenerate_single_expert_status": "DEGENERATE_SINGLE_EXPERT",
+    "iv_confirmatory": "load frozen development artifacts ONLY; no refit / no expert reselection / no recalibration"
+  },
+  "k_decision_rule": {
+    "method": "unified_net_value_lower_confidence_bound",
+    "value": "predicted incremental success minus operational action cost of that K",
+    "shared_model_cost": "subtracted ONCE at policy lifecycle level, never across-K",
+    "cross_fitted": true,
+    "uses_evaluation_outcomes": false,
+    "tie_break": "smallest_K_then_lexicographic_deterministic",
+    "oracle_role": "independent evaluation only; never in training/tuning"
+  },
+  "probe_evoi_rule": {
+    "objective": "expected_net_operational_utility_gain",
+    "coordinates": [
+      "r",
+      "d",
+      "s"
+    ],
+    "allow_no_probe": true,
+    "subtract_probe_cost_and_latency": true,
+    "draws": "monte_carlo_integration (not an information cost)",
+    "runtime_information_cost": "the realized probe observation only",
+    "threshold_selected_in": "development_inner_fold",
+    "max_probe_panel_per_bank": 3,
+    "net_evoi_threshold_grid": [
+      0.0,
+      0.001,
+      0.005,
+      0.01
+    ],
+    "threshold_inner_folds": 4
+  },
+  "phase": "development"
+}

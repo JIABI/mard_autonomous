@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "checks": {
+    "json_non_runnable": true,
+    "schema_v2": true,
+    "status_not_frozen": true,
+    "d2_not_prejudged_null": true,
+    "md_required_present": true,
+    "md_forbidden_absent": true,
+    "gross_omega_can_be_negative": true,
+    "net_omega_star_nonneg_with_no_probe": true,
+    "monotonicity_truth_only": true,
+    "no_single_raw_maxT": true,
+    "outer_holm": true,
+    "endpoint_registry_4": true,
+    "fpr_mor_derived_not_in_f1": true,
+    "pc4_estimation_objective_default": true,
+    "hstar_no_finite_rule": true,
+    "safe_k_three_epsilons": true,
+    "safe_k_no_loosen_via_switch_rate": true,
+    "per_bank_lcb_forbidden_pc2": true,
+    "rho_no_point_ratio": true,
+    "rho_fieller": true,
+    "unit_is_cell": true,
+    "design_tooling_isolated_flag": true,
+    "no_frozen_or_ready_marker": true,
+    "author_thresholds_specified": true,
+    "future_calibration_fields_null": true,
+    "selection_basis_recorded": true,
+    "not_from_d2_performance": true,
+    "author_not_signed": true,
+    "g0_lt_g1": true,
+    "fpr_mor_arithmetic_identity": true,
+    "delta_harm_ceiling_identity": true,
+    "tau_grid_frozen_numeric_tau_null": true
+  },
+  "md_missing": [],
+  "md_forbidden_present": [],
+  "author_specified": {
+    "opportunity/g0_null_upper": true,
+    "opportunity/g1_positive_lower": true,
+    "rho/rho_min": true,
+    "diagnostic/oc_targets/S_min": true,
+    "diagnostic/oc_targets/Sp_min": true,
+    "safe_k/r_max_switch_rate_cap": true,
+    "safe_k/epsilon_quantities/epsilon_max_confirmatory_tolerance/value": true,
+    "safe_probe/p_min": true,
+    "multiplicity/alpha": true
+  },
+  "future_fields_null": {
+    "safe_k/tau": true
+  },
+  "design_tooling_imports": {
+    "ok": true,
+    "violations": {}
+  }
+}

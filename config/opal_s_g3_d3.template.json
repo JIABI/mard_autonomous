@@ -1,0 +1,715 @@
+{
+  "schema_version": "opal_s_g3_d3_prereg_template_2",
+  "study_id": "OPAL_S_G3_D3",
+  "run_role": "TEMPLATE_NOT_RUNNABLE",
+  "protocol_status": "author_thresholds_specified_power_feasible_pending_d2_freeze_and_d3_design_freeze",
+  "max_declarable_status": "READY_FOR_AUTHOR_SELECTION_OF_D3_DESIGN_INPUTS",
+  "protocol_document": "protocol/OPAL_S_G3_D3_PREREGISTRATION.md",
+  "power_report": "protocol/OPAL_S_G3_D3_POWER_ANALYSIS_V2.md",
+  "author_selection": {
+    "selection_basis": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23",
+    "not_selected_from_d2_observed_performance": true,
+    "author_signed": false,
+    "scientific_thresholds_now_specified": [
+      "g0",
+      "g1",
+      "epsilon_max",
+      "r_max",
+      "rho_min",
+      "S_min",
+      "Sp_min",
+      "alpha",
+      "p_min",
+      "min_action_change",
+      "min_net_gain",
+      "propensity_floor",
+      "tau_grid_and_selection_rule"
+    ],
+    "still_future_development_calibration_outputs": [
+      "tau_numeric",
+      "diagnostic_numeric_threshold",
+      "K0_numeric"
+    ]
+  },
+  "value_utility_contract": {
+    "scale": "d2_v4_operational_utility",
+    "utility_definition": "value * success - operational_resource_cost",
+    "success_value": 1.0,
+    "lifecycle_convention": "d2_v4_shared_cost_over_H",
+    "both_scales_reported_where_cost_enters": true,
+    "outcomes_bounded": true
+  },
+  "population_and_unit": {
+    "population": "registered_AXIS_R_x_AXIS_T_mechanism_cell_grid",
+    "independent_sampling_cluster_unit": "mechanism_cell_fleet_replicate",
+    "bank_within_cell_is_not_independent_unit": true,
+    "aggregation_before_inference": "bank_to_cell"
+  },
+  "lineage": {
+    "predecessor": "opal_g3_d2_adoption_v4",
+    "predecessor_role": "D2_V4_FROZEN_LEGACY_EVIDENCE_GM_INDETERMINATE",
+    "predecessor_hashes": {
+      "raw": null,
+      "summaries": null,
+      "reports": null,
+      "config": null,
+      "code_tree": null
+    },
+    "provenance_corrigendum": null,
+    "forbidden_fixes_carried_from": [
+      "v21",
+      "G2",
+      "G3_D2"
+    ],
+    "additional_rule": "no_scientific_threshold_chosen_by_what_is_easy_to_power"
+  },
+  "preconditions": {
+    "P1_d2_v4_mechanical_repair_reducer_validator_pass": false,
+    "P2_c2_flip_decomposition_and_provenance_corrigendum": false,
+    "P3_d2_v4_five_category_separated_hash_freeze": false,
+    "P4_power_analysis_author_threshold_selection_and_bundle_freeze": false,
+    "correct_ordering": [
+      "revise_prereg",
+      "design_only_power_analysis",
+      "author_selects_thresholds",
+      "d2_repair_c2_decomp_negctrl_adjudication_freeze",
+      "d3_bundle_freeze",
+      "d3_experiment_code_only_after_freeze"
+    ]
+  },
+  "opportunity": {
+    "truth_quantities_simulator_only": {
+      "G_M": "V(oracle over full action class) - V(K0)",
+      "G_X": "V(oracle using X only) - V(K0)",
+      "G_XZ": "V(oracle using X and purchased Z_q) - V(K0)"
+    },
+    "gross_raw_probe_opportunity": {
+      "formula": "Omega_q_raw = V(mandatory post-probe action) - V(pre-probe action) - c_q - c_latency",
+      "can_be_negative": true
+    },
+    "net_optimised_option_value": {
+      "formula": "Omega_star = max(0, max_q Omega_q_raw)",
+      "includes_no_probe_option": true,
+      "guaranteed_nonnegative": true
+    },
+    "no_probe_option_present": true,
+    "monotonicity_identity": {
+      "statement": "0 <= G_X <= G_XZ <= G_M",
+      "scope": "simulator_truth_oracle_only",
+      "requires": [
+        "nested_action_classes",
+        "no_information_no_probe_action_retained",
+        "same_utility_and_cost_scale",
+        "same_population"
+      ],
+      "numerical_tolerance_tol_identity": null,
+      "estimator_violation_is_sampling_diagnostic_not_bug": true,
+      "fail_closed_only_on_truth_replay_beyond_tolerance": true
+    },
+    "strata": [
+      "NULL",
+      "WEAK",
+      "POSITIVE"
+    ],
+    "oc_binding_strata": [
+      "NULL",
+      "POSITIVE"
+    ],
+    "weak_is_descriptive_only": true,
+    "g0_null_upper": 0.005,
+    "g1_positive_lower": 0.02,
+    "g0_g1_selection": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23"
+  },
+  "d2_v4_stratum_adjudication": {
+    "status": "ADJUDICATED_INDETERMINATE_BOUNDARY_UNCERTAINTY",
+    "rule": {
+      "uses_identical_G_M_definition_as_d3": true,
+      "best_fixed_K_in_oracle_action_class": true,
+      "same_utility_cost_population_CRN": true,
+      "if_G_M_lt_g0": "freeze_as_NULL_exemplar",
+      "if_g0_le_G_M_lt_g1": "freeze_as_WEAK_exemplar_descriptive_only",
+      "if_G_M_ge_g1": "not_negative_or_null_control_freeze_in_actual_stratum"
+    },
+    "never_delete_or_rerun_d2_v4": true,
+    "provenance_anchor_read_only": {
+      "source": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2/summaries/11_oracle_gap_summary.csv",
+      "used_for": "adjudication_provenance_only_not_threshold_selection"
+    },
+    "result": {
+      "G_M_operational_cell_balanced": 0.019897657696759167,
+      "simultaneous_ci": [
+        0.01734930917245362,
+        0.02282235912181703
+      ],
+      "g0": 0.005,
+      "g1": 0.02,
+      "stratum": "INDETERMINATE_BOUNDARY_UNCERTAINTY",
+      "inference": "paired cell-stratified bootstrap 2000 reps",
+      "excludes_executor_exercise_gains": true,
+      "note": "CI [0.0173,0.0228] straddles g1=0.020 -> stratum INDETERMINATE (not confidently WEAK or POSITIVE). D2-v4 freezes as legacy evidence, NOT a null control. CI-based (not point).",
+      "source_summary": "outputs/opal_g3_d2_adoption_v4_development_HREF1000/summaries/33_d2_v4_opportunity_truth_adjudication.csv"
+    }
+  },
+  "diagnostic": {
+    "inputs": [
+      "G_X_hat",
+      "Omega_hat",
+      "uncertainty"
+    ],
+    "states": [
+      "OPPORTUNITY",
+      "NO_OPPORTUNITY",
+      "INDETERMINATE"
+    ],
+    "independent_unit": "mechanism_cell_fleet_replicate",
+    "indeterminate_routing": "fixed_K0",
+    "threshold_frozen_on": "independent_calibration_simulations",
+    "indeterminate_handling": {
+      "sensitivity_counts_only_OPPORTUNITY_as_success": true,
+      "safe_routing_specificity_counts_NO_OPPORTUNITY_or_INDETERMINATE_as_safe": true,
+      "strict_three_state_specificity_reported_only_NO_OPPORTUNITY_correct": true
+    },
+    "binding_oc_endpoints": {
+      "sensitivity": {
+        "definition": "P(OPPORTUNITY | POSITIVE)",
+        "limit_field": "S_min",
+        "direction": "geq",
+        "in_f1": true
+      },
+      "safe_routing_specificity": {
+        "definition": "P(NO_OPPORTUNITY or INDETERMINATE | NULL)",
+        "limit_field": "Sp_min",
+        "direction": "geq",
+        "in_f1": true
+      }
+    },
+    "derived_consistency_reports": {
+      "false_positive_rate": {
+        "definition": "P(OPPORTUNITY | NULL)",
+        "identity": "F_max = 1 - Sp_min",
+        "limit_field": "F_max",
+        "direction": "leq",
+        "in_f1": false,
+        "role": "derived_consistency_not_a_separate_hypothesis"
+      },
+      "missed_opportunity_rate": {
+        "definition": "P(not OPPORTUNITY | POSITIVE)",
+        "identity": "M_max = 1 - S_min",
+        "limit_field": "M_max",
+        "direction": "leq",
+        "in_f1": false,
+        "role": "derived_consistency_not_a_separate_hypothesis"
+      }
+    },
+    "oc_targets": {
+      "S_min": 0.9,
+      "Sp_min": 0.95,
+      "F_max": 0.05,
+      "M_max": 0.1,
+      "F_max_derived_from": "1 - Sp_min",
+      "M_max_derived_from": "1 - S_min"
+    },
+    "oc_required_cells_per_stratum": {
+      "NULL": null,
+      "POSITIVE": null
+    },
+    "oc_method": "exact_binomial_one_sided_clopper_pearson",
+    "prevalence_dependent_ppv_fod": {
+      "is_binding_endpoint": false,
+      "if_reported_label": "descriptive_prevalence_dependent_PPV_FOD",
+      "fixed_registered_prevalence": null
+    }
+  },
+  "safe_k": {
+    "baseline_K0": "cross_fitted_global_argmax_Vhat_on_calibration_fold",
+    "K0_in_oracle_action_class": true,
+    "K0_selection_and_freeze_rule": "K0 = argmax_k Vhat(k) on the independent calibration fold in development iteration 1; frozen at DEVELOPMENT_ARTIFACT_FREEZE and migrated byte-identical to IV/confirmatory (never re-selected on IV/confirmatory)",
+    "two_freezes": {
+      "DESIGN_FREEZE": "freezes tau_grid, selection algorithm, r_max, epsilon_max, fold contract (this stage)",
+      "DEVELOPMENT_ARTIFACT_FREEZE": "freezes numeric tau, K0, model artifacts after development iteration 1 (future, not this stage)"
+    },
+    "policy_class": {
+      "form": "single_global_threshold_tau_lcb_deviation",
+      "finite_enumerated_before_freeze": true,
+      "tau_grid_frozen": [
+        0.0,
+        0.0025,
+        0.005,
+        0.01,
+        0.02
+      ],
+      "selection_rule_future_dev_iteration_1": [
+        "evaluate_only_on_independent_calibration_data",
+        "exclude_tau_with_r_switch_UCB_gt_0.20_or_delta_harm_gt_0.025",
+        "among_survivors_pick_highest_simultaneous_LCB_net_value",
+        "tie_break_larger_tau",
+        "if_none_pass_output_global_fixed_K0_no_switch",
+        "never_reselect_on_IV_or_confirmatory"
+      ]
+    },
+    "tau": null,
+    "tau_is_future_development_calibration_output": true,
+    "tau_frozen_on": "independent_calibration_fold",
+    "fold_separation": [
+      "K0_selection",
+      "policy_training",
+      "tau_calibration",
+      "evaluation"
+    ],
+    "guarantee": "cohort_level_simultaneous_over_finite_policy_class",
+    "epsilon_quantities": {
+      "epsilon_max_confirmatory_tolerance": {
+        "value": 0.005,
+        "selection": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23",
+        "role": "fixed_safety_tolerance"
+      },
+      "epsilon_registry_theorem_bound": {
+        "formula": "r_max * delta_harm(tau, alpha)",
+        "role": "must_be_leq_epsilon_max_for_PC2"
+      },
+      "epsilon_realized_reportable": {
+        "formula": "r_switch_UCB * delta_harm(tau, alpha)",
+        "role": "reportable_only_never_changes_decision"
+      },
+      "required_delta_harm_ceiling": {
+        "value": 0.025,
+        "derivation": "epsilon_max / r_max = 0.005 / 0.20",
+        "if_no_tau_meets_it": "output_design_block_or_degrade_to_no_switch_K0_never_raise_epsilon_or_r_max"
+      }
+    },
+    "r_max_switch_rate_cap": 0.2,
+    "r_switch_UCB_method": "one_sided_or_simultaneous_upper_confidence_bound_not_raw_rate",
+    "pc2_support_requires": [
+      "cohort_lower_bound_geq_minus_epsilon_max",
+      "epsilon_registry_leq_epsilon_max"
+    ],
+    "higher_switch_rate_cannot_loosen_margin": true,
+    "per_bank_independent_lcb_forbidden_for_pc2": true
+  },
+  "safe_probe": {
+    "gate": [
+      "action_change_prob >= p_min",
+      "lcb_net_gain > 0"
+    ],
+    "p_min": 0.1,
+    "data_roles_disjoint": [
+      "development_calibration_exploration",
+      "staged_deployment_costed_pilot",
+      "confirmatory_policy_evaluation"
+    ],
+    "forced_exploration": {
+      "rate": "DERIVED_BY_DESIGN_POWER_ANALYSIS_NOT_HAND_SET",
+      "randomization_unit": "stratified_eligible_bank",
+      "propensity_known_with_positive_floor": true,
+      "propensity_floor": 0.2,
+      "action_change_model": "bernoulli_on_exploration_data",
+      "net_gain_model": "continuous_bounded_on_exploration_data",
+      "min_detectable_action_change_rate": 0.1,
+      "min_net_probe_gain": 0.01,
+      "pilot_bank_count": null,
+      "isolated_from_evaluation_folds": true,
+      "total_probe_cost_cap": {
+        "formula": "1.10 * required_explored_banks * registered_per_probe_resource_cost",
+        "safety_margin_fraction": 0.1,
+        "margin_is_design_only_never_result_dependent": true,
+        "rounded_up_to_min_integer_probe_count": true,
+        "value": null
+      },
+      "early_stop_rule": "safety_or_cost_cap_or_statistical_futility_only_never_temporary_results",
+      "positivity_validator_required": true,
+      "ipw_variance_inflation_reported": true,
+      "all_exploration_cost_enters_staged_arm_and_Hstar": true
+    }
+  },
+  "environment": {
+    "axes": {
+      "AXIS_R_routing_headroom": {
+        "knobs": [
+          "capacity_marginal_cost",
+          "k_class_heterogeneity"
+        ],
+        "candidate_levels": null
+      },
+      "AXIS_T_information_timing": {
+        "knobs": [
+          "survey_probe_informativeness",
+          "commitment_deadline"
+        ],
+        "candidate_levels": null
+      }
+    },
+    "other_params_are_frozen_fixtures": true,
+    "fixtures_facility_anchored": null,
+    "fixture_source_field_required": true,
+    "truth_strata_from_oracle_only_construction": true,
+    "oracle_truth_construction_may_run_before_opal_s": true,
+    "labels_immutable_to_opal_s_performance": true,
+    "positive_cells_min_oracle_k_support": null,
+    "min_support_does_not_require_opal_s_success": true,
+    "null_exemplar_pending": "D2_V4_CANDIDATE_LOW_OPPORTUNITY_CONTROL_PENDING_GM_ADJUDICATION",
+    "axis_mapping_contract": {
+      "AXIS_R_routing_headroom": {
+        "index": "oracle_capacity_routing_G_M",
+        "levels": {
+          "R_NULL": "G_M < 0.005",
+          "R_WEAK": "0.005 <= G_M < 0.020",
+          "R_POSITIVE": "G_M >= 0.020"
+        }
+      },
+      "AXIS_T_information_timing": {
+        "index": "G_X / G_M (only when G_M denominator defined)",
+        "levels": {
+          "T_LATE_OR_UNINFORMATIVE": "G_X/G_M <= 0.20",
+          "T_PARTIAL": "0.20 < G_X/G_M < 0.60",
+          "T_EARLY_INFORMATIVE": "G_X/G_M >= 0.60"
+        },
+        "also_report": "Omega_star"
+      },
+      "search_domain": "D2 facility-interpretable mechanism knobs (AXIS-R: capacity_marginal_cost x k_class_heterogeneity; AXIS-T: survey_probe_informativeness x commitment_deadline), ranges inherited from the D2 structural anchors",
+      "construction_rules": [
+        "search ONLY within the pre-registered facility-interpretable parameter support",
+        "labels from ORACLE-only truth construction, never OPAL-S performance",
+        "search domain / tie-break / grid resolution FROZEN at design freeze",
+        "development iteration 1 runs the oracle-only construction ONCE",
+        "if required NULL/POSITIVE/T strata support is not obtained -> development fail-closed (NO domain expansion, NO retry)",
+        "truth labels hashed and frozen immediately upon construction"
+      ],
+      "numeric_axis_values": null,
+      "numeric_axis_values_status": "FUTURE_DEVELOPMENT_ITERATION_1_ORACLE_ONLY_OUTPUT"
+    },
+    "development_iteration_1": "oracle-only axis construction + diagnostic-threshold calibration + K0/tau calibration (one pre-hashed batch)",
+    "development_iteration_2": "forced-exploration probe calibration (one pre-hashed batch)"
+  },
+  "c2_decomposition": {
+    "contrasts": {
+      "delta_structural_locked": "V(reversible; pi_locked) - V(hard; pi_locked)",
+      "delta_structural_oracle": "V(reversible; oracle_nested) - V(hard; oracle)",
+      "delta_policy": "V(reversible; pi_rev) - V(hard; pi_hard)",
+      "delta_mediation": "delta_policy - delta_structural_oracle"
+    },
+    "nonneg_identity_only_for": "delta_structural_oracle",
+    "oracle_nonneg_requires": [
+      "reversible_action_set_nests_hard",
+      "outcome_law_unchanged",
+      "same_utility_scale",
+      "reversible_same_action_no_extra_unavoidable_cost",
+      "same_information_set",
+      "same_CRN",
+      "oracle_optimization_error_below_tolerance"
+    ],
+    "locked_contrast_not_nonneg_from_nesting_alone_needs_per_action_cost_dominance": true,
+    "violation_beyond_replay_tolerance_is_contract_defect": true,
+    "tol_replay": null
+  },
+  "rho": {
+    "definition": "(V_safe_opal - V_K0) / (V_oracle_routing - V_K0)",
+    "no_direct_point_ratio": true,
+    "denominator_gate": "LCB(G_M) > g0 simultaneous over reported cells",
+    "out_of_domain_status": "UNDEFINED_INSUFFICIENT_ORACLE_HEADROOM",
+    "joint_resampling_paired_same_CRN": true,
+    "interval_method": "fieller_or_equivalent_joint_confidence_set_inversion",
+    "negative_numerator_allowed_no_truncation": true,
+    "pc3_uses_rho_lower_confidence_bound_vs_frozen_rho_min": true,
+    "rho_min": 0.5,
+    "rho_min_selection": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23"
+  },
+  "pc4_h_star": {
+    "status": "PRIMARY_ESTIMATION_OBJECTIVE",
+    "in_f1_claim_gate": false,
+    "estimation_requirements": [
+      "simultaneous_coverage",
+      "preregistered_precision_forecast"
+    ],
+    "boundary_definition": "H_star = (C_staged_fixed - C_direct_fixed) / delta_V_per_deployment",
+    "fixed_costs_included": [
+      "pilot",
+      "forced_exploration",
+      "training",
+      "diagnostic"
+    ],
+    "no_finite_rule": "if delta_V_per_deployment <= 0 output NO_FINITE_ADOPTION_H (no negative H, no truncation)",
+    "as_hypothesis_optional_registration": {
+      "enabled": false,
+      "facility_plausible_H_interval": null,
+      "finite_boundary_criterion": null,
+      "max_acceptable_simultaneous_relative_width": null,
+      "support_fail_not_evaluable_rule": null
+    }
+  },
+  "claims": {
+    "PC1_diagnostic_validity": {
+      "type": "multi_endpoint_operating_characteristic_gate",
+      "direction": "per_endpoint"
+    },
+    "PC2_safe_fallback": {
+      "type": "one_sided_non_inferiority",
+      "margin": "minus_epsilon_max",
+      "direction": "non_inferior"
+    },
+    "PC3_opportunity_recovery": {
+      "type": "one_sided_recovery_superiority_over_floor",
+      "floor": "rho_min",
+      "direction": "greater"
+    },
+    "PC4_cost_aware_adoption": {
+      "type": "primary_estimation_objective_unless_registered_as_hypothesis"
+    },
+    "direction_neutral_removed": true,
+    "significant_adverse_is_FAIL": true
+  },
+  "multiplicity": {
+    "no_single_raw_maxT_over_heterogeneous_endpoints": true,
+    "per_endpoint_one_sided_pvalue": {
+      "H1_sensitivity": "exact_binomial_one_sided",
+      "H2_safe_routing_specificity": "exact_binomial_one_sided",
+      "H3_pc2_paired_ni": "bootstrap_maxT_internal_simultaneous_over_policy_class",
+      "H4_pc3_ratio": "joint_inversion_derived",
+      "PC4": "not_in_gate_estimation_objective"
+    },
+    "outer_family_F1_correction": "preregistered_holm_closed_testing_fwer",
+    "alpha": 0.05,
+    "alpha_selection": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23",
+    "f1_endpoint_count": 4,
+    "endpoint_registry": [
+      {
+        "id": "H1.sensitivity",
+        "limit_field": "S_min",
+        "limit": 0.9,
+        "direction": "geq",
+        "pvalue": "exact_binomial",
+        "conservative_planning_alpha": 0.0125
+      },
+      {
+        "id": "H2.safe_routing_specificity",
+        "limit_field": "Sp_min",
+        "limit": 0.95,
+        "direction": "geq",
+        "pvalue": "exact_binomial",
+        "conservative_planning_alpha": 0.0125
+      },
+      {
+        "id": "H3.safe_fallback",
+        "limit_field": "epsilon_max",
+        "limit": -0.005,
+        "direction": "non_inferior",
+        "pvalue": "bootstrap_maxT",
+        "conservative_planning_alpha": 0.0125
+      },
+      {
+        "id": "H4.recovery",
+        "limit_field": "rho_min",
+        "limit": 0.5,
+        "direction": "greater",
+        "pvalue": "joint_inversion",
+        "conservative_planning_alpha": 0.0125
+      }
+    ],
+    "derived_consistency_not_in_f1": [
+      {
+        "id": "FPR",
+        "identity": "1 - Sp_min",
+        "limit": 0.05,
+        "direction": "leq",
+        "role": "arithmetic_consistency_report_only"
+      },
+      {
+        "id": "MOR",
+        "identity": "1 - S_min",
+        "limit": 0.1,
+        "direction": "leq",
+        "role": "arithmetic_consistency_report_only"
+      }
+    ],
+    "fpr_mor_not_counted_twice_in_holm": true,
+    "missing_undefined_handling": "NOT_EVALUABLE_star_via_closed_testing_not_dropped",
+    "families": {
+      "F1_primary_fwer_holm": [
+        "H1.sensitivity",
+        "H2.safe_routing_specificity",
+        "H3.safe_fallback",
+        "H4.recovery"
+      ],
+      "F2_secondary_fdr": [
+        "c2_decomposition",
+        "moe_activation",
+        "probe_action_change",
+        "friction_slope"
+      ],
+      "F3_descriptive_no_error_control": [
+        "phase_diagram",
+        "h_star_surface",
+        "weak_stratum_diagnostics",
+        "prevalence_dependent_ppv_fod",
+        "strict_three_state_specificity",
+        "FPR",
+        "MOR"
+      ]
+    },
+    "status_vocabulary": [
+      "SUPPORT",
+      "FAIL",
+      "NOT_EVALUABLE_*",
+      "UNDEFINED_*"
+    ]
+  },
+  "cost_accounting": {
+    "arms": [
+      "ARM_DIRECT_fixed_K0_no_pilot",
+      "ARM_STAGED_pilot_diagnostic_routed"
+    ],
+    "charged": [
+      "pilot",
+      "forced_exploration",
+      "training",
+      "deployment"
+    ],
+    "adoption_boundary": "H_star(phi, G_M, pilot_size)",
+    "h_reference_grid_carried_from_d2": true
+  },
+  "power_analysis": {
+    "role": "design_only_not_a_development_iteration",
+    "outputs_required": [
+      "g0_g1_cell_counts",
+      "pc2_ni_n_mde",
+      "pc3_ratio_n",
+      "exploration_fraction_pilot_size",
+      "h_star_band_forecast",
+      "two_axis_grid_size",
+      "compute_budget_feasibility",
+      "trade_off_table"
+    ],
+    "never_selects_thresholds": true,
+    "unfilled_thresholds_emit": "AUTHOR_SELECTION_REQUIRED",
+    "infeasible_emits": "D3_PREREG_POWER_DESIGN_BLOCKED"
+  },
+  "external": {
+    "system": "causal_chambers_single_task_candidate_DS02",
+    "minimum_claim_only": true,
+    "claim": "diagnostic estimable on real dynamics + fallback triggers correctly",
+    "runs_once_against_locked_spec": true,
+    "naming": "public_physical_system_evaluation"
+  },
+  "governance": {
+    "development_iteration_definition": "one_pre_hashed_non_partially_restartable_complete_calibration_or_pilot_design_batch",
+    "monte_carlo_replicate_is_not_an_iteration": true,
+    "design_only_analytic_power_is_not_an_iteration": true,
+    "development_iterations_max": 2,
+    "iteration_ledger": [],
+    "tiers": [
+      "development",
+      "internal_validation",
+      "confirmatory",
+      "external_once"
+    ],
+    "stopping_rule": "PC1_or_PC2_fail_at_confirmatory -> demote to diagnostic+negative-control measurement claims; no D4 from this lineage",
+    "amendments": "shrink_only_with_hash_and_reason",
+    "compute_cap": null,
+    "deterministic_seeds": null,
+    "design_only_tooling_permission": {
+      "allowed": [
+        "design_power_calculation",
+        "prereg_schema_validation",
+        "deterministic_consistency_tests",
+        "read_only_d2_variance_provenance"
+      ],
+      "location": "design/",
+      "must_not_import_d3_experiment_modules": true,
+      "must_not_implement_or_call_final_opal_s_policy": true,
+      "does_not_count_as_d3_run": true
+    },
+    "no_formal_d3_code_before_freeze": true,
+    "no_frozen_or_ready_to_run_d3_this_stage": true
+  },
+  "author_decision_blockers": [
+    {
+      "field": "opportunity.g0_null_upper",
+      "value": 0.005,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "opportunity.g1_positive_lower",
+      "value": 0.02,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "safe_k.epsilon_quantities.epsilon_max_confirmatory_tolerance.value",
+      "value": 0.005,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "safe_k.r_max_switch_rate_cap",
+      "value": 0.2,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "rho.rho_min",
+      "value": 0.5,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "diagnostic.oc_targets.S_min",
+      "value": 0.9,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "diagnostic.oc_targets.Sp_min",
+      "value": 0.95,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "diagnostic.oc_targets.F_max",
+      "value": 0.05,
+      "status": "DERIVED_FROM_Sp_min"
+    },
+    {
+      "field": "diagnostic.oc_targets.M_max",
+      "value": 0.1,
+      "status": "DERIVED_FROM_S_min"
+    },
+    {
+      "field": "safe_probe.p_min",
+      "value": 0.1,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "safe_probe.forced_exploration.min_detectable_action_change_rate",
+      "value": 0.1,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "safe_probe.forced_exploration.min_net_probe_gain",
+      "value": 0.01,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "safe_probe.forced_exploration.propensity_floor",
+      "value": 0.2,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "multiplicity.alpha",
+      "value": 0.05,
+      "status": "AUTHOR_SPECIFIED"
+    },
+    {
+      "field": "safe_k.tau",
+      "value": null,
+      "status": "FUTURE_DEVELOPMENT_CALIBRATION_OUTPUT"
+    },
+    {
+      "field": "safe_k.baseline_K0",
+      "value": null,
+      "status": "FUTURE_DEVELOPMENT_CALIBRATION_OUTPUT"
+    },
+    {
+      "field": "diagnostic.numeric_threshold",
+      "value": null,
+      "status": "FUTURE_DEVELOPMENT_CALIBRATION_OUTPUT"
+    },
+    {
+      "field": "pc4_h_star.as_hypothesis_optional_registration.facility_plausible_H_interval",
+      "value": null,
+      "status": "OPTIONAL_ONLY_IF_PC4_IS_HYPOTHESIS"
+    }
+  ]
+}

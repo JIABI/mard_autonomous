@@ -1,0 +1,23 @@
+{
+  "assignment_freezes_permitted": 1,
+  "calibrated_bundle_sha256": "e21f27a08586fcdf634a3aa2dfb4025a0abb97116054c803c98e798961b4b3b0",
+  "calibration_freeze_sha256": "714fc1277e3bdaae298d69c99e27171ee503b34ff4ba20888e73fa319d57ac10",
+  "created_utc": "2026-07-27T01:44:34Z",
+  "development_bundle_sha256": "881efe3906e5b0a06672f16efac98d26b5f8b189c78b06e1b09f112d4d9a177b",
+  "implementation_files": {
+    "protocol/OPAL_HTE04_CTRP_LOCKED_EVALUATION_IMPLEMENTATION_PROTOCOL_V1.md": "e2d870e4bf487f876c2a48347c23718e08947fe68d178430154ab6730ebb51c1",
+    "run_opal_hte04_ctrp.sh": "ddbcd07416e1937827d48acdc3955075f0c6744c27cccded14c93743a33dfe2a",
+    "src/opal/hte04_ctrp/__init__.py": "2c78171a256b3660026a03ef2152478f6fff7a1bfc9c3bebcd77b23c2b766d91",
+    "src/opal/hte04_ctrp/evaluation.py": "8f3972c290f90df2014cdcc486d6dc3e09ca3f659f5920558392580d21afe4b3",
+    "src/opal/hte04_ctrp/run.py": "e424b1b007bba384c1bbe6c4a5362f3cf094e834edc0bacd1493a09fb1db73fa",
+    "src/opal/hte04_ctrp/validate.py": "cd8890c174786740ad79d40bce99ac4dcb7614100d214eae80d5c997c328fca5",
+    "tests/test_hte04_ctrp.py": "a2ee23c470dc2c21a550424892919dece1f080c9f4b511ee8d8d758de4087b03"
+  },
+  "implementation_tree_sha256": "60b94cbf238a1c8b39fc5af195728b763efa120776fdc42394ba9747ab173549",
+  "independent_evaluation_runs_permitted": 0,
+  "locked_evaluation_outcomes_accessed": false,
+  "normalized_auc_source_sha256": "00e6b8645cd75fe7a62a742fbfda04ae22fcfbb56b0f0fad3d7fb802f15303bc",
+  "protocol_sha256": "e2d870e4bf487f876c2a48347c23718e08947fe68d178430154ab6730ebb51c1",
+  "schema": "OPAL_HTE04_CTRP_IMPLEMENTATION_FREEZE_V1",
+  "status": "HTE04_IMPLEMENTATION_FROZEN_BEFORE_LOCKED_OUTCOME_ACCESS"
+}

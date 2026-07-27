@@ -1,0 +1,97 @@
+{
+  "schema": "OPAL_S_G3_D3B_H3_H4_FINAL_READINESS_V1",
+  "written_utc": "2026-07-23T21:50:08.206981+00:00",
+  "author_signed": false,
+  "authorization": "D3B_H3_H4_IMPLEMENTATION_AND_POWER_CORRIGENDUM_V1",
+  "author_approval_status": "AUTHOR_APPROVED_NOT_SIGNED",
+  "h3h4_development_permitted": true,
+  "run_command": "./run_opal_s_g3_d3b.sh --h3h4-development",
+  "resume_command": "./run_opal_s_g3_d3b.sh --h3h4-development --resume",
+  "new_output_directory": "outputs/opal_s_g3_d3b_development_corrective_h3h4_v1",
+  "must_not_overwrite": "outputs/opal_s_g3_d3b_development",
+  "frozen_reference_hashes": {
+    "design_freeze_v3": "d706e275e984f9f756258f4dc5624427866d066e7c6e7caf3d17540a465755c0",
+    "design_freeze_v2": "9fecd09a483dde88626a6aecdbefa3c965a8695a68a3f379a7cbadab394cfb87",
+    "design_freeze_v1": "26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225",
+    "freeze_v2_v3_diff": "692ea16570f80c368c86376008771467ca668cf86124e12fc5b412a6cf3b4154",
+    "corrigendum_md": "d95898276865f5976a646172add7865459e1a8375fd52373c305da928b3bbc0e",
+    "power_corrigendum": "2702ca74f2da8f06231b622fcba5313c1b21b89f191687d1be2900c583bcc3b5",
+    "corrigendum_decision_record": "c65ea5b3ded9b034db9a4db9d0e907eee978b5e3d496046bc137040d2f669fc8",
+    "invalid_original_run_manifest": "adddd0dae3d7fa52dcd6246fd95d8fa03484c0aa635ea1a1643c7a9a9839b2ff",
+    "preregistration": "b98eeb21ff1ad721ea7176f353f2c4ae823c8cae1a7af2f43c3647e136b42096"
+  },
+  "original_invalid_run_tree_hash": "4c306aa4598d4eefbde17fb112c2c9764e71ac1d97c9e486c2a9bea8734460ce",
+  "implementation_code_hashes": {
+    "src/opal/d3b_diagnostic.py": "9f0e98bf041c20fa5ba64f35ea6a86bf71e34fed174fdbffa06592bcf1d60003",
+    "src/opal/d3b_inference.py": "f40b0aa617d5a6c36b1476397463771539159c49064d43b4dd331e548222b870",
+    "src/opal/d3b_h4_topup.py": "051e096e91e7d71efc256ec20f7f7e10d4be8d9f52e084d454511458a75a2b4b",
+    "src/opal/d3b_h3h4_preserve.py": "f59443f032c97da3a88946e69c8c2e0fd092d90836c256f4ca8f1e753778f3a6",
+    "src/opal/d3b_h3h4_gate.py": "43c90e69433b34fc904fe9875f9e3c3a2ffdb7c39ee6467d83df94e6dbcc5923",
+    "src/opal/d3b_state.py": "7e67bc393e78b8e8a75b16cf15716b186c9050ddbf0a4c8c90406185d2d4f0fe",
+    "src/opal/generate_d3b.py": "9941dd4ee99817fc16a26bb4d8ecf176639fa1200a91944c41c430428fcc4c8d",
+    "src/opal/reduce_d3b.py": "362b4883d8b4c2bc734ff19809fa78838b0809fa133d4061450d856099558237",
+    "src/opal/validate_d3b.py": "e68735e1a2f9cdb817882f74a9f03a0c6f4409009706bc25ecb8d6d74ac970b1",
+    "src/opal/d3b_environment.py": "457f91daf6feca29867512e6bc1573f3f298a6707b418b07d99cde6f9947b2af",
+    "src/opal/d3b_folds.py": "a73dbc7a89417b55b849f39b26d949204589f1c1d13dd8e17c4b6e3388d53319",
+    "src/opal/d3b_features.py": "bf4eb97b1114c6a96c2a0ee8368666c7e56a98e56c1f5a79ee429975318d9f22",
+    "src/opal/d3b_policy.py": "f004dd482f7921b800fa883dc7e79e9c2957f692b0deaf513552811cecda5a17",
+    "src/opal/d3b_sample_size.py": "ae9cf686464d530ba66036c53ba993bdc0e8bbc27a400a8619f8ef07832c0207",
+    "run_opal_s_g3_d3b.sh": "12c06d36a30a538e6d0c2fe8a26f5e4e11d4f98edd3e88ffc817d28d0112659f",
+    "tests/test_opal_s_g3_d3b_h3h4.py": "7b10ebba7f0cbfbc87fb72f166b3a53cabdb8c091817a66f08f0009591184335",
+    "config/opal_s_g3_d3b_h3h4_development.json": "400d094a4d7cabc5acbad8b261ae05d7f6c4d318db7a040b823658cd8ae006e8",
+    "config/opal_s_g3_d3b_h3h4_smoke.json": "aa0421e00f569b18accd2ef134d03a91668ee98e29b6c70cc9fb34ce455b9a09"
+  },
+  "corrected_sample_size": {
+    "ok": true,
+    "endpoint_meets": {
+      "H1": true,
+      "H2": true,
+      "H3": true,
+      "H4": true,
+      "H5": true
+    },
+    "total_cells": 16722,
+    "total_banks": 267552,
+    "total_eval_episodes": 17123328,
+    "counterfactual_rows": 102739968,
+    "approx_storage_gib": 24.493208371199998,
+    "within_episode_cap": true,
+    "within_storage_cap": true
+  },
+  "topup_registry": {
+    "namespace": "D3B_H4_POWER_TOPUP_V1",
+    "counts": {
+      "LATENT_NULL": 269,
+      "LATENT_POSITIVE_NONACTIONABLE": 269
+    },
+    "total": 538,
+    "registry_sha256": "47d115a1f6d39abc864619e4d0aa9fe1c24ef0bcf315cbacfbcb751d3a0c95e0",
+    "minimum_guaranteed_K0_routed": 10208.699999999999,
+    "required_K0_routed_n": 10208,
+    "meets_required_n": true
+  },
+  "test_evidence_sha256": "92eb35a43d3b7caa1c0583acda2bf0095a42b2f1e825a9a01b9e52e8eb8101cc",
+  "smoke_validation": {
+    "status": "PASS",
+    "n_checks": 62,
+    "n_failed": 0
+  },
+  "runner_sha256": "12c06d36a30a538e6d0c2fe8a26f5e4e11d4f98edd3e88ffc817d28d0112659f",
+  "validator_sha256": "e68735e1a2f9cdb817882f74a9f03a0c6f4409009706bc25ecb8d6d74ac970b1",
+  "disk_free_gib": 49.4,
+  "storage_forecast_gib": 24.49,
+  "unchanged": {
+    "primary_endpoints": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5"
+    ],
+    "scientific_thresholds": "0.90 / 0.95 / 0.95 / -0.005 / 0.50 unchanged",
+    "required_H4_n": 10208,
+    "truth_strata": "unchanged",
+    "value_model": "unchanged",
+    "costs": "unchanged"
+  }
+}

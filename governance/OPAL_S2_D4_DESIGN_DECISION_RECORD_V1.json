@@ -1,0 +1,117 @@
+{
+  "schema": "OPAL_S2_D4_DESIGN_DECISION_RECORD_V1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "created_date": "2026-07-24",
+  "status": "AUTHOR_DIRECTED_DESIGN_FREEZE_2026_07_24",
+  "author_signature": null,
+  "approval_basis": "explicit author instruction in Codex task to complete and freeze the first six design items; no handwritten or named signature fabricated",
+  "new_study": true,
+  "not_d3b_corrective": true,
+  "not_confirmatory": true,
+  "pipeline_change_authorized": true,
+  "scientific_run_authorized": false,
+  "frozen_provenance": {
+    "d3b_terminal_statement": "D3B_REGISTERED_DIAGNOSTIC_NOT_FEASIBLE_AT_PILOT_LEQ_8",
+    "d3b_terminal_state_not_overturned": true,
+    "d3b_estimand_audit_status": "D3B_ESTIMAND_AUDIT_FINDS_STATISTICAL_CONTRACT_DEFECT",
+    "d3b_outputs_may_be_used_for": "labelled conservative power planning only",
+    "d3b_outputs_may_not_be_used_for": [
+      "selecting the S2 estimator",
+      "selecting the S2 q grid",
+      "selecting thresholds or costs",
+      "selecting a favourable environment",
+      "reclassifying q=8 as passing"
+    ]
+  },
+  "draft_decisions": [
+    {
+      "id": "S2-D1",
+      "decision": "E2 deployment-complement value is the unique primary scientific population",
+      "basis": "the intervention observes q pilot banks and acts on the remaining N-q banks",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D2",
+      "decision": "primary value is Delta_campaign(q,I_q)=((N-q)/N)G_A,D(q,I_q)-C_info,total(q)/N",
+      "basis": "a fixed original-campaign denominator prevents q-dependent utility units and charges all information costs",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D3",
+      "decision": "truth strata are defined on the realised q-specific deployment complement, not an ideal mixture prior",
+      "basis": "truth, decision and value must share the same deployment population",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D4",
+      "decision": "the primary inference candidate is exact finite-population likelihood/test inversion with an explicit noisy categorical observation channel",
+      "basis": "mathematical finite-sample validity and zero-variance robustness, not D3B endpoint performance",
+      "status": "FROZEN_EXACT_COVERAGE_CERTIFICATE_PASS"
+    },
+    {
+      "id": "S2-D5",
+      "decision": "plain hypergeometric inversion of observed survey labels is prohibited",
+      "basis": "the survey is noisy and categorical; observed votes are not latent kstar labels",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D6",
+      "decision": "pilot feasibility is a possibly disconnected set Q_OC, not an assumed monotone threshold",
+      "basis": "D3B analytically and empirically demonstrated non-monotone q operating characteristics",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D7",
+      "decision": "economic adoption is Q_adopt=Q_OC intersection Q_net",
+      "basis": "diagnostic reliability without positive net campaign value is not adoption feasibility",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D8",
+      "decision": "sequential looks require an anytime-valid confidence process or frozen alpha spending",
+      "basis": "repeated pointwise intervals do not control the stopping-time error rate",
+      "status": "FROZEN"
+    },
+    {
+      "id": "S2-D9",
+      "decision": "no code or new run before coverage proof, power, cost, multiplicity and design freeze",
+      "basis": "proof-before-code governance prevents estimator selection by observed performance",
+      "status": "SATISFIED_DESIGN_GATE"
+    }
+  ],
+  "frozen_numeric_decisions": {
+    "reference_campaign_size_N": 16,
+    "q_grid": [2, 4, 6, 8, 10, 12, 14],
+    "OC_comparability_targets": {
+      "H1": 0.9,
+      "H2": 0.95,
+      "H3": 0.95
+    },
+    "truth_anchors": {
+      "g0": 0.005,
+      "g1": 0.02,
+      "eta_nonactionable_max": 0.2,
+      "eta_actionable_min": 0.6
+    }
+  },
+  "frozen_artifacts": [
+    "protocol/OPAL_S2_D4_PREREGISTRATION_V1.md",
+    "governance/OPAL_S2_D4_OBSERVATION_VALUE_CONTRACT_V1.json",
+    "governance/OPAL_S2_D4_SEQUENTIAL_RISK_CONTRACT_V1.json",
+    "governance/OPAL_S2_D4_CAMPAIGN_COST_CONTRACT_V1.json",
+    "design/opal_s2_d4_exact_coverage_certificate_v1.json",
+    "design/opal_s2_d4_power_compute_report_v1.json",
+    "config/opal_s2_d4_design_v1.json"
+  ],
+  "required_before_scientific_run": [
+    "simulation fixture registry",
+    "validator invariant specification",
+    "behavior and integration tests",
+    "stale-hash run gate"
+  ],
+  "current_permissions": {
+    "implementation_permitted": true,
+    "calibration_permitted": false,
+    "evaluation_permitted": false
+  }
+}

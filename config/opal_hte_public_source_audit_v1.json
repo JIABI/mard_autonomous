@@ -1,0 +1,30 @@
+{
+  "schema": "OPAL_HTE_PUBLIC_SOURCE_AUDIT_CONFIG_V1",
+  "status": "FROZEN_BEFORE_HTE02_OUTCOME_ACCESS",
+  "source_ids": [
+    "HTE01",
+    "HTE02"
+  ],
+  "registered_actions": [
+    "K0",
+    "K1",
+    "K2"
+  ],
+  "action_bundle_sizes": {
+    "K0": 1,
+    "K1": 2,
+    "K2": 4
+  },
+  "independent_sampling_unit": "PHYSICAL_SCREEN_OR_CHEMICAL_FAMILY_NOT_REACTION_ROW",
+  "risk_target": 0.05,
+  "risk_alpha_primary": 0.005,
+  "risk_alpha_sensitivity": 0.05,
+  "requires_separate_calibration_and_locked_null_risk_checks": true,
+  "requires_positive_locked_family_for_active_branch": true,
+  "requires_common_measured_conditions_for_global_bundles": true,
+  "requires_documented_static_potential_outcome_contract": true,
+  "requires_documented_no_interference_or_registered_blocking": true,
+  "hte01_outcome_access_status": "EXPOSED_BEFORE_DATASET_SPECIFIC_FREEZE_DESCRIPTIVE_ONLY",
+  "hte02_outcome_access_status": "UNOPENED_FOR_POLICY_DESIGN_METADATA_ONLY_AUDIT",
+  "formal_evaluation_fail_closed": true
+}

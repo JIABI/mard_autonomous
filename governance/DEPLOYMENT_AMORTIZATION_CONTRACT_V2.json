@@ -1,0 +1,45 @@
+{
+  "schema": "OPAL-G3-D2-DEPLOYMENT-AMORTIZATION-CONTRACT-v2",
+  "status": "DEVELOPMENT_DERIVED_EXTERNAL_ANCHOR_NOT_AUTHOR_SIGNED",
+  "primary_reference_H": 1000,
+  "deployment_amortization_population": 1000,
+  "primary_deployment_unit": "one bank-level campaign/condition-domain policy deployment",
+  "model_lifetime": "until next frozen model retraining",
+  "shared_training_cost_total": 2737.152,
+  "shared_characterization_cost_total": 108.0,
+  "shared_model_cost_total": 2845.152,
+  "shared_model_cost_per_deployment_at_reference_H": 2.845152,
+  "external_anchor": {
+    "diamond_2023_24": {
+      "awarded_proposals_per_year": 1312,
+      "experimental_shifts_per_year": 15972,
+      "beamlines": 33,
+      "operating_runs_per_year": 5,
+      "sources": [
+        "https://www.diamond.ac.uk/Home/News/LatestNews/2024/20112024.html",
+        "https://www.diamond.ac.uk/Users/Apply-for-Beamtime/Application-FAQs.html"
+      ]
+    },
+    "esrf_2024": {
+      "allocated_proposals_per_year": 989,
+      "allocated_8h_shifts_per_year": 14378,
+      "sources": [
+        "https://www.esrf.fr/files/live/sites/www/files/ExternalFiles/Communication/Highlights/2024/172-ESRF-Highlights-2024.html"
+      ]
+    },
+    "nsls_ii_stress": {
+      "automation_crystals_per_hour_gt": 50,
+      "note": "tens of thousands of samples discussed",
+      "sources": [
+        "https://www.bnl.gov/newscience2019/files/pdf/nsls2-spw-report.pdf"
+      ]
+    }
+  },
+  "primary_reference_note": "H=1000 is the future-IV campaign-level reporting anchor. It is not selected from C1/C4/C5/C7 outcomes; it is externally anchored to the annual allocated proposal/campaign order of magnitude (ESRF 989, Diamond 1312). It must not overwrite or reinterpret the historical H=100000 development run.",
+  "future_empirical_distribution_rule": "if P(H) is later obtained: expected shared cost = C_shared * E(1/H); NEVER C_shared / E(H). Not auto-enabled.",
+  "supersedes": "none (V1 remains valid for the historical H=100000 development run)",
+  "decision_timestamp_utc": "2026-07-21T17:48:21Z",
+  "author_signed": false,
+  "confirmatory": false,
+  "contract_sha256": "4cc61b11b486734b988ba6c65a44accfbffe4feca2c8e93dd54f785c5ea219c2"
+}

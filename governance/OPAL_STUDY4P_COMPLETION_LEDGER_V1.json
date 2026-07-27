@@ -1,0 +1,53 @@
+{
+  "causal_policy_value_eligible": false,
+  "confirmatory_eligible": false,
+  "evidence_role": "DESCRIPTIVE_PUBLIC_PHYSICAL_SYSTEM_CONSTRUCTIBILITY",
+  "last_step": "full_descriptive",
+  "risk_control_claim_eligible": false,
+  "schema": "OPAL_STUDY4P_COMPLETION_LEDGER_V1",
+  "steps": [
+    {
+      "extra": {
+        "n_eligible": 13
+      },
+      "status": "PASS",
+      "step": "preflight",
+      "utc": "2026-07-26T02:32:02Z"
+    },
+    {
+      "extra": {
+        "extracted_drift": 0
+      },
+      "status": "PASS",
+      "step": "baseline_hashes",
+      "utc": "2026-07-26T02:32:04Z"
+    },
+    {
+      "extra": {
+        "n_sessions": 6
+      },
+      "status": "STUDY4P_VALIDATION_PASS",
+      "step": "smoke",
+      "utc": "2026-07-26T02:33:53Z"
+    },
+    {
+      "extra": {
+        "eligible": 13,
+        "frozen_before_locked_evaluation": true
+      },
+      "status": "PASS",
+      "step": "design_freeze",
+      "utc": "2026-07-26T02:36:11Z"
+    },
+    {
+      "extra": {
+        "n_sessions": 196,
+        "verdict": "COMPLETE_ARCHIVAL_PREDICTIVE_ADVANTAGE_NOT_OBSERVED"
+      },
+      "status": "STUDY4P_VALIDATION_PASS",
+      "step": "full_descriptive",
+      "utc": "2026-07-26T02:38:28Z"
+    }
+  ],
+  "study4a": false
+}

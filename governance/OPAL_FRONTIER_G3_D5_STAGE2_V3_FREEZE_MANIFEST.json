@@ -1,0 +1,50 @@
+{
+  "author_signed": false,
+  "axis_registry_sha256": "32b53e4c47602ef451c55ce24261eab85e1fdc1fbf84739afa0ef42cac0c37e4",
+  "chosen_design": {
+    "F_cal": 24,
+    "F_val": 24,
+    "M_cal": 1,
+    "M_val": 2,
+    "N": 200
+  },
+  "code_sha256": {
+    "build_expanded_fixture_grid.py": "286275f448dc48252bd1bb58cdf8a0e68f223143cb0e13cc47c477d2ad9fe10d",
+    "compute_maxt_v3.py": "9869abdc65163466929d430f737fd896979ff3e99da20f48ac68ef2c5d163fd0",
+    "compute_outer_study_power_v3.py": "b92f719f33ec126e910dc2aaab84cbdffc94910ea88f017be92f399273128f3e",
+    "freeze_stage2_v3.py": "cec0f0c1d1cc70622baea70192bef2831e29f04912e991d1f96c9be4cbfe806a",
+    "simulate_independent_outer_study.py": "9a0097c2b7069c3c1ca6f9c838fcb59287eb1b5c72199b802319ba39a0dca966",
+    "stage2_v3_common.py": "e1c10fe9dd8db78d2aee2df5db49bc955cd93a31c38358e3c9ec3e174a191db6",
+    "tests/test_stage2_v3.py": "7b81beb8d759908ca150a3bc9b54498e5126ae483bc688afead4319afd0e780f",
+    "validate_stage2_v3.py": "2e031f10ea51b54442fea2557f33c65e6d0b35460d2b7e6147252eb207f4ad25"
+  },
+  "confirmatory": false,
+  "estimand": "MECHANISM_GRID_REGIME_GENERALIZATION",
+  "frozen_config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+  "grid_freeze_sha256": "fc968588132b585ad7476fe4a5888107d6794d2d954da8b71c5f921bf4364a91",
+  "new_experiment_started": false,
+  "outer_mc_power_v3_sha256": "744f9eb363a0e17bb3eda7e7abb555df7a0d9aa933217df30edf2ee3d88e34bb",
+  "power_status": "STAGE2_V3_POWER_CERTIFIED",
+  "report_sha256": {
+    "01_expanded_fixture_axis_registry.csv": "1396391a596e6745ec287e74b836e46b6f5e4f7cc956dd60049766cf25f02a43",
+    "02_expanded_fixture_truth_registry.csv": "75184337a7526a9453ea6a93bfde792202259b53ca9c0a3f9c75cbda27345f00",
+    "03_fixture_pool_feasibility.csv": "88f1340e5ad32fc18bd9ad836be98734696999ca2cc6acc2054c93e31866517a",
+    "04_outer_seed_registry.csv": "fbf977281817c8b6f292ddce9030219cac15f01659aaa73465b272d057613f9d",
+    "05_calibration_validation_fixture_split_audit.csv": "d63917b1a35ca08de7a121cd4eda92115a172fd8a587173517b3ddb966a24ac2",
+    "06_power_by_candidate_design.csv": "32bdf9616b3221499180a30a783c62bb509b8ff1759317ab16318d0bd86a0705",
+    "07_final_design_outer_mc_power.csv": "5d7bc3d5cd59d8d2b016c6caac8c83368836d99e146f29a1d79afbc3ac424044",
+    "08_pc1_type1_sensitivity_cp.csv": "450d83e687062dd093f743c3a634791eebe174ddf96a7a170fd063e7b3dffbf4",
+    "09_primary_maxt_family.csv": "815c5955e348ae35c2f94a5899300cffe8511012d7c6200c0579b343c6e2eef8",
+    "10_pc3_joint_ratio_audit.csv": "809f7807bb1299269341cab1f09c9692ea2036918650f817a08adf78b53a1696",
+    "11_pc4_interaction_inference.csv": "4706260f010754d7d2046fb595935dce7d39fe19ff8b2f36b45050ed9afea39a",
+    "12_pc5_boundary_precision.csv": "2554e23254479c91ed6de837bd3a0afe11793bd2b5a1da6ece50efda82286a7b",
+    "13_true_campaign_bank_compute_budget.csv": "791463e5496442ceec0bef4336264c763496a3704b5ef4986d9bfbebf4ecc13a",
+    "14_alpha_spending_registry.csv": "86b52311278e3d12fa8ea1c78c1edb955a136cbc52856cd2441eb9760440d15f",
+    "15_final_frozen_v3_parameters.csv": "4cd5655fb90fbf5f9f472be171c34b2cc271b2bcd2a3f21227f88ff1fd139c93"
+  },
+  "schema": "OPAL_FRONTIER_G3_D5_STAGE2_V3_FREEZE_MANIFEST_V1",
+  "v1_freeze_sha256": "163422c1e819a3e12b832fc7975ef6aa3bd81f96a793c02dd1973affc9e3b633",
+  "v2_audit_sha256": "0d4c2ee2d36741a1854b6319a77d1b6cc0bbf5a6570d7b959a9d3ca5f6fc4f46",
+  "v2_freeze_sha256": "89a2f9097f2d247255f9e46728754875573fd966895cd4f495a17a794248522d",
+  "validation_sha256": "ab29b45b10a996b86fd6ec645c4a07843aaebda8c69fd108940e51e487452359"
+}

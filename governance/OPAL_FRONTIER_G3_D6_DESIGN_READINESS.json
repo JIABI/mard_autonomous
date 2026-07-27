@@ -1,0 +1,32 @@
+{
+  "author_signed": false,
+  "binding_claim": "PC1_D6_NULL_RISK_CONTROL",
+  "design_validation_status": "D6_DESIGN_VALIDATION_PASS",
+  "experiment_run_permitted": false,
+  "freeze_manifest_sha256": "b296272fbb575b5b592f3d319e7a9c2959918f5657d5214e90ed9a5c3e4cc6c9",
+  "frozen_config_sha256": "401de7de51675cd589d12f1e042337b781f910addb0499ec916204c815e120a3",
+  "next_allowed_action": "implement + independently validate the D6 pipeline under the frozen design (NOT in this task)",
+  "schema": "OPAL_FRONTIER_G3_D6_DESIGN_READINESS",
+  "selected_design": {
+    "M": 16,
+    "coverage_valid": true,
+    "fallback_rate": 0.053,
+    "feasible": true,
+    "n_null_risk_lock": 40,
+    "n_null_tuning": 30,
+    "n_null_val": 50,
+    "n_pos_cal": 30,
+    "n_pos_val": 100,
+    "operating_fpr": 0.01626,
+    "risk_control_assurance": 0.9227,
+    "risk_control_point_success": 0.9227,
+    "selected_tau_median": 0.0,
+    "sensitivity_ci_halfwidth": 0.02214,
+    "sensitivity_estimate": 0.8664,
+    "total_banks": 800000,
+    "total_campaigns": 4000,
+    "total_fixtures": 250
+  },
+  "sensitivity_role": "ESTIMATION_ONLY",
+  "status": "READY_TO_IMPLEMENT_OPAL_FRONTIER_G3_D6"
+}

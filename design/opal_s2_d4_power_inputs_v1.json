@@ -1,0 +1,91 @@
+{
+  "schema": "opal_s2_d4_power_inputs_v1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "role": "FROZEN_DESIGN_INPUT_NOT_EXPERIMENTAL_EVIDENCE",
+  "status": "FROZEN_BY_AUTHOR_DIRECTION_2026_07_24",
+  "provenance": {
+    "preregistration": "protocol/OPAL_S2_D4_PREREGISTRATION_V1.md",
+    "decision_record": "governance/OPAL_S2_D4_DESIGN_DECISION_RECORD_V1.json",
+    "d3b_inputs_allowed_as": "HISTORICAL_PLANNING_INPUT_NOT_EVIDENCE",
+    "effect_selection_from_d3b_prohibited": true
+  },
+  "campaign": {
+    "N_reference": 16,
+    "q_grid_final": [2, 4, 6, 8, 10, 12, 14]
+  },
+  "coverage_design": {
+    "target_familywise_coverage": 0.95,
+    "finite_composition_sequence_error_budget": 0.02,
+    "OC_family_error_budget": 0.015,
+    "net_and_safety_family_error_budget": 0.015,
+    "learned_nuisance_error_budget": 0.0,
+    "sum_of_error_budgets": 0.05,
+    "anytime_or_alpha_spending_method": "frozen_Bonferroni_spending"
+  },
+  "observation_channel": {
+    "signal_alphabet": [0, 1, 2],
+    "registered_p_values": [0.7, 0.8, 0.92],
+    "known_or_estimated": "known_by_simulator_design",
+    "independent_calibration_n": 0,
+    "simultaneous_confidence_method": "exact_enumeration_at_each_registered_p",
+    "external_misspecification_rule": "separate_independent_channel_calibration_required"
+  },
+  "OC_design": {
+    "S_min_proposed": 0.9,
+    "Sp_min_proposed": 0.95,
+    "A_min_proposed": 0.95,
+    "design_alternatives_for_power": {
+      "H1": {"p0": 0.9, "p1": 0.95},
+      "H2_H3": {"p0": 0.95, "p1": 0.99}
+    },
+    "familywise_alpha": 0.015,
+    "alpha_per_endpoint_q": 0.0007142857142857143,
+    "multiplicity_method": "Bonferroni_3_endpoints_x_7_q",
+    "power_target": 0.9,
+    "evaluation_campaigns_by_stratum": {
+      "LATENT_POSITIVE_ACTIONABLE": 3356,
+      "LATENT_NULL": 1678,
+      "LATENT_POSITIVE_NONACTIONABLE": 1678,
+      "LATENT_POSITIVE_TRANSITION": 365,
+      "LATENT_WEAK": 365
+    }
+  },
+  "value_and_cost": {
+    "utility_table": {
+      "K0": [0.495, 0.495, 0.495],
+      "K1": [0.465, 0.665, 0.665],
+      "K2": [0.445, 0.645, 0.845]
+    },
+    "campaign_value_SD_scenarios": [0.02, 0.035, 0.07],
+    "net_value_MDE": 0.005,
+    "pilot_cost_per_bank_all_inclusive": 0.5,
+    "diagnostic_cost_per_campaign": 0.1,
+    "probe_cost": 0.0,
+    "shared_training_and_characterization_cost": 2845.152,
+    "cost_source": "inherited_normalized_simulation_design_input",
+    "H_scenarios": [250, 1000, 3000, 10000, 100000]
+  },
+  "safety_and_recovery": {
+    "epsilon_margin": 0.0,
+    "familywise_harm_probability_max": 0.05,
+    "oracle_headroom_gate": 0.005,
+    "rho_recovery_target": 0.5
+  },
+  "compute": {
+    "episodes_per_bank": 64,
+    "counterfactual_potential_outcome_paths": 3,
+    "development_campaigns_per_iteration": 400,
+    "development_iterations": 2,
+    "evaluation_campaigns_per_evidentiary_phase": 7442,
+    "maximum_bank_episodes_full_program": 20000000,
+    "planned_bank_episodes_full_program": 16060416,
+    "maximum_storage_gib": 64.0,
+    "planned_storage_gib_with_10pct_overhead": 12.63505047552
+  },
+  "power_outputs": {
+    "coverage_certificate": "design/opal_s2_d4_exact_coverage_certificate_v1.json",
+    "sample_size_and_assurance": "design/opal_s2_d4_power_compute_report_v1.json",
+    "compute_feasibility": true,
+    "status": "DESIGN_CALCULATION_PASS_NO_SCIENTIFIC_RUN"
+  }
+}

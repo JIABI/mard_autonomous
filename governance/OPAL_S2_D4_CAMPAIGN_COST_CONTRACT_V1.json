@@ -1,0 +1,52 @@
+{
+  "schema": "OPAL_S2_D4_CAMPAIGN_COST_CONTRACT_V1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "status": "FROZEN_BY_AUTHOR_DIRECTION_2026_07_24",
+  "unit": "success_value_equivalent_per_original_campaign_bank",
+  "campaign": {
+    "N": 16,
+    "pilot_bank_treatment": "pilot banks remain on frozen K0; primary adaptive value accrues only on D_q",
+    "pilot_cost_per_bank_all_inclusive": 0.5,
+    "diagnostic_fixed_cost_per_campaign": 0.1,
+    "probe_cost_primary": 0.0,
+    "C_info_total": "0.1+0.5*q",
+    "Delta_campaign": "((16-q)/16)*G_A_D(q)-C_info_total(q)/16"
+  },
+  "double_count_rules": {
+    "resource_setup_decision_latency_are_absorbed_in_pilot_cost_0_5": true,
+    "do_not_add_0_015q_or_0_02q_again": true,
+    "foregone_adaptive_gain_is_already_reflected_by_16_minus_q_factor": true,
+    "pilot_K0_baseline_utility_cancels_in_incremental_estimand": true,
+    "action_operating_costs_are_already_in_U": true,
+    "shared_model_cost_excluded_from_operational_Delta_campaign": true
+  },
+  "lifecycle": {
+    "shared_model_cost_total": 2845.152,
+    "shared_cost_components": {
+      "training": 2737.152,
+      "characterization": 108.0
+    },
+    "H_unit": "bank_equivalent_deployments_before_retraining",
+    "H_reference": 1000,
+    "H_scenarios": [250, 1000, 3000, 10000, 100000],
+    "Delta_lifecycle": "Delta_campaign-2845.152/H",
+    "H_star": "2845.152/Delta_campaign when Delta_campaign>0; otherwise no finite Hstar",
+    "H_not_single_truth": true
+  },
+  "provenance": {
+    "pilot_and_diagnostic_cost_source": "config/opal_s_g3_d3b_pilot_calibration_v2.json",
+    "shared_cost_source": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json",
+    "H_registry_source": "governance/H_SCENARIO_REGISTRY_V1.csv",
+    "source_status": "inherited_normalized_simulation_design_inputs_not_external_empirical_facility_costs",
+    "external_adoption_claim_requires_future_independent_cost_calibration": true
+  },
+  "scenario_table": [
+    {"q": 2, "C_info_total": 1.1, "C_info_per_original_bank": 0.06875},
+    {"q": 4, "C_info_total": 2.1, "C_info_per_original_bank": 0.13125},
+    {"q": 6, "C_info_total": 3.1, "C_info_per_original_bank": 0.19375},
+    {"q": 8, "C_info_total": 4.1, "C_info_per_original_bank": 0.25625},
+    {"q": 10, "C_info_total": 5.1, "C_info_per_original_bank": 0.31875},
+    {"q": 12, "C_info_total": 6.1, "C_info_per_original_bank": 0.38125},
+    {"q": 14, "C_info_total": 7.1, "C_info_per_original_bank": 0.44375}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "D3B_DESIGN_COMPLETION_LEDGER_V1",
+  "study_id": "OPAL_S_G3_D3B",
+  "created_utc": "2026-07-23",
+  "scope": "DESIGN_ONLY (preregistration + power + design freeze); NO experiment code, NO D3B run",
+  "items": {
+    "D3_CONFLICT_FROZEN": {"status": "FIXED_VERIFIED", "note": "D3 PC1 feasibility conflict preserved as feasibility evidence; D3 files unchanged (governance/D3B_PROVENANCE_AND_SCOPE.md)"},
+    "D3B_THEORY_AND_PREREGISTRATION": {"status": "FIXED_VERIFIED", "file": "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md", "note": "G_M/G_X/Omega_net/G_A/eta objects; 5 truth strata; 4 diagnostic states; F1_D3B (H1-H5); outer Holm; F2/F3 secondary; Theorems 1-3; T_PARTIAL descriptive; probe/Omega; H*; external minimum claim; iteration/stopping"},
+    "D3B_MACHINE_READABLE_TEMPLATE": {"status": "FIXED_VERIFIED", "file": "config/opal_s_g3_d3b.template.json", "note": "scientific thresholds/endpoints/multiplicity/caps filled; all future calibration outputs null; no AUTHOR_PENDING"},
+    "D3B_POWER_TOOL": {"status": "FIXED_VERIFIED", "file": "design/power_opal_s_g3_d3b.py", "note": "design-only; imports no D3/D3B generator"},
+    "D3B_POWER_SCENARIOS": {"status": "FIXED_VERIFIED", "file": "design/opal_s_g3_d3b_power_scenarios_v1.json", "note": "AUTHOR_DESIGN_INPUTS_POWER_FEASIBLE"},
+    "D3B_POWER_REPORT": {"status": "FIXED_VERIFIED", "file": "protocol/OPAL_S_G3_D3B_POWER_ANALYSIS_V1.md"},
+    "D3B_AUTHOR_INPUTS": {"status": "FIXED_VERIFIED", "file": "design/opal_s_g3_d3b_author_selected_design_inputs.json", "note": "assumed effect sizes inherited from frozen D3 author inputs; no missing author scientific input"},
+    "D3B_DESIGN_DECISION_RECORD": {"status": "FIXED_VERIFIED", "file": "governance/D3B_DESIGN_DECISION_RECORD.json"},
+    "D3B_DESIGN_TESTS": {"status": "FIXED_VERIFIED", "file": "tests/test_opal_s_g3_d3b_design.py", "note": "25 design-only tests PASS: G_A bound, eta bands, strata partition, 5-endpoint family, Holm no-dup, undefined H5 p=1, exact-binomial/NI/ratio power, cell-not-bank unit, arithmetic, caps, template completeness, D3 provenance"},
+    "D3B_POWER_FEASIBLE": {"status": "FIXED_VERIFIED", "note": "H1=412 H2=1244 H3=1244 H4=10208 H5=4268 cells (fleet x4); 16184 cells; 16,572,416 eval episodes (<=20M); 99,434,496 counterfactual rows; ~23.71 GiB (<=64)"},
+    "D3B_DESIGN_FREEZE": {"status": "FIXED_VERIFIED", "manifest": "governance/D3B_DESIGN_FREEZE_MANIFEST.json"}
+  },
+  "prohibited_and_not_done": ["D3B generator/reducer/model", "D3B smoke/development run", "modify D1/D2/D3",
+                              "corrective-v3", "raise information quality / lower scientific thresholds from D3 results"],
+  "final_status": {
+    "D3_CONFLICT_FROZEN_AS_FEASIBILITY_EVIDENCE": true,
+    "D3B_PREREGISTRATION_COMPLETE": true,
+    "D3B_POWER_FEASIBLE": true,
+    "D3B_DESIGN_FROZEN_READY_FOR_IMPLEMENTATION": true,
+    "D3B_EXPERIMENT_CODE_NOT_STARTED": true,
+    "next_step": "a separate D3B implementation prompt (implementation only, under this frozen design)"
+  }
+}

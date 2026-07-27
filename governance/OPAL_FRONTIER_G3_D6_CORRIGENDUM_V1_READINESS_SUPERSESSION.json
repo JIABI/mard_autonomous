@@ -1,0 +1,13 @@
+{
+  "authoritative_status_now": "D6_CORRIGENDUM_DESIGN_SELECTED / POWER_CERTIFICATION_PENDING",
+  "created_utc": "2026-07-25T14:27:02Z",
+  "experiment_run_permitted": false,
+  "implementation_permitted": false,
+  "implementation_unlocked_only_after": "OPAL_FRONTIER_G3_D6_DESIGN_CERTIFICATION_V1_STATUS.json == PASS",
+  "old_readiness_deleted": false,
+  "reason": "the corrigendum readiness assurance (point 0.934, exact CP lower 0.9176) was computed on the SAME R_OUTER=1500 simulation used to search/rank the 24 candidate designs; that estimate is selection-optimistic and cannot serve as the final power certification.",
+  "schema": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1_READINESS_SUPERSESSION",
+  "superseded_readiness_path": "governance/OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1_READINESS.json",
+  "superseded_readiness_sha256": "4314fb4f32b05c01944d3ea592fb99983a943ceadbaed8cc7369dc42d0acf093",
+  "superseded_readiness_status_was": "READY_TO_IMPLEMENT_OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1"
+}

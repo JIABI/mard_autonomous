@@ -1,0 +1,177 @@
+{
+  "schema": "opal_s2_d4_finite_campaign_design_v1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "role": "FROZEN_DESIGN_IMPLEMENTATION_AUTHORISED_NOT_YET_RUNNABLE",
+  "author_status": "AUTHOR_DIRECTED_DESIGN_FREEZE_2026_07_24",
+  "author_signature": null,
+  "approval_basis": "explicit_author_instruction_in_Codex_task; no handwritten or named signature fabricated",
+  "implementation_permitted": true,
+  "calibration_permitted": false,
+  "evaluation_permitted": false,
+  "provenance": {
+    "new_methodological_study": true,
+    "not_d3b_corrective": true,
+    "not_d3b_continuation": true,
+    "not_confirmatory": true,
+    "preregistration": "protocol/OPAL_S2_D4_PREREGISTRATION_V1.md",
+    "estimand_audit": "protocol/OPAL_S_G3_D3B_FINITE_POPULATION_ESTIMAND_AUDIT_V1.md",
+    "d3b_terminal_status": "D3B_REGISTERED_DIAGNOSTIC_NOT_FEASIBLE_AT_PILOT_LEQ_8",
+    "historical_planning_inputs_are_not_evidence": true
+  },
+  "independent_unit": {
+    "unit": "finite_experimental_campaign",
+    "reference_campaign_size_N": 16,
+    "pilot_sampling": "without_replacement",
+    "pilot_selection": "outcome_independent_frozen_randomisation",
+    "deployment_population": "remaining_complement_D_q",
+    "campaign_denominator_fixed_at_N": true
+  },
+  "primary_estimand": {
+    "name": "deployment_complement_net_campaign_value",
+    "estimand_class": "E2",
+    "remaining_cohort_opportunity": "G_A_D(q,I_q)=E[mean_{i in D_q}{U_i(pi_q(I_q))-U_i(K0)}|I_q]",
+    "campaign_net_value": "Delta_campaign(q,I_q)=((N-q)/N)*G_A_D(q,I_q)-C_info_total(q)/N",
+    "primary_decision_target": "Delta_campaign",
+    "E1_role": "finite_fleet_mechanism_description_only",
+    "E3_role": "cross_campaign_transport_mechanism_only",
+    "forbid_estimand_substitution": true
+  },
+  "cost_contract": {
+    "common_original_campaign_denominator": true,
+    "contract": "governance/OPAL_S2_D4_CAMPAIGN_COST_CONTRACT_V1.json",
+    "C_info_total": "0.1+0.5*q",
+    "pilot_cost_per_bank_all_inclusive": 0.5,
+    "diagnostic_cost_per_campaign": 0.1,
+    "probe_cost_primary": 0.0,
+    "shared_model_cost_lifecycle_only": 2845.152,
+    "H_reference": 1000,
+    "H_scenarios": [250, 1000, 3000, 10000, 100000],
+    "pilot_utility_double_count_prohibited": true,
+    "external_cost_status": "normalized_simulation_design_input_not_empirical_facility_cost"
+  },
+  "truth_contract": {
+    "truth_population": "realised_deployment_complement",
+    "q_indexed_truth": true,
+    "G_M_D": "mean_{i in D_q}{U_i(pi_oracle)-U_i(K0)}",
+    "G_A_D": "gross_operational_value_on_D_q_using_legal_information_before_information_acquisition_costs",
+    "eta_D": "G_A_D/G_M_D when G_M_D>0",
+    "information_acquisition_costs_enter_only_Delta_campaign": true,
+    "realised_composition_not_ideal_prior": true,
+    "frozen_comparability_anchors": {
+      "g0": 0.005,
+      "g1": 0.02,
+      "eta_nonactionable_max": 0.2,
+      "eta_actionable_min": 0.6
+    }
+  },
+  "observation_model": {
+    "latent_campaign_composition": "M=(M_1,...,M_J), sum(M)=N",
+    "pilot_latent_composition": "H_q|M ~ multivariate_hypergeometric",
+    "observed_signal": "noisy_categorical_survey_S_q",
+    "likelihood": "P(S_q|M,Theta)=sum_h P(H_q=h|M,N,q)*P(S_q|H_q=h,Theta)",
+    "plain_hypergeometric_on_observed_votes_prohibited": true,
+    "selected_channel_status": "known_by_simulator_design",
+    "registered_p_values": [0.7, 0.8, 0.92],
+    "channel_formula": "P(S=s|kstar=k,p)=p*I(s=k)+(1-p)/3",
+    "channel_contract": "governance/OPAL_S2_D4_OBSERVATION_VALUE_CONTRACT_V1.json"
+  },
+  "frozen_inference": {
+    "family": "exact_finite_population_likelihood_test_inversion_with_measurement_error",
+    "confidence_set": "C_q over finite composition M and realised pilot latent composition H_q under known registered Theta",
+    "lower_bound": "LCB_Delta(q)=inf_{(M,H_q) in C_q} Delta_campaign(q,I_q;M,H_q)",
+    "must_be_non_degenerate_at_zero_sample_variance": true,
+    "proof_before_code": true,
+    "coverage_probability_space_must_be_explicit": true,
+    "alternative_method_selection_based_on_d3b_performance_prohibited": true
+  },
+  "sequential_design": {
+    "reference_N": 16,
+    "final_q_grid": [2, 4, 6, 8, 10, 12, 14],
+    "q_equal_N_prohibited": true,
+    "active_rule": "deploy_active_only_if_anytime_valid_LCB_Delta(q)>0_and_policy_safety_gate_passes",
+    "indeterminate_rule": "continue_if_registered_future_look_remains_economically_possible_else_K0",
+    "final_look_rule": "unresolved_routes_to_K0",
+    "validity": "frozen_Bonferroni_alpha_spending",
+    "pointwise_interval_reuse_prohibited": true,
+    "risk_budget_total": 0.05,
+    "risk_budget_finite_composition_sequence": 0.02,
+    "risk_budget_OC_family": 0.015,
+    "risk_budget_net_and_safety_family": 0.015,
+    "risk_budget_learned_value_model": 0.0,
+    "risk_contract": "governance/OPAL_S2_D4_SEQUENTIAL_RISK_CONTRACT_V1.json"
+  },
+  "feasibility_objects": {
+    "monotonicity_assumed": false,
+    "Q_OC": "{q in Q:H1(q)>=S_min,H2(q)>=Sp_min,H3(q)>=A_min}",
+    "Q_net": "{q in Q:simultaneous_LCB_E_Delta_campaign(q)>0}",
+    "Q_adopt": "Q_OC intersection Q_net",
+    "q_star_OC_defined_only_if_nonempty": true,
+    "q_star_adopt_defined_only_if_nonempty": true,
+    "empty_Q_OC_status": "NO_OC_FEASIBLE_PILOT_SIZE_IN_REGISTERED_Q",
+    "empty_Q_adopt_status": "DIAGNOSTICALLY_FEASIBLE_BUT_NOT_ECONOMICALLY_ADOPTABLE"
+  },
+  "frozen_primary_objectives": {
+    "P1": "simultaneous_finite_sample_coverage_validity",
+    "P2": "OC_feasibility_set_Q_OC",
+    "P3": "economic_adoption_set_Q_net_and_Q_adopt",
+    "P4": "anytime_safe_policy_harm_bound",
+    "P5": "deployment_complement_information_recovery",
+    "OC_comparability_targets": {
+      "H1_actionable_sensitivity": 0.9,
+      "H2_null_safe_specificity": 0.95,
+      "H3_nonactionable_safe_abstention": 0.95
+    },
+    "final_family_alpha": 0.05,
+    "final_net_and_safety_margin": 0.0,
+    "final_multiplicity": "frozen_Bonferroni_spending"
+  },
+  "safety_theorem_gate": {
+    "statement": "If the exact joint process covers (M,H_q) at every look and the active policy is selected only when worst-case Delta_campaign>0, then P{Delta_campaign(T)>=0}>=1-alpha.",
+    "must_include_all_pilot_and_opportunity_costs": true,
+    "per_bank_normal_lcb_prohibited": true,
+    "iid_context_coupled_terms_prohibited": true,
+    "zero_sample_variance_as_zero_uncertainty_prohibited": true,
+    "proof_status": "PROVED_IN_PROTOCOL_SECTION_9"
+  },
+  "governance": {
+    "development_max": 2,
+    "internal_validation_max": 1,
+    "confirmatory_max": 1,
+    "external_minimum_claim_max": 1,
+    "development_1": "observation_channel_and_exact_inference_calibration",
+    "development_2": "sequential_stopping_and_value_policy_calibration",
+    "d2_d3b_use": "historical_planning_inputs_only",
+    "no_reuse_of_d3b_tuning_as_s2_evaluation": true,
+    "on_empty_Q_OC": "freeze_boundary_result_no_q_or_target_changes",
+    "on_empty_Q_adopt": "report_no_economically_adoptable_pilot_size",
+    "on_confirmatory_failure": "no_S2_corrective_rerun"
+  },
+  "design_freeze_evidence": {
+    "exact_coverage_proof_or_exhaustive_certificate": "design/opal_s2_d4_exact_coverage_certificate_v1.json",
+    "observation_channel_contract": "governance/OPAL_S2_D4_OBSERVATION_VALUE_CONTRACT_V1.json",
+    "final_q_grid_and_alpha_spending": "governance/OPAL_S2_D4_SEQUENTIAL_RISK_CONTRACT_V1.json",
+    "common_campaign_cost_contract": "governance/OPAL_S2_D4_CAMPAIGN_COST_CONTRACT_V1.json",
+    "primary_family_and_multiplicity": "governance/OPAL_S2_D4_SEQUENTIAL_RISK_CONTRACT_V1.json",
+    "power_and_assurance_report": "design/opal_s2_d4_power_compute_report_v1.json",
+    "compute_and_storage_plan": "design/opal_s2_d4_power_compute_report_v1.json",
+    "author_approval": "explicit_author_instruction_2026_07_24"
+  },
+  "required_before_scientific_run": {
+    "frozen_simulation_fixture_registry": null,
+    "validator_invariant_specification": null,
+    "design_freeze_manifest": "governance/OPAL_S2_D4_DESIGN_FREEZE_MANIFEST_V1.json",
+    "behavior_and_integration_tests": null,
+    "run_gate": null
+  },
+  "future_outputs": {
+    "numeric_power": "design/opal_s2_d4_power_compute_report_v1.json",
+    "numeric_sample_sizes": "design/opal_s2_d4_power_compute_report_v1.json",
+    "numeric_channel_calibration": "known_by_simulator_design",
+    "numeric_sequential_boundaries": "governance/OPAL_S2_D4_SEQUENTIAL_RISK_CONTRACT_V1.json",
+    "numeric_costs": "governance/OPAL_S2_D4_CAMPAIGN_COST_CONTRACT_V1.json",
+    "numeric_Q_OC": null,
+    "numeric_Q_net": null,
+    "numeric_Q_adopt": null,
+    "status": "FUTURE_OUTPUTS_NOT_FABRICATED"
+  }
+}

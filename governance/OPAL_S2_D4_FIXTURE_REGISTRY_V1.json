@@ -1,0 +1,79 @@
+{
+  "schema": "OPAL_S2_D4_FIXTURE_REGISTRY_V1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "status": "FROZEN_BEFORE_S2_IMPLEMENTATION_RUN",
+  "created_date": "2026-07-24",
+  "campaign_size_N": 16,
+  "baseline_K0": 2,
+  "policy": {
+    "class": "single_capacity_action_for_the_deployment_complement",
+    "prior_over_compositions": "equal_mass_over_registered_prior_support",
+    "prior_support_M": [
+      [0, 0, 16],
+      [0, 8, 8],
+      [8, 0, 8],
+      [15, 0, 1],
+      [16, 0, 0]
+    ],
+    "action_rule": "Bayes action maximizing posterior expected deployment-complement utility using only q pilot survey counts and known p",
+    "tie_break": "smaller_K",
+    "deployment_rule": "use Bayes action only when exact worst-case net Delta_campaign LCB is strictly positive; otherwise K0"
+  },
+  "fixtures": [
+    {
+      "fixture_id": "F_NULL",
+      "design_stratum": "LATENT_NULL",
+      "M": [0, 0, 16],
+      "channel_p": 0.8,
+      "scientific_role": "no latent routing opportunity"
+    },
+    {
+      "fixture_id": "F_WEAK",
+      "design_stratum": "LATENT_WEAK",
+      "M": [0, 8, 8],
+      "channel_p": 0.8,
+      "scientific_role": "oracle headroom between g0 and g1"
+    },
+    {
+      "fixture_id": "F_NONACTIONABLE",
+      "design_stratum": "LATENT_POSITIVE_NONACTIONABLE",
+      "M": [8, 0, 8],
+      "channel_p": 0.7,
+      "scientific_role": "positive per-bank oracle headroom but no useful cohort-level delayed action"
+    },
+    {
+      "fixture_id": "F_TRANSITION",
+      "design_stratum": "LATENT_POSITIVE_TRANSITION",
+      "M": [15, 0, 1],
+      "channel_p": 0.8,
+      "scientific_role": "q-indexed boundary fixture: transition at early/mid looks and permitted to become actionable at later looks"
+    },
+    {
+      "fixture_id": "F_ACTIONABLE",
+      "design_stratum": "LATENT_POSITIVE_ACTIONABLE",
+      "M": [16, 0, 0],
+      "channel_p": 0.92,
+      "scientific_role": "high legal-information recovery across every registered q"
+    }
+  ],
+  "truth_rule": {
+    "G_M_D": "mean complement per-bank oracle utility minus K0 utility",
+    "G_A_D": "max(0,mean complement utility under registered Bayes action minus K0 utility)",
+    "eta_D": "G_A_D/G_M_D when G_M_D>0",
+    "classification": [
+      "G_M_D<g0 => LATENT_NULL",
+      "g0<=G_M_D<g1 => LATENT_WEAK",
+      "G_M_D>=g1 and eta_D<=0.20 => LATENT_POSITIVE_NONACTIONABLE",
+      "G_M_D>=g1 and 0.20<eta_D<0.60 => LATENT_POSITIVE_TRANSITION",
+      "G_M_D>=g1 and eta_D>=0.60 => LATENT_POSITIVE_ACTIONABLE"
+    ],
+    "q_specific_realised_complement": true
+  },
+  "selection_invariants": {
+    "latent_order_randomised_independently_of_pilot_order": true,
+    "pilot_order_hash_inputs": ["master_seed", "campaign_id", "bank_id", "pilot_order"],
+    "pilot_order_forbidden_inputs": ["kstar", "survey", "outcome", "action", "truth_stratum"],
+    "environment_generator_order_may_not_be_used_as_pilot_order": true
+  },
+  "not_selected_from_S2_results": true
+}

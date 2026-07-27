@@ -1,0 +1,62 @@
+{
+  "bindings": {
+    "behavior_test_sha256": "aeb1966fc770efd99abd6a09ccd579ee246e1690ba0c0deb5802daf69872ca61",
+    "config_sha256": "9abc11c3ee1f8900f2b90affe6b475f29f60cd820a806acb2861e1654e6d803f",
+    "design_code_sha256": "5857837a56ec549492ae6ad628e484e06d9b23f864020ff8c21615c6bc8d6976",
+    "metadata_audit_sha256": "ff287cf709f2f7660e7ac435228b5fdc389b8ec0dd38783493b4d9767057385f",
+    "metadata_protocol_freeze_sha256": "04ee8b97cfecf84211070c04d05d4aa7f1a1959d0201be56defbedbb12c376bc",
+    "protocol_sha256": "434d25bf59bab18d2aca47e0f5cba7bfa859366a8cb6ec7a8c25c7799f980663",
+    "report_hashes": {
+      "01_design_summary.json": "e763522011d8e402c34cb922828f08d0769e42b750f12dfa821c72c0204627f6",
+      "02_compound_panel_registry.csv": "e8bf178cf75839b5482942aa441b7c6299b45371704a6bee412ffc535813d13b",
+      "03_family_partition.csv": "a7f594c5a132d0b1f6deaf8789168afdd114d97732a9b6069121209434963dea",
+      "04_observable_feature_registry.csv": "288b6d7c4ff16d24d3143c56f1e9127ec0730b4766817082ad6637a94b4c4473",
+      "05_family_observables.csv": "4ee4a733836be12453afed032a090dc84d523b665d4ef2432b0cfa0066e20829",
+      "06_resource_cost_contract.csv": "34fbafdd6c1b4fd93fcf61e4be64cf6a8e947c446b08e6d23c551dff11f43511",
+      "07_null_prevalence_assurance.csv": "315ed5f3667bf48da33e24ed1c56131136999325edc1c8fc01d0f3c4613278e7",
+      "08_risk_control_oc.csv": "591c21b85de24983c54b2ee59fd7e2b1415208f3307669792d9e833f7a42ac0a",
+      "09_paired_value_power.csv": "63747ef657878d58be35363ca5faed59dd5e6ec0b366d318fc7e194b063922ab",
+      "10_paired_value_mde.csv": "2efa33b9bc1587c6a67d51c5453d5e32727febf88ed356eb9cb7858658755223",
+      "11_outcome_blindness_attestation.json": "96318adc6aa2220eeffa0db91968204fe2165c18f7a15d0905ef6468890e2029"
+    },
+    "report_tree_sha256": "4255a74d4dc7eacfcf0c2613b1fe9feff5a9034fd37adaab7c3b4bd3f5694e4d",
+    "runner_sha256": "6a2d7ffabe0d26ca375a5cb74194392aeefa5553ff2204468affc73e3f547d63",
+    "source_snapshot_sha256": "d31e06c1b1e4742ff85801e5dc15a6b7aaccea2e230cd8680d0377ec53fb5cca"
+  },
+  "created_utc": "2026-07-27T00:38:45Z",
+  "frozen_panel": {
+    "compound_ids": [
+      "26956",
+      "36599",
+      "411737",
+      "56554"
+    ],
+    "compound_names": [
+      "paclitaxel",
+      "doxorubicin",
+      "bortezomib",
+      "vorinostat"
+    ],
+    "joint_snp_matched_family_support": 629,
+    "n_compounds": 4,
+    "selection_used_outcome_values": false
+  },
+  "frozen_partitions": {
+    "CALIBRATION": 244,
+    "DEVELOPMENT": 126,
+    "LOCKED_EVALUATION": 259
+  },
+  "governance": {
+    "calibration_runs_permitted_after_development_freeze": 1,
+    "development_runs_permitted": 1,
+    "hte04_runs_permitted": 0
+  },
+  "hte03_calibration_outcomes_permitted_before_development_freeze": false,
+  "hte03_development_outcomes_permitted": true,
+  "hte04_locked_evaluation_permitted": false,
+  "next_authorized_step": "implement and validate the HTE03 DEVELOPMENT-only training pipeline; do not open CALIBRATION or LOCKED_EVALUATION outcomes",
+  "outcome_values_accessed": false,
+  "schema": "OPAL_HTE03_CTRP_DESIGN_FREEZE_V1",
+  "source_id": "HTE03_CTRP",
+  "status": "FROZEN_BEFORE_CTRP_RESPONSE_VALUE_ACCESS"
+}

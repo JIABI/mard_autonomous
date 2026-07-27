@@ -1,0 +1,85 @@
+{
+  "schema": "opal_s_g3_d3_design_decision_record_v1",
+  "selection_basis": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23",
+  "not_selected_from_d2_observed_performance": true,
+  "author_signed": false,
+  "author_specified_thresholds": {
+    "g0": 0.005,
+    "g1": 0.02,
+    "S_min": 0.9,
+    "Sp_min": 0.95,
+    "epsilon_max": 0.005,
+    "r_max": 0.2,
+    "rho_min": 0.5,
+    "alpha": 0.05,
+    "p_min": 0.1,
+    "min_action_change": 0.1,
+    "min_net_gain": 0.01,
+    "propensity_floor": 0.2
+  },
+  "derived_values": {
+    "F_max": 0.050000000000000044,
+    "M_max": 0.09999999999999998,
+    "required_delta_harm_ceiling": 0.024999999999999998
+  },
+  "still_future_calibration_null": [
+    "tau_numeric",
+    "K0_numeric",
+    "diagnostic_numeric_threshold"
+  ],
+  "tau_grid_frozen": [
+    0.0,
+    0.0025,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "power_feasibility_status": "AUTHOR_DESIGN_INPUTS_POWER_FEASIBLE",
+  "binding_required_cells": 2433,
+  "fleet_replicates_needed": 31,
+  "probe_cost_cap": {
+    "probe_count_cap": 343,
+    "per_probe_resource_cost": 0.12,
+    "cost_cap": 41.16,
+    "safety_margin_fraction": 0.1
+  },
+  "safe_k_any_tau_feasible": true,
+  "compute_within_cap": {
+    "storage": true,
+    "episodes": true
+  },
+  "hashes": {
+    "prereg_md": "471516b29168c5972876fd2ff3a3f1a4b72321a8dfdd268c28f322540bbb540b",
+    "power_v2_md": "438e0b9e893abca8417ff1559a494842d33b1a1144ac2cd8d2666c4db33d6747",
+    "template_json": "1590a2243a06f07595446899d22769a876b23c40f2e33959552f7d38abd00443",
+    "author_selected_inputs": "06d3b33f2bd06eadc7193bc65d3df415668d9c8669016da1510ede386e74724a",
+    "power_scenarios_v2": "366262f27480198e2fe05be927141052031397b857b24b8d2f54a51f873fd732",
+    "power_tool": "aadab2eefe1d96d1110a2f6f96cd3fb5dc22d8ab82c9b3dcc166b58282ea4965",
+    "prereg_validator": "9815684a3d6ca32a884abe5055894fc45ede8fcce56419417eb65fbea2e79aa6",
+    "power_v3_md": "b8baa856ebc0c9c48dd025740445d0108de2346664050c51dd26397d3945948b",
+    "power_scenarios_v3": "3ea3746c4be2d1daa79ab86732e462ddb807b24acac17835447e77f1a72fd7c6"
+  },
+  "note": "Design-stage decision record. Thresholds fixed by author on scientific/facility grounds; power only confirms feasibility. No protocol freeze, no author signature, no D3 experiment code.",
+  "power_v3_conjunctive": {
+    "status": "AUTHOR_DESIGN_INPUTS_POWER_FEASIBLE",
+    "targets": {
+      "marginal_power": 0.9,
+      "conjunctive_power": 0.8,
+      "alpha": 0.05
+    },
+    "fleet_multiplier": 2,
+    "per_endpoint_n": {
+      "H1": 688,
+      "H2": 938,
+      "H3": 4866,
+      "H4": 2034
+    },
+    "worst_conjunctive_power": 0.99138,
+    "compute_within_cap": {
+      "storage": true,
+      "episodes": true
+    },
+    "note": "V2 conjunctive (~0.44) was not acceptable; V3 meets conjunctive>=0.80 at 2x base n with NO margin relaxation"
+  },
+  "power_report": "protocol/OPAL_S_G3_D3_POWER_ANALYSIS_V3.md"
+}

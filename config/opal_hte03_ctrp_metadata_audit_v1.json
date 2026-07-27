@@ -1,0 +1,107 @@
+{
+  "schema": "OPAL_HTE03_CTRP_METADATA_AUDIT_CONFIG_V1",
+  "protocol_status": "FROZEN_METADATA_ONLY_BEFORE_OUTCOME_VALUE_ACCESS",
+  "source_id": "HTE03_CTRP",
+  "source_version": "CTRPv2.0_2015_ctd2_ExpandedDataset",
+  "archive_name": "CTRPv2.0_2015_ctd2_ExpandedDataset.zip",
+  "evidence_role": "METADATA_ONLY_COMPATIBILITY_COVERAGE_AND_FAMILY_POWER",
+  "formal_evaluation_permitted": false,
+  "source_files": {
+    "coverage": {
+      "path": "v20.data.curves_post_qc.txt",
+      "delimiter": "\t",
+      "identifier_columns": [
+        "experiment_id",
+        "master_cpd_id"
+      ],
+      "expected_sha256": null
+    },
+    "experiments": {
+      "path": "v20.meta.per_experiment.txt",
+      "delimiter": "\t",
+      "identifier_columns": [
+        "experiment_id",
+        "master_ccl_id"
+      ],
+      "expected_sha256": null
+    },
+    "cell_lines": {
+      "path": "v20.meta.per_cell_line.txt",
+      "delimiter": "\t",
+      "identifier_columns": [
+        "master_ccl_id"
+      ],
+      "expected_sha256": null
+    },
+    "compounds": {
+      "path": "v20.meta.per_compound.txt",
+      "delimiter": "\t",
+      "identifier_columns": [
+        "master_cpd_id"
+      ],
+      "expected_sha256": null
+    },
+    "assay_plates": {
+      "path": "v20.meta.per_assay_plate.txt",
+      "delimiter": "\t",
+      "required_for_metadata_compatibility": false,
+      "expected_sha256": null
+    }
+  },
+  "outcome_column_tokens": [
+    "area_under_curve",
+    "auc",
+    "ec50",
+    "ic50",
+    "curve",
+    "response",
+    "viability",
+    "sensitivity",
+    "activity",
+    "confidence",
+    "stderr",
+    "standard_error",
+    "score",
+    "outcome"
+  ],
+  "keys": {
+    "experiment": "experiment_id",
+    "family": "master_ccl_id",
+    "compound": "master_cpd_id"
+  },
+  "registered_actions": {
+    "K0": 1,
+    "K1": 2,
+    "K2": 4
+  },
+  "concrete_compound_bundles_selected": false,
+  "partition": {
+    "algorithm": "SHA256_NAMESPACE_UNIFORM",
+    "namespace": "OPAL_HTE03_CTRP_FAMILY_SPLIT_V1",
+    "development_upper": 0.2,
+    "calibration_upper": 0.6
+  },
+  "risk_design": {
+    "risk_target": 0.05,
+    "risk_alpha_primary": 0.005,
+    "risk_alpha_sensitivity": 0.05,
+    "minimum_total_families_necessary": 210,
+    "minimum_development_families_necessary": 1,
+    "minimum_calibration_families_necessary": 104,
+    "minimum_locked_evaluation_families_necessary": 104
+  },
+  "source_snapshot": {
+    "archive_sha256": null,
+    "status": "NOT_YET_PINNED",
+    "allow_unpinned_source_only_for_synthetic_smoke": true
+  },
+  "prohibited_outputs": [
+    "outcome values",
+    "outcome summaries",
+    "compound rankings",
+    "cell-line rankings",
+    "policy assignments",
+    "executed values",
+    "recovered fraction"
+  ]
+}

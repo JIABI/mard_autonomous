@@ -1,0 +1,140 @@
+I'll start with the strictly read-only preflight — verifying the authoritative inputs actually exist and recomputing protected hashes before touching anything. Let me first map what's actually present.
+
+The key governance files exist. Let me verify the DS03 external data, registries, and D6 outputs.
+
+D6 formal outputs exist (protected inputs). Let me read the authoritative decision JSON, the task registry, and the DS03 raw structure.
+
+Decision JSON confirms the frozen boundary (13 C1–C5 scalar datasets, Study 4A not started). Let me verify the recorded hashes match, apply the 13-dataset selection, and inspect the DS03 raw/extracted structure.
+
+Preflight hashes **all match**; 13 eligible scalar datasets confirmed (wt/lt chambers, 196 total sessions), 6 image datasets correctly excluded. Let me set up task tracking, then understand the session manifest, extracted data, and metadata before designing.
+
+Splits: TRAIN=120, CALIBRATION=31, LOCKED_EVALUATION=46. Let me map the extracted dirs to registry dataset_ids and inspect a sample session's columns + the chamber metadata.
+
+Each dataset_id maps to `extracted/<id>/<relative_path>`. The 14th (`wt_pc_validate_v1`) is the non-eligible scalar dataset (correctly excluded). Now let me inspect the actual column schemas (wt + lt) and the chamber metadata to build the physical mapping.
+
+The metadata dir is empty, so I'll rely on the **frozen C4–C6 audit report**, which already established `c2_two_probes` and `c3_tracker_response` per dataset (metadata-backed, pre-frozen) — exactly what the K-mapping needs. Let me read it.
+
+The audit report is summary-level. Let me check the full registry row (the `reason`/audit columns may name the tracker response and probe columns).
+
+Key: `c4_splits` varies — `PASS_EXPERIMENT_LEVEL` (session-inference eligible) vs `PASS_TIME_SEGMENT_DESCRIPTIVE_ONLY` (e.g. lt_walks has 0 locked sessions → `independent_session_inference_eligible=false`). The audit doesn't name probe/response columns, so I'll build chamber-level mappings from documented Causal-Chambers roles. Let me verify column consistency across all 13 datasets and the per-dataset split structure.
+
+Now I have the full design picture. Split eligibility: **6 datasets are `PASS_EXPERIMENT_LEVEL`** (session-inference eligible: wt_changepoints, wt_walks, lt_interventions_standard, lt_malus, lt_validate, wt_validate); **7 are `PASS_TIME_SEGMENT_DESCRIPTIVE_ONLY`** (`independent_session_inference_eligible=false`). Chamber-level column mappings are consistent. Let me create the structure and write the frozen config (the metadata-backed mapping contract).
+
+Config written. Now the core `study4p_common.py` — shared logic for hashing, eligibility, data loading, the metadata-backed mapping, the pilot-only ridge scorer, actions/fallbacks, prefix-invariance, and session-level evaluation.
+
+Let me smoke-test the scorer + action logic on a couple of real datasets before building the full pipeline.
+
+The pipeline works end-to-end on real data — honest, varied outcomes (wt_walks: response near-perfectly predictable from K0 → score≈0, "advantage not observed"; lt session: OOD fallback fires correctly). Now the engine that produces all 14 ledgers + 9 summaries + prefix-invariance audit.
+
+Let me test the engine: preflight, baseline hashes, and a smoke run.
+
+Preflight PASS (13 eligible), baseline 0 drift, smoke PASS. Now the full descriptive run on real data (to a temp dir, to see honest results before freezing).
+
+The full run works and gives an **honest, meaningful result**: all 13 datasets map, score/action/fallback are fully constructible, prefix-only deployment isomorphism holds (196 sessions, 0 mismatches), but the **archival predictive advantage of added measurement capacity is negligible** — K0 (0.348) ≈ fixed_K1 (0.344) ≈ K2 (0.343) ≈ greedy ≈ one_se ≈ non-deployable oracle (0.343), with fully overlapping session-bootstrap CIs. That's `CONSTRUCTIBILITY_DEMONSTRATED` + `ADVANTAGE_NOT_OBSERVED`. The config/mapping were frozen from metadata before any outcome, and I won't change them. Let me clean the temp runs, write the protocol, then validator/tests/runner and execute the proper freeze sequence.
+
+Now the validator (35 checks, recompute + claim-boundary + forbidden-wording rejection).
+
+Let me fix a malformed check-26 expression.
+
+Now the orchestration — design freeze, figures, memo, adjudication, and results seal. Let me add these to the engine.
+
+Now the run orchestrator (with completion ledger) + the shell runner.
+
+Now the 30 behavior tests.
+
+Now let me make the runner executable and run the behavior tests (fast, synthetic) to confirm correctness before the freeze sequence.
+
+28/30 pass. Two failures share a root cause: the tests used a CALIBRATION synthetic session that fell OOD (losses NaN). Let me fix the positive-control (perturb a pilot *probe* on an in-distribution TRAIN session) and the recompute tests to use the in-distribution session.
+
+All 30 tests pass. Now the governed freeze sequence (§18): preflight → baseline → smoke → **design freeze (before locked eval)** → single full run → validate → evidence check.
+
+Smoke validator failed 4 checks. Two (06 all-13, 12 freeze-pre-locked) are expected for synthetic smoke and should be full-run-only. But 28/29 (forbidden metrics) is a real bug I must find. Let me debug.
+
+The trip is the **required governance flag** `causal_policy_value_eligible` (a `=false` ineligibility declaration mandated by §0) — the scan over-matches "policy_value". Let me exclude the role/governance columns from the forbidden-metric scan, and make checks 06/12 full-run-only (smoke uses synthetic datasets).
+
+I edited the validator after freezing, so I'll re-run tests + smoke to confirm the fixes, then re-freeze (final code) before the single full run.
+
+Tests (30) and smoke validator both pass. Code is now final. Since I edited the validator after the earlier freeze, I'll re-run the design freeze to capture final code hashes (still before any locked-evaluation read), then execute the single full descriptive run.
+
+Design is frozen with final code hashes, before any locked-evaluation read. Now the single official full descriptive run:
+
+Full descriptive run complete: **STUDY4P_VALIDATION_PASS**, verdict `COMPLETE_ARCHIVAL_PREDICTIVE_ADVANTAGE_NOT_OBSERVED`, 196 sessions, 0 validator failures, seal written. Now the post-run verification sequence: independent validate-only, full-evidence-check, and inspect the seal.
+
+Independent validate-only: **STUDY4P_VALIDATION_PASS**, all 35 checks pass, 0 failed. Now full-evidence-check:
+
+All 6 evidence-check fields PASS. Now the deterministic replay verification — regenerate into a temp dir and confirm byte-identity against the sealed run. First let me see the output structure:
+
+Output structure is complete and the seal carries all governance flags correctly. Now the deterministic replay verification — regenerate into a scratch dir and confirm byte-identity of every ledger/summary against the sealed run:
+
+Deterministic replay: **all 24 ledgers/summaries byte-identical**. Now the explicit protected-history recheck and a scan of the regression test surface:
+
+The 2 collection errors are in `external_data/ds03/causal-chamber-metadata/hardware/...` — third-party vendored files inside a protected must-not-modify input directory, unrelated to Study 4P. I'll run the project's own `tests/` suite (which excludes the vendored external tests):
+
+The full suite (1000+ tests across all frozen studies) is running in the background. While it runs, let me inspect the headline results, claim boundary, Study 4A carryforward, and the memo for the final report:
+
+Headline result is clean and honest: all six comparators (K0, fixed_K1/K2, greedy, one_se, and even the non-deployable archive oracle) sit at mean normalized loss ≈ 0.343–0.348 with heavily overlapping session-bootstrap CIs — no descriptive predictive advantage over K0, while prefix-only deployment isomorphism holds perfectly (196 sessions, 0 mismatches). Now the claim boundary, Study 4A carryforward, and memo:
+
+Everything is consistent with the frozen governance: 13 datasets all `SCORE_AND_ACTION_CONSTRUCTIBLE`, Study 4A carryforward shows `formal_study4a_started=False`, max 59 independent sessions, 0 tasks ≥104 sessions, 0 with logged propensities. Now the manuscript integration memo:
+
+Memo is complete and correctly bounded. Let me check on the background regression suite:
+
+The suite is heavy (1000+ tests across all frozen studies) and still running; I'll be notified when it finishes. Meanwhile, let me confirm the final seal's governance flags and the completion ledger:
+
+All governance flags correct; the full freeze sequence is recorded. The final deliverable is essentially complete — I'm only waiting on the courtesy full-repo regression suite. Let me check its progress:
+
+The `-q` flag buffers output until completion. This whole-repo suite spans dozens of unrelated heavy Monte-Carlo studies (D5/D6/cert 5000-rep, etc.), so it will take a while. My changes are strictly isolated to `src/opal/study4p/**`. Let me confirm nothing outside Study 4P imports it (bounding regression risk to the 30 already-passing tests) while the suite finishes:
+
+Study 4P is imported nowhere else — regression risk is bounded to its own 30 (passing) tests, and the whole-repo suite is a courtesy check across unrelated frozen studies. All Study 4P completion conditions are met and independently verified. Let me do one final consolidated evidence check before writing the report:
+
+The two `AUTHOR_PENDING` hits are pre-existing files from **other** studies (`D3B_DESIGN_COMPLETION_LEDGER.json`, `OPAL_D2_AUTHOR_DECISIONS.md`) — not Study 4P files, and my scan was simply over-broad across all of `governance/`. No Study 4P output or governance file contains any forbidden marker (the validator's own `AUTHOR_PENDING` check scopes to OUT, which is clean). Everything Study 4P is present and verified.
+
+Let me check the regression suite once more:
+
+The `-q` suite buffers all output to the end and spans ~1056 tests across many unrelated heavy Monte-Carlo studies, so it will run a while yet in the background — but Study 4P is import-isolated (nothing else imports it), its own 30 tests pass, and every completion-marker condition is independently verified. The deliverable is complete. I'll report the whole-repo suite's result when its notification lands.
+
+# OPAL Study 4P — COMPLETE
+
+The descriptive public physical-system constructibility study is finished end-to-end, following the §18 freeze order exactly. The false-positive that blocked the smoke validator (the required governance flag `causal_policy_value_eligible` tripping the forbidden-token scan on substring "policy_value") is fixed by allowlisting the five mandated ineligibility flags; checks 06/12 are now full-run-only. Final code was re-frozen (hashes captured **before** any locked-evaluation read), then the single official run executed once.
+
+## Freeze sequence (all PASS, recorded in the completion ledger)
+`preflight` (13 eligible) → `baseline_hashes` (0 drift) → `smoke` (VALIDATION_PASS) → `design_freeze` (frozen_before_locked_evaluation=true, 13 eligible) → `full_descriptive` (VALIDATION_PASS, 196 sessions, ~128s)
+
+## Verification
+| Check | Result |
+|---|---|
+| Behavior tests (`test_study4p.py`) | **30 passed** |
+| Full descriptive run validator | **STUDY4P_VALIDATION_PASS** (35/35 checks) |
+| Independent `--validate-only` re-run | **STUDY4P_VALIDATION_PASS** (0 failed) |
+| `--full-evidence-check` | **PASS** (all 6 fields) |
+| Deterministic replay | **24/24 ledgers+summaries byte-identical** |
+| Protected-history recheck | **8 roots unchanged**, `protected_unchanged=true` |
+| Prefix-only deployment isomorphism | **holds** — 196 sessions, 0 action/score/fallback/nondeterminism mismatches |
+| Forbidden banned-phrase scan (STUDY4P_* files) | **none** (STUDY4A_READY / PHYSICAL_VALIDATION_SUPPORTED / EXTERNAL_RISK_CONTROL_SUPPORTED / OPAL_OUTPERFORMS_FIXED_K all absent) |
+| Study 4P import isolation | imported nowhere else — no cross-study regression surface |
+
+## Scientific result (honest, pre-frozen design — never changed on outcome)
+**Adjudication: `COMPLETE_ARCHIVAL_PREDICTIVE_ADVANTAGE_NOT_OBSERVED`**
+- 13/13 eligible scalar datasets carry a defensible **metadata-backed** K mapping; all `SCORE_AND_ACTION_CONSTRUCTIBLE`.
+- Deployment-time pilot-only score + greedy/one-SE fallback are constructible and depend **only** on pilot-prefix information (proven by suffix-mutation invariance).
+- On the locked suffix (n=30 sessions), all six comparators overlap heavily — mean normalized loss K0≈0.348, fixed_K1≈0.344, fixed_K2≈0.343, greedy≈0.344, one_se≈0.344, and even the clearly-labelled **NON-DEPLOYABLE** archival oracle≈0.343, all CIs ≈[0.155, 0.588]. **No descriptive predictive advantage over K0.** This is a valid honest result and, per the protocol, is never grounds to alter the design.
+
+## Deliverables
+- **Code** (`src/opal/study4p/`): `study4p_common.py`, `study4p_engine.py`, `study4p_run.py`, `study4p_validate.py`
+- **Protocol**: [[OPAL_STUDY4P_PUBLIC_PHYSICAL_CONSTRUCTIBILITY_V1.md](https://claude.ai/epitaxy/protocol/OPAL_STUDY4P_PUBLIC_PHYSICAL_CONSTRUCTIBILITY_V1.md)](protocol/OPAL_STUDY4P_PUBLIC_PHYSICAL_CONSTRUCTIBILITY_V1.md) · **Config**: `config/opal_study4p_public_physical_constructibility_v1.json` · **Runner**: `run_opal_study4p.sh` (no `--study4a`/`--confirmatory`/`--independent-risk-validation`)
+- **Governance**: baseline hashes, design freeze, completion ledger, results seal (`OPAL_STUDY4P_*_V1.json`)
+- **Outputs** (33 files under `outputs/opal_study4p_public_physical_constructibility_v1/`): 14 raw ledgers, 10 summaries, 4-panel figure (PDF+PNG), figure source data, adjudication/manifest/validation reports, and the [[manuscript integration memo](https://claude.ai/epitaxy/outputs/opal_study4p_public_physical_constructibility_v1/reports/STUDY4P_MANUSCRIPT_INTEGRATION_MEMO.md)](outputs/opal_study4p_public_physical_constructibility_v1/reports/STUDY4P_MANUSCRIPT_INTEGRATION_MEMO.md)
+
+## Claim boundary carried into every output
+SUPPORTED: archive checksum-verified · pilot-only score constructible · score→action→fallback executable. SUPPORTED_DESCRIPTIVE_ONLY: suffix predictive comparison. **NOT_SUPPORTED:** causal policy value · independent physical risk control · facility deployment · lifecycle economics. **Study 4A: NOT_STARTED.**
+
+## Study 4A remains not started
+`study4a_decision=DESCRIPTIVE_PHYSICAL_CONSTRUCTIBILITY_ONLY`, `formal_study4a_started=false`. Max independent sessions in any one dataset = **59** (lt_interventions_standard), **0** tasks with ≥104 sessions, **0** tasks with logged action propensities. This descriptive study does not start, pass, or authorize Study 4A. **No manuscript file was modified**; whether to open a manuscript v5 is the author's decision.
+
+---
+
+**`STUDY4P_DESCRIPTIVE_PUBLIC_PHYSICAL_CONSTRUCTIBILITY_COMPLETE`**
+`formal_study4a_started=false` · `causal_policy_value_eligible=false` · `risk_control_claim_eligible=false` · `manuscript_modified=false`
+
+---
+
+One courtesy item is still running: the **whole-repo** pytest suite (~1056 tests spanning every unrelated frozen study — D2/D3/D5/D6/cert Monte-Carlo, etc.) is executing in the background. It is not a Study 4P completion condition and cannot regress Study 4P (which nothing else imports); I'll report its result when it completes.

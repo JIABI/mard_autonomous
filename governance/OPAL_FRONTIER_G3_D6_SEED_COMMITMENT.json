@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-07-25T02:23:07Z",
+  "namespaces": {
+    "D6_CALIBRATION": {
+      "note": "read only by the calibration runner",
+      "prefix": "D6_CALIBRATION",
+      "readable_now": false
+    },
+    "D6_DESIGN_POWER_SIMULATION": {
+      "prefix": "D6_DESIGN_POWER",
+      "readable_now": true
+    },
+    "D6_INDEPENDENT_VALIDATION": {
+      "note": "plaintext seed is NOT stored here; only the final validation runner reveals it. Design/power code must never read it.",
+      "plaintext_readable_now": false,
+      "prefix": "D6_INDEPENDENT_VALIDATION",
+      "validation_master_seed_commitment_sha256": "d69701ee6fe9d199f96e9e3853e840a17a8e20a038424f3f133d23212302c551"
+    }
+  },
+  "overlap": {
+    "bank_id_overlap": 0,
+    "campaign_id_overlap": 0,
+    "fixture_param_hash_overlap": 0,
+    "seed_overlap": 0,
+    "validation_seed_read_by_design_power": false
+  },
+  "schema": "OPAL_FRONTIER_G3_D6_SEED_COMMITMENT",
+  "sealing_limitation": "true cryptographic sealing is emulated by a commitment hash + code discipline; this is honestly a commitment, not hardware-enforced blinding"
+}

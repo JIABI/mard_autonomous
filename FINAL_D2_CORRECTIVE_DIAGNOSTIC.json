@@ -1,0 +1,12 @@
+{
+  "equal_resource_matched": "False",
+  "equal_resource_max_mismatch": "0.5319000000000002",
+  "equal_resource_tol": "0.02",
+  "coord_r_prior_mean_max": 24710.11933500359,
+  "coord_r_prior_var_max": 210439167.97353652,
+  "evoi_max": 210439167.91353652,
+  "dr_equals_ips": true,
+  "frontier_tail_risk_all_zero": false,
+  "C1_status": "NOT_EVALUATED_SMOKE",
+  "C3_status": "NOT_EVALUATED_SMOKE"
+}

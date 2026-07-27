@@ -1,0 +1,40 @@
+{
+  "causal_policy_value_eligible": false,
+  "code_sha256": {
+    "study4p_common.py": "fa20381422197fbf55a43517d43d43e317b348998ac02de567b86dde7734d508",
+    "study4p_engine.py": "cd451ba48eeb81be53b3655041d66036e948f3c993a40accbfee2e7a61e9745f",
+    "study4p_validate.py": "887ec48cc033576af3f55322743a7f6af4796efaca8aa499b6bf77d874a5b43c"
+  },
+  "config_sha256": "e40787826c5ca7fca821bdf57282070e36b4a9da69fdc068fef8bd99b9e3951f",
+  "confirmatory_eligible": false,
+  "created_utc": "2026-07-26T02:36:11Z",
+  "eligible_datasets": [
+    "wt_changepoints_v1",
+    "wt_walks_v1",
+    "lt_walks_v1",
+    "lt_test_v1",
+    "wt_intake_impulse_v1",
+    "lt_interventions_standard_v1",
+    "lt_malus_v1",
+    "lt_validate_v1",
+    "wt_validate_v1",
+    "wt_bernoulli_v1",
+    "wt_test_v1",
+    "wt_pressure_control_v1",
+    "lt_spice_v1"
+  ],
+  "evidence_role": "DESCRIPTIVE_PUBLIC_PHYSICAL_SYSTEM_CONSTRUCTIBILITY",
+  "frozen_before_locked_evaluation": true,
+  "mapping_metadata_only": true,
+  "mapping_registry_sha256": "715f2df704fd8838ff547bfbb4216a844025d11eabc6cc2790d7280fcf659da5",
+  "n_mapping_not_defensible_at_freeze": 0,
+  "protocol_sha256": "ebe9d2faef0c8c2ff6402e8f1ce898ee04d1ef3ff2cd594d86c0f941a21d1574",
+  "risk_control_claim_eligible": false,
+  "schema": "OPAL_STUDY4P_DESIGN_FREEZE_V1",
+  "schema_sha256": {
+    "session_manifest_v1": "752060c331de59221483b6762f8beecf6054af353746b7bfdd15df4eb156626d",
+    "task_registry_v2": "58c8543c1ba5ec5ee7712bf3c3af2f177de211ece8a2c3a66d25b775ab3a30de"
+  },
+  "study4a": false,
+  "test_sha256": "932b4f852932c43704d5674f9a8698b404a2fa19480efee7b66a1a598fa50a9b"
+}

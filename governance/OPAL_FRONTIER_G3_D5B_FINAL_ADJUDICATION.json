@@ -1,0 +1,26 @@
+{
+  "author_signed": false,
+  "binding_constraint": "PC1_POSITIVE_sensitivity_at_0.90_boundary",
+  "created_utc": "2026-07-25T01:46:39Z",
+  "d5_results_unchanged": true,
+  "finite_grid_truth": {
+    "null_mean_flag_prob": 0.02145,
+    "pos_margin_above_target": 0.00213,
+    "pos_mean_flag_prob": 0.90213
+  },
+  "honest_statement": "the finite-grid corrective fixed the PC1 estimand/inference unit, but the frozen D5 diagnostic achieves only ~0.902 POSITIVE per-campaign sensitivity (at the 0.90 target); PC1 cannot be validated within the registered fixture/campaign grid (max PC1 joint power ~0.10, needs ~260 campaigns/fixture vs cap 16). tau and the margin are frozen and may not be changed.",
+  "independent_validation_permitted": false,
+  "independent_validation_run": false,
+  "individual_claim_status": "NOT_EVALUATED_DESIGN_NOT_FEASIBLE",
+  "joint_primary_success": false,
+  "max_pc1_joint_power_over_coverage_valid_grid": 0.105,
+  "min_M_census_for_pc1_pos_point_power_0p90": 260,
+  "next_step": "a future study must re-design the diagnostic (tau / decision rule) and choose the finite-grid vs superpopulation estimand explicitly; D5B is NOT re-run",
+  "pipeline_validation_status": "D5B_DESIGN_VALIDATION_PASS",
+  "registered_M_cap": 16,
+  "rerun_permitted": false,
+  "schema": "OPAL_FRONTIER_G3_D5B_FINAL_ADJUDICATION",
+  "scientific_evidence_eligible": false,
+  "status": "OPAL_FRONTIER_G3_D5B_DESIGN_NOT_FEASIBLE",
+  "superpopulation_transport_status": "DESCRIPTIVE_ONLY_NOT_EVALUATED"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "READY_TO_RERUN_CORRECTED_DEVELOPMENT_H100000",
+  "result_schema": "OPAL-G3-D2-RESULT-v3",
+  "cost_schema": "OPAL-G3-D2-COST-v4",
+  "deployment_amortization_population": 100000,
+  "author_signed": false,
+  "evidentiary_status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+  "tests_pass": true,
+  "smoke_pass": true,
+  "main_validator_pass": true,
+  "c4_joint_family_size": 28,
+  "c4_all_family_members_finite": true,
+  "c1_operational_common_support": true,
+  "c1_lifecycle_common_support": false,
+  "c1_dual_scale_independent_reconstruction_pass": true,
+  "c7_dual_scale_claims_consistent": true,
+  "model_cost_ledger_h_consistent": true,
+  "author_pending_count": 0,
+  "old_schema_rows": 0,
+  "smoke_output": "<repository>/outputs/opal_g3_d2_costaligned_v3_smoke_H100000"
+}

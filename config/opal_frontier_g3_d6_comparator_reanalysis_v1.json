@@ -1,0 +1,60 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D6_COMPARATOR_REANALYSIS_V1",
+  "status": "FROZEN_REVIEWER_REQUESTED_RETROSPECTIVE_SECONDARY_ANALYSIS",
+  "calibration_dir": "outputs/opal_frontier_g3_d6_calibration_v1",
+  "validation_dir": "outputs/opal_frontier_g3_d6_independent_validation_v1",
+  "output_dir": "outputs/opal_frontier_g3_d6_comparator_reanalysis_v1",
+  "calibration_freeze": "governance/OPAL_FRONTIER_G3_D6_CALIBRATION_FREEZE_V1.json",
+  "validation_seal": "governance/OPAL_FRONTIER_G3_D6_INDEPENDENT_VALIDATION_SEAL_V1.json",
+  "comparators": [
+    {
+      "id": "always_abstain",
+      "threshold_source": "positive_infinity",
+      "deployability": "deployable_negative_control"
+    },
+    {
+      "id": "always_activate",
+      "threshold_source": "negative_infinity",
+      "deployability": "deployable_positive_endpoint"
+    },
+    {
+      "id": "zero_score",
+      "threshold_source": "fixed_zero",
+      "deployability": "simulation_score_only"
+    },
+    {
+      "id": "gaussian95_tuning",
+      "threshold_source": "null_tuning_mean_plus_1.6448536269514722_sample_sd",
+      "deployability": "simulation_score_only"
+    },
+    {
+      "id": "empirical95_tuning",
+      "threshold_source": "null_tuning_order_statistic_ceil_0.95n",
+      "deployability": "simulation_score_only"
+    },
+    {
+      "id": "risk_controlled_d6",
+      "threshold_source": "frozen_calibration_lock",
+      "deployability": "simulation_score_only"
+    },
+    {
+      "id": "oracle_regime_label",
+      "threshold_source": "registered_truth_label",
+      "deployability": "nondeployable_descriptive_ceiling"
+    }
+  ],
+  "intervals": {
+    "binomial_two_sided_confidence": 0.95,
+    "null_one_sided_confidence": 0.995,
+    "paired_bootstrap_replicates": 10000,
+    "paired_bootstrap_seed": 20260726,
+    "paired_bootstrap_interval": 0.95,
+    "multiplicity_role": "descriptive_unadjusted_full_battery"
+  },
+  "validation_reproduction": {
+    "null_n": 400,
+    "null_k_risk_controlled": 0,
+    "positive_n": 500,
+    "positive_k_risk_controlled": 342
+  }
+}

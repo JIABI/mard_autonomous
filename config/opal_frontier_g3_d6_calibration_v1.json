@@ -1,0 +1,32 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D6_CALIBRATION_CONFIG_V1",
+  "study_id": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1",
+  "run_role": "CALIBRATION",
+  "evidentiary": true,
+  "parent_hashes": {
+    "frozen_config": "config/opal_frontier_g3_d6_corrigendum_v1_frozen.json",
+    "certification_status": "governance/OPAL_FRONTIER_G3_D6_DESIGN_CERTIFICATION_V1_STATUS.json"
+  },
+  "primary_unit": "distinct_fixture_one_fresh_campaign",
+  "m_primary": 1,
+  "banks_per_campaign": 200,
+  "K0": 1,
+  "risk_alpha": 0.005,
+  "fpr_target": 0.05,
+  "n_pos_cal": 0,
+  "partition_counts": {
+    "NULL_TUNING": 140,
+    "NULL_RISK_LOCK": 500,
+    "NULL_VALIDATION": 0,
+    "POSITIVE_VALIDATION": 0
+  },
+  "seed": {
+    "mode": "secret_external_file",
+    "public_namespace": null,
+    "seed_file_runtime_argument": "--seed-file <absolute_path_outside_repository>",
+    "commitment_registry": "governance/OPAL_FRONTIER_G3_D6_RUN_COMMITMENTS_V1.json",
+    "note": "the calibration master seed is NEVER stored here; supply it at run time from an external file whose SHA-256 equals the registered calibration commitment"
+  },
+  "frozen_score_source": "design/frontier_d6/corrigendum_v1/d6c_common.py",
+  "author_signed": false
+}

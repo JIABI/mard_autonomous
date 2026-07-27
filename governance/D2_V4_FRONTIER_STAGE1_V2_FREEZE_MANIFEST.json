@@ -1,0 +1,81 @@
+{
+  "schema": "D2_V4_FRONTIER_STAGE1_V2_FREEZE_MANIFEST_V1",
+  "frozen_utc": "2026-07-24T11:33:49.932689+00:00",
+  "run_role": "DESCRIPTIVE_EXPLORATORY_BASELINE_COST_ESTIMAND_CORRIGENDUM",
+  "confirmatory": false,
+  "scientific_evidence_eligible": false,
+  "author_signed": false,
+  "changes_original_D2_S2_D4_claims": false,
+  "new_generation_experiment": false,
+  "v1_retained_as_descriptive_exploratory": true,
+  "v1_lifecycle_cancellation_interpretation": "WITHDRAWN_RECOMPUTED_IN_V2",
+  "v1_not_fabricated_not_deleted": true,
+  "baseline_objects": {
+    "FOLD_LEARNED_K_BASE": {
+      "K": 1,
+      "estimand": "E1",
+      "learned_model_dependent": true
+    },
+    "GLOBAL_ALL_BANKS_DESCRIPTIVE_FIXED_K": {
+      "K": 1,
+      "estimand": "E1"
+    },
+    "LEGACY_BEST_FIXED_K_ARM": {
+      "K": 2,
+      "learned_model_dependent": true,
+      "bears_shared_cost": true
+    },
+    "FACTORIAL_GLOBAL_FIXED_K_NO_PROBE": {
+      "K": 2,
+      "learned_model_dependent": false,
+      "estimand": "E2"
+    },
+    "FACTORIAL_GLOBAL_LEARNED_K_NO_PROBE": {
+      "K": "per-bank",
+      "learned_model_dependent": true,
+      "estimand": "E2"
+    },
+    "FACTORIAL_SOFT_EXPERTS_K_NO_PROBE": {
+      "K": "per-bank",
+      "learned_model_dependent": true,
+      "estimand": "E2"
+    }
+  },
+  "key_results": {
+    "E1_greedy_Konly_vs_foldK1": 0.005548969907407399,
+    "executed_selector_vs_fixedK2": -0.000814370659722341,
+    "gap_dominant_term": "delta_baseline_K (K=1->K=2)",
+    "full_lambda_replay": "FULL_EXECUTED_LAMBDA_FRONTIER (evaluable; endpoints reproduced to 0.0 error)",
+    "adoption_hstar": "NO_FINITE_BREAK_EVEN (executed delta<=0, Scenario A and B)"
+  },
+  "cost_scenarios": {
+    "A_C_incremental_endpoints": [
+      2737.152,
+      2845.152
+    ],
+    "A_C_fixed_selection": "NOT_IDENTIFIABLE_FROM_FROZEN_LEDGER",
+    "B_common_cancels": 0.0
+  },
+  "governance": {
+    "confirmatory": false,
+    "scientific_evidence_eligible": false,
+    "author_signed": false,
+    "no_best_lambda": true,
+    "no_new_generation": true,
+    "read_only": true
+  },
+  "artifact_hashes": {
+    "plan_md": "10d4e0d33efdb26bb838f07c6a489933c465b5c0e39a931ebfe0a4827005e069",
+    "config": "bc6cf95d5b0a770b7c3d388831725d5f1ef9d320e50f19cdd53aeb7cf6518304",
+    "plan_freeze": "b02f661e90c58060100dd528ec36e69a56e62757bde3747c2d17bf452b6088a5",
+    "corrigendum_md": "e7e2573f096d23f9590bde9e60b9b5dfa261a869fabe2456feec124fe8fbf523",
+    "run_manifest": "cb617bd559e817bc5cbe56edff2b09c0dfbcc995601840b747583c7d309f3327",
+    "validation": "53c1e0c84a64f05f95752e1c5be81f78614a1c04c81896499678ea6355e32bce"
+  },
+  "frozen_d2_manifest_sha256": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+  "frozen_d2_source_tree_sha256": "da00450758a2b1786c755f8ee5acb3973ca38153b600adbc66dca518b07c7d73",
+  "v1_output_tree_sha256": "ec0c3f894bf1c5eafd5d38de505b5bd0181d6a3a669ced3857d7fe8c16327923",
+  "software": {
+    "python": "3.11.5"
+  }
+}

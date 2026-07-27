@@ -1,0 +1,6 @@
+H,scenario_id,label,evidence_basis,deployment_unit,primary_reference,primary_eligible,unit_compatible,status,shared_cost_per_deployment
+250,H250_RUN_CAMPAIGN,run-cycle campaign scenario,round(1312/5),bank-level campaign,false,false,true,DESCRIPTIVE_SENSITIVITY,11.380608
+1000,H1000_ANNUAL_CAMPAIGN,annual campaign-level reference,ESRF 989 and Diamond 1312 annual awarded proposals,bank-level campaign,true,true,true,FUTURE_IV_REFERENCE,2.845152
+3000,H3000_RUN_CONDITION_BLOCK,run-cycle condition-block scenario,round(15972/5),condition-domain/experimental shift,false,false,true,DESCRIPTIVE_SENSITIVITY,0.948384
+10000,H10000_ANNUAL_HIGH_THROUGHPUT,annual high-throughput condition-block scenario,conservative order below Diamond 15972 and ESRF 14378 annual shifts,condition-domain/experimental shift,false,false,true,DESCRIPTIVE_SENSITIVITY,0.2845152
+100000,H100000_LONG_REUSE_SAMPLE_STRESS,long-reuse/sample-level stress scenario only,NSLS-II high-throughput automation/sample-volume upper stress case,sample/decision event,false,false,false,UNIT_RELAXED_STRESS_ONLY,0.02845152

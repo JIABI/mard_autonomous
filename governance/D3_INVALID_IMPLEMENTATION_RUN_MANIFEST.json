@@ -1,0 +1,189 @@
+{
+  "schema": "D3_INVALID_IMPLEMENTATION_RUN_MANIFEST_V1",
+  "append_only": true,
+  "created_utc": "2026-07-23T14:26:14.951198+00:00",
+  "authorization": "D3_CORRECTIVE_IMPLEMENTATION_RERUN_V1",
+  "run_role": "D3_INVALID_IMPLEMENTATION_RUN_NOT_EVIDENTIARY",
+  "scientific_evidence_eligible": false,
+  "development_iteration_counted": "false_due_to_contract_nonexecution",
+  "must_not_be_used_for": [
+    "scientific_development_conclusion",
+    "threshold_selection",
+    "threshold_modification",
+    "confirmatory_evidence"
+  ],
+  "preserved_directory": "outputs/opal_s_g3_d3_development",
+  "preserved_file_count": 33,
+  "original_generation_manifest": {
+    "run_role": "DEVELOPMENT_NOT_CONFIRMATORY",
+    "smoke": false,
+    "scientific_claims_evaluated": true,
+    "development_iteration_consumed": true,
+    "n_fleet_cells": 72,
+    "n_replicates": 8,
+    "banks_per_cell": 16,
+    "episodes": 64,
+    "master_seed": 1068939011244446296,
+    "config_sha256": "bf04979d9c1f1262a32ebda7863efe08da8b8a7985d74cd02c740e600c637189",
+    "design_freeze_sha256": "5e938954b0751e0693471e7a217482cfc4978f19fcaeadba6a9aec0f9950ed3a",
+    "generated_utc": "2026-07-23T14:08:40.663032+00:00"
+  },
+  "invalidity_reasons": [
+    "frozen power-V3 sample size NOT executed: ran n_fleet_cells=72, n_replicates=8, banks_per_cell=16, episodes=64 (H1 n=24, H2 n=24) vs required H1=688 H2=938 H3=4866 H4=2034, binding_cells=4866, banks=79056",
+    "independent statistical unit + fold contract violated: used index_mod_3 bank-level split WITHIN each cell (cluster leakage) instead of cell/fleet-replicate-level stage isolation",
+    "K0 read directly from environment oracle truth per cell (oracle_best_fixed_k_cell) instead of a learned global baseline selected once on an independent K0-selection fold",
+    "Safe-K used oracle kstar to compute target/tau_gain/tau_gain_lcb instead of a cross-fitted learned deployable policy on observable features only",
+    "diagnostic calibration manufactured tau_low/tau_high from max(gap,1e-6) despite calibration_null_max_gx=0 and calibration_positive_min_gx=0 (no real separation)",
+    "Safe-Probe gate fitted in development but probe outcomes never updated belief / recomputed action / entered episode evaluation utility",
+    "CRN was fake: stable_seed(eval_seed, action) produced action-dependent streams while labelled shared_across_policies=True (no common per-bank/episode uniform)",
+    "F1 primary Holm family p-values were blank and mislabelled NOT_EVALUATED_SMOKE in a development run; H1/H2/H3/H4 never computed",
+    "validator PASSED this run by only checking F1 family membership (4 rows), not real p-values, sample size, fold isolation, learned-decision provenance, CRN replay, or Holm arithmetic"
+  ],
+  "no_threshold_change_attestation": "No frozen scientific quantity was changed in response to this invalid run: g0=0.005, g1=0.020, S_min=0.90, Sp_min=0.95, epsilon_max=0.005, r_max=0.20, rho_min=0.50, p_min=0.10, min_action_change=0.10, min_net_gain=0.010, propensity_floor=0.20, tau_grid, all cost/H scenarios, and the AXIS-R / AXIS-T mapping rules remain byte-identical to their frozen manifests.",
+  "superseded_readiness": {
+    "path": "governance/FINAL_READINESS_OPAL_S_G3_D3.json",
+    "sha256": "3d9e8c1b89b18b63c3f793f5fe2b79a0999a392bc851aeeefa3df55dd208a43c",
+    "status": "SUPERSEDED_NOT_DELETED",
+    "reason": "bound a smoke-only readiness whose validator did not enforce the sample-size / fold / learned-policy / CRN / F1-inference contracts"
+  },
+  "corrective_scope": {
+    "authorized_rerun": "D3_CORRECTIVE_IMPLEMENTATION_RERUN_V1",
+    "new_output_directory": "outputs/opal_s_g3_d3_development_corrective_v1",
+    "must_not_overwrite": "outputs/opal_s_g3_d3_development",
+    "sample_size_contract": "governance/D3_CORRECTIVE_SAMPLE_SIZE_CONTRACT.json"
+  },
+  "per_file_sha256": {
+    "raw/axis_mapping_ledger.csv": {
+      "sha256": "51d7ffe5fc72cd1f66c2eab874ec7b9b8be2508bc563e4acd428d433114f7115",
+      "size": 5808
+    },
+    "raw/crn_seed_manifest.csv": {
+      "sha256": "37dae591dbd254703b93cc37b7b63f66009813d0d2723297fd5da8cff3273353",
+      "size": 19643
+    },
+    "raw/development_iteration_ledger.csv": {
+      "sha256": "1412ac1a412cbb3da6c8d6c364c0e28d8dbbdd69aaab12a8f3c7eb17f06f0928",
+      "size": 254
+    },
+    "raw/diagnostic_decision_ledger.csv": {
+      "sha256": "6a33e709e8b01eb176ceb88881a432403e6c71d24dc5ece452457ac046fea1b8",
+      "size": 6864
+    },
+    "raw/environment_truth_registry.csv": {
+      "sha256": "cc0320009d5e4068ca24cadb15c880f68508c57cd0d9e3dbaa6b555b3e4253f0",
+      "size": 9151
+    },
+    "raw/evaluation_episode_ledger.csv": {
+      "sha256": "4663c12e20814d739b67da72f98c4bf021b664e81c7c38f798eb2f63bde0cb02",
+      "size": 118952
+    },
+    "raw/k0_selection_ledger.csv": {
+      "sha256": "6d93fab570f612d535fde3359367336657a4b145dfe6d59a61f7092346bd50a3",
+      "size": 4551
+    },
+    "raw/pilot_assignment_ledger.csv": {
+      "sha256": "fd5cce62fb2b11bd7de7806ec7e2653795e4b06139ab93ec5079545f4d7b3ee5",
+      "size": 5414
+    },
+    "raw/pilot_cost_ledger.csv": {
+      "sha256": "ccbe523aa6486c7f26386999adefcbf3c8cc841555155c25963f66f098d7e9b9",
+      "size": 2394
+    },
+    "raw/policy_assignment_ledger.csv": {
+      "sha256": "9b3ec40e27edbd04a79b8c4451513a8b1fae2ba4b727cdbe03948052998c174c",
+      "size": 26572
+    },
+    "raw/probe_action_change_ledger.csv": {
+      "sha256": "985fdaa2cb97e66e11dec3938ca19898cd4067b4e52e2f29aab773a2f9959679",
+      "size": 2537
+    },
+    "raw/probe_decision_ledger.csv": {
+      "sha256": "df9a7a36f9ead2d7be06d6529b43cd638919e0ea20c82e306a7eae3685ed5d75",
+      "size": 19511
+    },
+    "raw/probe_exploration_assignment.csv": {
+      "sha256": "c4ff1f882aa65220783293a233c9dff35273a0938b02e9d66bb8c8bae49b7e67",
+      "size": 21186
+    },
+    "raw/probe_net_gain_ledger.csv": {
+      "sha256": "0bc8576934540a791bd23a61d436dbad6dbe232043208b3d6ed361e5a887d69f",
+      "size": 4996
+    },
+    "raw/probe_propensity_ledger.csv": {
+      "sha256": "956e95f6ba6df1a75d1b2dafd83ba1572e058d9b67aac0d67ac8d0b7301553ed",
+      "size": 15916
+    },
+    "raw/resource_cost_ledger.csv": {
+      "sha256": "520f5de40f2ee751f9f70e69be38f7ce17854b8f41a848b7b55d09fed39f48d6",
+      "size": 9983
+    },
+    "raw/safe_k_candidate_ledger.csv": {
+      "sha256": "213d341b19120f2325813745ea2b68b035e52b6d8ea1a48b700701d40b1697b0",
+      "size": 941
+    },
+    "raw/safe_k_switch_ledger.csv": {
+      "sha256": "eef14bc0a7a069282cce87e68594d51cc5f4f315203a09b383160d1e48370772",
+      "size": 18764
+    },
+    "reports/d3_validation.json": {
+      "sha256": "1aeca647878f3623edce1c3edef593f907066b05f763f2310452ebde5b327194",
+      "size": 1580
+    },
+    "reports/generation_manifest.json": {
+      "sha256": "b1144c73ab67b5b42c3573cfa440b980257d3642be5ff9b4e6028ec94fafce08",
+      "size": 852
+    },
+    "reports/iteration1_manifest.json": {
+      "sha256": "25e032d96922c5996c0b14d15997a04760b0bfa61221801646da3a1e5031e353",
+      "size": 343
+    },
+    "reports/iteration2_manifest.json": {
+      "sha256": "3a911200e7140aa3dbde83b2d13f51154772259be8657d28bf3f24410d5195d9",
+      "size": 450
+    },
+    "summaries/01_environment_truth_strata.csv": {
+      "sha256": "d864516d78214848584fd3ea94a7ce80f842381f13e6166ccb7d36f6e7139aea",
+      "size": 154
+    },
+    "summaries/02_diagnostic_operating_characteristics.csv": {
+      "sha256": "9be4832fc95e5289fe548def138e5841e65844e81a9233c1e0440ab9e5ccb504",
+      "size": 409
+    },
+    "summaries/03_safe_fallback_noninferiority.csv": {
+      "sha256": "9ae24f6e94cb1ba6f4e15d3e723b5ef3dfee88a95affda15d09d4c0bfed9ce6f",
+      "size": 108
+    },
+    "summaries/04_opportunity_recovery_rho.csv": {
+      "sha256": "52898d55bbd4661828b99fd14b228cd87049e742687eff67e37dc97719d3d678",
+      "size": 1560
+    },
+    "summaries/05_cost_aware_hstar.csv": {
+      "sha256": "e33498c206fb9759db5e7eb1bc4533fc03bd0abe40a2304dfc8ea2a6e72f674b",
+      "size": 142
+    },
+    "summaries/06_probe_calibration.csv": {
+      "sha256": "932078043dca5aea6eb29747a3c790be03bfeacb09af662a9e4a3aede5e06ab2",
+      "size": 79
+    },
+    "summaries/07_safe_k_calibration.csv": {
+      "sha256": "a09bbd2c09f9734b7315cf8ebe8018d116ae5fd1ec83603438ac4c659de1adc0",
+      "size": 621
+    },
+    "summaries/08_c2_decomposition.csv": {
+      "sha256": "464fc1ed177e81eb27c73e12e0dbf6c04c8452db5aeb2659fc3e25ec167c12e1",
+      "size": 181
+    },
+    "summaries/09_primary_holm_family.csv": {
+      "sha256": "4dd2428a48fa8bbc1db3b1b22371715e665ac6ee01a171fdd34de1fe46a63c02",
+      "size": 200
+    },
+    "summaries/10_registered_claim_checks.csv": {
+      "sha256": "eea7fbceec984d503824de04130da31c19c103c62088209ed752ddfb3b9b0222",
+      "size": 167
+    },
+    "summaries/11_integrity_checks.csv": {
+      "sha256": "8391f59d51573e5611926ba7faa8e149ea75a5bea53bf7e5d8480fc1f3063bd3",
+      "size": 129
+    }
+  }
+}

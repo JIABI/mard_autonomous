@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-07-25T14:55:22Z",
+  "design_certified": true,
+  "experiment_run_permitted": false,
+  "fallback_cp_upper_99": 0.044118761334435985,
+  "fallback_point": 0.0374,
+  "final_marker": "D6_DESIGN_CERTIFICATION_V1_PASS",
+  "gates": {
+    "adverse_risk_controlled": true,
+    "coverage_not_empirically_failing": true,
+    "coverage_theoretical_valid": true,
+    "fallback_probability": true,
+    "independence_vs_design_search": true,
+    "joint_assurance": true,
+    "partitions_disjoint": true,
+    "reps_effectively_independent": true,
+    "sensitivity_precision": true
+  },
+  "implementation_permitted": true,
+  "independent_validation_permitted": false,
+  "joint_assurance_cp_lower_99": 0.9253825811364856,
+  "joint_assurance_mc_halfwidth": 0.009146105383306624,
+  "joint_assurance_point": 0.934,
+  "r_cert": 5000,
+  "readiness_marker": "READY_TO_IMPLEMENT_OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1",
+  "schema": "OPAL_FRONTIER_G3_D6_DESIGN_CERTIFICATION_V1_STATUS",
+  "selected_design": {
+    "campaigns_per_fixture": 1,
+    "n_lock_campaigns": 500,
+    "n_null_val_campaigns": 400,
+    "n_pos_val_campaigns": 500,
+    "n_tune_campaigns": 140,
+    "total_banks_per_outer_rep": 308000,
+    "total_campaigns_per_outer_rep": 1540
+  },
+  "sensitivity_ci_halfwidth": 0.03466192743474204,
+  "sensitivity_point": 0.8129810928734678,
+  "status": "PASS"
+}

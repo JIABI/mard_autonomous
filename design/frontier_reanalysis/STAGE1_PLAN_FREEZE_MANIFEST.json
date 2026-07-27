@@ -1,0 +1,80 @@
+{
+  "schema": "D2_V4_SELECTOR_FRONTIER_STAGE1_PLAN_FREEZE_V1",
+  "run_role": "DESCRIPTIVE_EXPLORATORY_RISK_RETURN_FRONTIER",
+  "confirmatory": false,
+  "author_signed": false,
+  "analysis_plan_path": "design/frontier_reanalysis/STAGE1_ANALYSIS_PLAN.md",
+  "analysis_plan_sha256": "365459391c76382dc716ec50628888169e876a18808979dfeda5dea1bc4b9b76",
+  "config_path": "design/frontier_reanalysis/stage1_frontier_config.json",
+  "config_sha256": "d0b346b08c8469a75e27b34524a7ea0afe1368aafd970fbbedf951454b63e789",
+  "code_lineage_sha256": {
+    "design/frontier_reanalysis/frontier_common.py": "3497f1e3ebe6a0cec990abb105fb5d05c85bc3ba162174de3d943808385ef122",
+    "design/frontier_reanalysis/audit_frontier_inputs.py": "1f627dd24f66f7d9313a7b8f49f6e9fef2503d8e731a8bee36ce43975169d55b",
+    "design/frontier_reanalysis/run_frontier_scan.py": "8aba2840c364c0a456f6156e9d9f142aeb24bf0d4b43e178d24a4a7d30782ce5",
+    "design/frontier_reanalysis/validate_frontier_stage1.py": "7f590968f0ea9719a60d600a13bff3fb818d4d4ae93a87620124ef53fca737c1",
+    "design/frontier_reanalysis/freeze_stage1.py": "e94e5528c5d7e04c59c04cb35cd9154b0306912e583b36517d261506b6d45ec4",
+    "design/frontier_reanalysis/run_stage1_frontier.sh": "983436967a42c8066232578628d4c59139a27269071dce0b5e100de0d6c85114"
+  },
+  "frozen_source_manifest_path": "governance/D2_V4_CORRECTED_FREEZE_MANIFEST.json",
+  "frozen_source_manifest_sha256": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+  "frozen_source_tree_sha256": "da00450758a2b1786c755f8ee5acb3973ca38153b600adbc66dca518b07c7d73",
+  "d2_config_sha256": "a0836b9afff2fb9c56d82209c7a2c3741ff6ff3565766e659b66790f10b1c780",
+  "amortization_contract_sha256": "ff1e044a6b049d05bd1e87859763957b846610f700f120cce3fe38566a550669",
+  "lambda_grid": [
+    {
+      "policy_id": "greedy",
+      "lambda": 0.0,
+      "nominal_one_sided_alpha": 0.5,
+      "gated": false,
+      "semantics": "cross_fitted_net_argmax_no_confidence_gate"
+    },
+    {
+      "policy_id": "legacy_lambda_0p25",
+      "lambda": 0.25,
+      "nominal_one_sided_alpha": null,
+      "gated": true,
+      "semantics": "legacy_D2_v4_reference_coefficient"
+    },
+    {
+      "policy_id": "lambda_alpha_0p20",
+      "lambda": 0.8416212335729143,
+      "nominal_one_sided_alpha": 0.2,
+      "gated": true,
+      "semantics": "gated_paired_contrast"
+    },
+    {
+      "policy_id": "lambda_alpha_0p10",
+      "lambda": 1.2815515655446004,
+      "nominal_one_sided_alpha": 0.1,
+      "gated": true,
+      "semantics": "gated_paired_contrast"
+    },
+    {
+      "policy_id": "lambda_alpha_0p05",
+      "lambda": 1.6448536269514722,
+      "nominal_one_sided_alpha": 0.05,
+      "gated": true,
+      "semantics": "gated_paired_contrast"
+    },
+    {
+      "policy_id": "lambda_alpha_0p003",
+      "lambda": 2.7477813854449926,
+      "nominal_one_sided_alpha": 0.003,
+      "gated": true,
+      "semantics": "gated_paired_contrast"
+    }
+  ],
+  "lambda_grid_id": "core_lambda_grid_v1",
+  "directional_exploratory_forecast": "In the frozen D2-v4 development data, we descriptively predict that no scanned lambda will have a simultaneous lower confidence bound above zero relative to the audited fixed-K baseline, on either cost scale. TIMESTAMPED_EXPLORATORY_FORECAST_NOT_PREREGISTERED_HYPOTHESIS (D2 results seen before planning).",
+  "bootstrap_seed": 12718676792945686027,
+  "bootstrap_reps": 2000,
+  "bootstrap_plan_reuse": true,
+  "tie_tolerance": 1e-12,
+  "epsilon_se": 1e-09,
+  "min_calibration_support": 8,
+  "value_tolerance": 1e-09,
+  "se_degeneracy_rule": "gated policies fall back to K_base on non-finite SE, SE<=epsilon_se, support<min, or unreconstructable covariance; greedy exempt",
+  "baseline_provenance_rule": "OUTER_FOLD_LEARNED: per-fold argmax_K mean_train V_op, tie->smaller K",
+  "output_role": "DESCRIPTIVE_EXPLORATORY_RISK_RETURN_FRONTIER",
+  "output_dir": "outputs/d2_v4_selector_frontier_stage1_v1"
+}

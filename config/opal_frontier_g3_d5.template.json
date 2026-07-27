@@ -1,0 +1,18 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_DESIGN_TEMPLATE_V1",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "run_role": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "note": "STRUCTURAL TEMPLATE. Values are AUTHOR_PENDING placeholders; the FROZEN config fills every field from the power/design computation. The frozen config must contain no null/AUTHOR_PENDING/TODO/TBD/placeholder.",
+  "truth_regime_boundaries": {"g0_null_upper": "AUTHOR_PENDING", "g1_positive_lower": "AUTHOR_PENDING", "eta_min": "AUTHOR_PENDING"},
+  "lambda_family": "AUTHOR_PENDING",
+  "cohort_safe_rule": {"epsilon": "AUTHOR_PENDING", "epsilon_components": "AUTHOR_PENDING", "h_max": "AUTHOR_PENDING", "lambda_safe_selection": "AUTHOR_PENDING"},
+  "claim_targets": {"rho_min": "AUTHOR_PENDING", "delta_F": "AUTHOR_PENDING", "null_fp_max": "AUTHOR_PENDING", "positive_sensitivity_min": "AUTHOR_PENDING", "alpha_fwer": "AUTHOR_PENDING", "power_target": "AUTHOR_PENDING"},
+  "planning_noise": {"sigma_c_source": "AUTHOR_PENDING", "inflation_factor": "AUTHOR_PENDING"},
+  "sample_size": {"campaign_size_per_stratum": "AUTHOR_PENDING", "candidate_grid": "AUTHOR_PENDING"},
+  "probe": {"exploration_propensity": "AUTHOR_PENDING", "exploration_cap": "AUTHOR_PENDING"},
+  "cost": {"c_incremental_endpoints": "AUTHOR_PENDING"},
+  "h_scenarios": "AUTHOR_PENDING",
+  "multiplicity": {"primary_family": "AUTHOR_PENDING", "secondary_family": "AUTHOR_PENDING"},
+  "data_strata": "AUTHOR_PENDING",
+  "development_iteration_budget": "AUTHOR_PENDING"
+}

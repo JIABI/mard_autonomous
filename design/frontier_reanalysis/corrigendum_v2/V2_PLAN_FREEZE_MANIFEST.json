@@ -1,0 +1,98 @@
+{
+  "schema": "D2_V4_STAGE1_V2_PLAN_FREEZE_MANIFEST_V1",
+  "run_role": "DESCRIPTIVE_EXPLORATORY_BASELINE_COST_ESTIMAND_CORRIGENDUM",
+  "confirmatory": false,
+  "author_signed": false,
+  "new_generation_experiment": false,
+  "plan_md_sha256": "10d4e0d33efdb26bb838f07c6a489933c465b5c0e39a931ebfe0a4827005e069",
+  "config_sha256": "bc6cf95d5b0a770b7c3d388831725d5f1ef9d320e50f19cdd53aeb7cf6518304",
+  "code_lineage_sha256": {
+    "design/frontier_reanalysis/corrigendum_v2/v2_common.py": "9454e0589dec54af4635717b6d1f1a02bda3d38664b73c7dc166235ed24f784f",
+    "design/frontier_reanalysis/corrigendum_v2/freeze_v2.py": "d4acd4e0e46533f5063f8dffb1c1d6952d8918c415f675cf507bb7abea8a4267",
+    "design/frontier_reanalysis/corrigendum_v2/audit_baseline_cost_estimand.py": "b05f3a2263219a694b8de193775fdf96a9f4d433575a51906b9ee2065f6b96dc",
+    "design/frontier_reanalysis/corrigendum_v2/reanalyze_v2.py": "d8e288e25ca5444a3c8b63674541ca41d4225d1fef59031634427206814b9604",
+    "design/frontier_reanalysis/corrigendum_v2/validate_stage1_v2.py": "e5f706f9051b9cd3842019cf638643069b0906bb5f163b3d79a7c2c341c292ec",
+    "design/frontier_reanalysis/corrigendum_v2/run_stage1_v2_corrigendum.sh": "7a7c8af950e947e647e346b01005868055129ca4e1b068f6a27f4880db2c1d88"
+  },
+  "frozen_d2_manifest_sha256": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+  "frozen_d2_source_tree_sha256": "da00450758a2b1786c755f8ee5acb3973ca38153b600adbc66dca518b07c7d73",
+  "d2_config_sha256": "a0836b9afff2fb9c56d82209c7a2c3741ff6ff3565766e659b66790f10b1c780",
+  "amortization_contract_sha256": "ff1e044a6b049d05bd1e87859763957b846610f700f120cce3fe38566a550669",
+  "v1_code_tree_sha256": "7d6c00757c5e6503353e8aa2a2bc0745c6e1dca5c0f6b80b1c868d0ebdcb7a33",
+  "v1_output_tree_sha256": "ec0c3f894bf1c5eafd5d38de505b5bd0181d6a3a669ced3857d7fe8c16327923",
+  "cost_scenarios": {
+    "A_SIMPLE_FIXED_DEPLOYMENT": {
+      "delta_lifecycle": "delta_operational - C_incremental/H",
+      "C_learned_total": 2845.152,
+      "C_fixed_selection": "NOT_IDENTIFIABLE_FROM_FROZEN_LEDGER",
+      "C_incremental_endpoints": [
+        2737.152,
+        2845.152
+      ],
+      "C_incremental_endpoint_meaning": [
+        "characterization pool (108) treated as common -> only training (2737.152) incremental",
+        "ledger position: fixed bears nothing -> full shared cost (2845.152) incremental"
+      ],
+      "primary_framing": "simple-policy adoption"
+    },
+    "B_COMMON_INFRASTRUCTURE": {
+      "delta_lifecycle": "delta_operational",
+      "C_incremental": 0.0,
+      "framing": "equal-infrastructure sensitivity; NOT the simple-policy adoption primary; must not be passed off as A"
+    }
+  },
+  "baseline_identity_rules": {
+    "no_cost_dependency_transfer_across_policies": true,
+    "same_K_but_different_generation_or_cost_semantics_are_distinct_policies": true,
+    "legacy_best_fixed_k_not_equal_factorial_global_fixed_k": "same K=2 but different model-dependency/cost identity -> distinct"
+  },
+  "estimand_definitions": {
+    "E1_K_ONLY_EQUAL_INFRASTRUCTURE_VALUE": "V_obs(b, lambda_K(b)) - V_obs(b, FOLD_LEARNED_K_BASE); surrogate decision estimand; no deployment/lifecycle claim by itself",
+    "E2_FULL_EXECUTED_POLICY_OPERATIONAL_VALUE": "U_exec(b, lambda_K(b)) - U_exec(b, FACTORIAL_GLOBAL_FIXED_K=2); executed factorial no_probe_survey utility, CF-reconstructed per K",
+    "E3_FULL_POLICY_ADOPTION_VALUE": "E2 operational + Scenario A/B lifecycle cost at frozen H scenarios"
+  },
+  "lambda_grid": [
+    {
+      "policy_id": "greedy",
+      "lambda": 0.0,
+      "gated": false
+    },
+    {
+      "policy_id": "legacy_lambda_0p25",
+      "lambda": 0.25,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p20",
+      "lambda": 0.8416212335729143,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p10",
+      "lambda": 1.2815515655446004,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p05",
+      "lambda": 1.6448536269514722,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p003",
+      "lambda": 2.7477813854449926,
+      "gated": true
+    }
+  ],
+  "bootstrap_seed": 12718676792945686027,
+  "bootstrap_reps": 2000,
+  "h_scenarios": [
+    250,
+    1000,
+    3000,
+    10000,
+    100000
+  ],
+  "no_best_lambda_rule": true,
+  "no_new_generation_rule": true,
+  "output_dir": "outputs/d2_v4_selector_frontier_stage1_v2_corrected"
+}

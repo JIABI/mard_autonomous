@@ -1,0 +1,105 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_STAGE2_V2_FROZEN_CONFIG_V1",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "corrigendum": "STAGE2_POWER_INFERENCE_V2",
+  "run_role": "DESIGN_FROZEN_READY_TO_IMPLEMENT_V2",
+  "confirmatory": false,
+  "scientific_evidence_eligible": false,
+  "author_signed": false,
+  "supersedes_v1": "power/multiplicity/clustering inference (truth regimes + study structure retained)",
+  "retained_from_v1": {
+    "truth_regime_boundaries": {
+      "g0": 0.01,
+      "g1": 0.03,
+      "eta_min": 0.5
+    },
+    "lambda_family": [
+      "greedy",
+      "legacy_lambda_0p25",
+      "lambda_alpha_0p20",
+      "lambda_alpha_0p10",
+      "lambda_alpha_0p05",
+      "lambda_alpha_0p003"
+    ],
+    "cohort_safe_epsilon": 0.013300000000000003,
+    "h_scenarios": [
+      250,
+      1000,
+      3000,
+      10000,
+      100000
+    ],
+    "cost_c_incremental_endpoints": [
+      2737.152,
+      2845.152
+    ]
+  },
+  "estimand": "REGIME_GENERALIZATION (NULL/POSITIVE regimes; the fixture is the cluster/independent unit)",
+  "sample_size": {
+    "fixtures_per_stratum": 40,
+    "fixtures_null": 12,
+    "campaigns_per_fixture": 1,
+    "banks_per_campaign": 400,
+    "candidate_fixtures_grid": [
+      24,
+      40,
+      60,
+      80
+    ],
+    "selection_rule": "smallest fixtures/stratum with CP-LCB(power)>=0.80 AND CP-UCB(FP)<=0.05 AND CP-LCB(sensitivity)>=0.90 AND PC5 precision certified"
+  },
+  "cluster_inference": {
+    "unit": "fixture",
+    "bootstrap": "fixture-level cluster resample with replacement",
+    "not_bank_independent": true,
+    "note": "v1 treated banks as independent; corrected to fixture clustering"
+  },
+  "multiplicity": {
+    "family": [
+      "PC2_POS",
+      "PC2_NULL",
+      "PC3_recovery",
+      "PC4_interaction"
+    ],
+    "rate_members_certified_separately_by_CP": [
+      "PC1_NULL_FP",
+      "PC1_POSITIVE_sensitivity"
+    ],
+    "precision_member": "PC5_boundary_precision",
+    "method": "unified max-t simultaneous critical value over the value family (shared fixture-cluster resamples); PC1 rates by Clopper-Pearson; PC5 by within-study cluster CI half-width",
+    "PC2_simultaneous_cohort_LCB": true,
+    "PC3_joint_num_den_ratio_bootstrap": true,
+    "PC4_simultaneous_LCB": "LCB[F_pos - F_null] > delta_F"
+  },
+  "monte_carlo_power": {
+    "study_reps_R": 250,
+    "diagnostic_cohorts": 3000,
+    "cluster_boot_reps": 400,
+    "reps_precision_rule": {
+      "study_reps_R": 250,
+      "diagnostic_cohorts": 3000,
+      "R_rule": "smallest R with CP-LCB(0.92R,R)>=0.80",
+      "cohort_rule": "smallest n with CP-UCB(0.02n,n)<=0.05"
+    },
+    "power_certified_by": "Clopper-Pearson LCB on the study pass-count (not point proportion)"
+  },
+  "certified_results": {
+    "chosen_design_power_point": 0.984,
+    "chosen_design_power_cp_lower": 0.9637620348631323,
+    "diagnostic_fp_point": 0.010666666666666666,
+    "diagnostic_fp_cp_upper": 0.014301225504745616,
+    "diagnostic_sens_cp_lower": 0.9990019209880034,
+    "pc5_cp_lower": 0.9880885802850193
+  },
+  "targets": {
+    "epsilon": 0.013300000000000003,
+    "rho_min": 0.25,
+    "delta_F": 0.01,
+    "null_fp_max": 0.05,
+    "positive_sens_min": 0.9,
+    "power_target": 0.8,
+    "alpha_fwer": 0.05
+  },
+  "diagnostic_tau_percentile": 0.99,
+  "new_experiment_started": false
+}

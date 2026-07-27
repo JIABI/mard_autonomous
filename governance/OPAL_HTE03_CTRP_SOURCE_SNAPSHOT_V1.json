@@ -1,0 +1,41 @@
+{
+  "archive_bytes": 342737645,
+  "archive_name": "CTRPv2.0_2015_ctd2_ExpandedDataset.zip",
+  "archive_sha256": "8f62b3b5ed70cfd367cf52ce0a99884dd0a674d1a8c301474b707648689bdee3",
+  "created_utc": "2026-07-27T00:25:21Z",
+  "formal_evaluation_permitted": false,
+  "members": {
+    "assay_plates": {
+      "bytes": 422350,
+      "relative_path": "v20.meta.per_assay_plate.txt",
+      "sha256": "3261305a433b5253f61eb5573663377162d91680ec48050fb0c54e63730be835"
+    },
+    "cell_lines": {
+      "bytes": 71591,
+      "relative_path": "v20.meta.per_cell_line.txt",
+      "sha256": "1ed4a596085691dce088cf0e20937960f38f5714d7c7fd01e46af4b3a23bb5b3"
+    },
+    "compounds": {
+      "bytes": 116632,
+      "relative_path": "v20.meta.per_compound.txt",
+      "sha256": "c81c01949d3d1d79c8dfd5afbd4faa0f1f10db388074b38d2d6740184ef30bda"
+    },
+    "coverage": {
+      "bytes": 59801043,
+      "relative_path": "v20.data.curves_post_qc.txt",
+      "sha256": "b97bb9004f97ff7d5910c0f66c6d26163a2ce88529eaefc5df0e51624e5ac6a9"
+    },
+    "experiments": {
+      "bytes": 95862,
+      "relative_path": "v20.meta.per_experiment.txt",
+      "sha256": "6b4e60da8b75db8301c3448e0f2261be7295a5978da1bb17db3711a52ac0463f"
+    }
+  },
+  "operation": "WHOLE_FILE_HASHING_ONLY_NO_TABLE_PARSE",
+  "outcome_values_accessed": false,
+  "protocol_freeze_sha256": "04ee8b97cfecf84211070c04d05d4aa7f1a1959d0201be56defbedbb12c376bc",
+  "schema": "OPAL_HTE03_CTRP_SOURCE_SNAPSHOT_V1",
+  "source_id": "HTE03_CTRP",
+  "source_version": "CTRPv2.0_2015_ctd2_ExpandedDataset",
+  "status": "PINNED_AFTER_PROTOCOL_FREEZE_BEFORE_OUTCOME_VALUE_ACCESS"
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "opal_s_g3_d3b_power_report_conjunctive_v1",
+  "version": "opal_s_g3_d3b_power_design_only_v1",
+  "generated_utc": "2026-07-23T18:40:19.483179+00:00",
+  "status": "AUTHOR_DESIGN_INPUTS_POWER_FEASIBLE",
+  "thresholds_selected_by_tool": false,
+  "targets": {
+    "marginal_power": 0.9,
+    "conjunctive_power": 0.8,
+    "familywise_alpha": 0.05,
+    "planning_alpha_per_endpoint": 0.01,
+    "corr_grid": [
+      0.0,
+      0.3,
+      0.6
+    ],
+    "reps": 50000
+  },
+  "base_per_endpoint_n": {
+    "H1_actionable_sensitivity": 103,
+    "H2_latent_null_specificity": 311,
+    "H3_nonactionable_abstention": 311,
+    "H4_safe_fallback_NI": 2552,
+    "H5_actionable_recovery": 1067
+  },
+  "fleet_multiplier": 4,
+  "per_endpoint_n": {
+    "H1_actionable_sensitivity": 412,
+    "H2_latent_null_specificity": 1244,
+    "H3_nonactionable_abstention": 1244,
+    "H4_safe_fallback_NI": 10208,
+    "H5_actionable_recovery": 4268
+  },
+  "conjunctive_per_corr": [
+    {
+      "conjunctive_power": 0.98148,
+      "marginal_power_bonferroni": [
+        0.99998,
+        0.95406,
+        0.95452,
+        0.99584,
+        0.99998
+      ],
+      "corr": 0.0
+    },
+    {
+      "conjunctive_power": 0.98164,
+      "marginal_power_bonferroni": [
+        0.99998,
+        0.95398,
+        0.95404,
+        0.9963,
+        0.99998
+      ],
+      "corr": 0.3
+    },
+    {
+      "conjunctive_power": 0.98266,
+      "marginal_power_bonferroni": [
+        0.99998,
+        0.95362,
+        0.9529,
+        0.99652,
+        1.0
+      ],
+      "corr": 0.6
+    }
+  ],
+  "z_true_at_base_n": [
+    3.4999999999999973,
+    2.0000000000000018,
+    2.0000000000000018,
+    2.5,
+    3.3333333333333326
+  ],
+  "endpoint_to_stratum": {
+    "H1": "LATENT_POSITIVE_ACTIONABLE",
+    "H2": "LATENT_NULL",
+    "H3": "LATENT_POSITIVE_NONACTIONABLE",
+    "H4": "K0_routed(LATENT_NULL+NONACTIONABLE+INDETERMINATE)",
+    "H5": "LATENT_POSITIVE_ACTIONABLE"
+  },
+  "evaluation_cells_by_stratum": {
+    "LATENT_POSITIVE_ACTIONABLE": 4268,
+    "LATENT_NULL": 5104,
+    "LATENT_POSITIVE_NONACTIONABLE": 5104,
+    "LATENT_POSITIVE_TRANSITION": 412,
+    "LATENT_WEAK": 622
+  },
+  "total_evaluation_cells": 15510,
+  "development_calibration_cells": {
+    "K0_selection": 128,
+    "policy_training": 256,
+    "tau_and_diagnostic_calibration": 192,
+    "probe_exploration": 98
+  },
+  "total_development_cells": 674,
+  "h4_paired_cells_available": 11242,
+  "h4_required": 10208,
+  "h4_sufficient": true,
+  "forced_exploration": {
+    "binding_explored_banks": 326,
+    "implied_min_pilot_banks": 1630,
+    "probe_count_cap": 359,
+    "exploration_fraction": 0.2
+  },
+  "compute": {
+    "banks_per_cell": 16,
+    "episodes_per_bank": 64,
+    "counterfactual_paths": 6,
+    "total_cells": 16184,
+    "total_banks": 258944,
+    "total_eval_episodes": 16572416,
+    "counterfactual_rows": 99434496,
+    "approx_storage_gib": 23.7052,
+    "within_episode_cap": true,
+    "within_storage_cap": true,
+    "max_eval_episodes": 20000000,
+    "max_storage_gib": 64.0
+  },
+  "arithmetic": {
+    "banks = cells * banks_per_cell": "16184*16=258944",
+    "eval_episodes = banks * episodes": "258944*64=16572416",
+    "counterfactual_rows = eval_episodes * paths": "16572416*6=99434496"
+  },
+  "provenance": {
+    "inputs_sha256": "766f3dd9d87776104333c6202cb9a56b793e6c698ca3e5a6d91eced509b83929",
+    "code_sha256": "98dcc50aa850f766f6fbeb96237a40157ec3badc0a02d97e4597124566e5ef46"
+  },
+  "note": "No scientific margin relaxed; STRATIFIED cell provisioning meets each endpoint minimum."
+}

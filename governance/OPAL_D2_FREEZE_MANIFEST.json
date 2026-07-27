@@ -1,0 +1,27 @@
+{
+  "state": "DRAFT_D2_FREEZE_CANDIDATE",
+  "author_freeze_required": true,
+  "d1_immutable": true,
+  "no_d2_cohort_generated": true,
+  "production_modules": [
+    "opal.generate_d2",
+    "opal.reduce_d2",
+    "opal.validate_d2",
+    "opal.d2_integration_check"
+  ],
+  "freeze_tool": "freeze_opal_g3_d2.sh (requires --author/--date/--ack; will re-hash and flip state)",
+  "note": "Candidate hashes reflect the current bundle. freeze_opal_g3_d2.sh recomputes and flips state to AUTHOR_FROZEN_D2 only on explicit author invocation.",
+  "files": {
+    "config/opal_g3_d2.json": "0e8d96f7df3f43aa15a0f80ae90b39f17f51077ab17a4716cbc414e47dd21380",
+    "protocol/OPAL_D2_DESIGN_AMENDMENT_FREEZE_CANDIDATE.md": "f15ed90f70a235bd58ff3c7926df75eb187239add59cf10feab0c9f7ada31341",
+    "protocol/OPAL_D2_DEVELOPMENT_COMPUTE_PLAN.md": "67ce900fae7b95fd2db497a57de39027e9b7c1208492a214038ae54dbe31bebe",
+    "protocol/OPAL_D2_PROBE_CONTRACT.md": "65ed313953de2b03c89725177f56aa7dea9e1db00a5cc9dc725742573d6f2b4d",
+    "protocol/OPAL_D2_COMMITMENT_CONTRACT.md": "6c7e5183a5735de6fb7060ce6043091bfdbdf030176e2663015aa255d3b26597",
+    "protocol/OPAL_D2_ESTIMAND_AND_INFERENCE_PLAN.md": "82004f14c657c15020d5d23c81b4293840e29d2f8ee6ac1c01c72964d22d8adb",
+    "protocol/OPAL_D2_POWER_AND_FEASIBILITY_REPORT.md": "289f0a9ecfb907a2f98058eb34b7a5ffbbbda4a9b7791cda0ab4f89b79e21d4d",
+    "governance/OPAL_D2_STOPPING_RULE.md": "46ed74f57a67e9c20a7caf91a6a8e576ea2773e7f8f8f16c56787fa28d640552",
+    "governance/OPAL_D2_ALLOWED_CHANGES.md": "d39e93ebf3206fe6f98d5320120bd14d89d859d6feee2b02011e1a528b5e82c5",
+    "governance/OPAL_D2_FREEZE_CHECKLIST.csv": "7b7818c4db59e2c09da9291c0441d167a29246a17d25a02b01cb986348befd2c",
+    "governance/OPAL_D2_EXTERNAL_LAYER_STATUS.md": "97e6d4a275cea4c902e88f05aa89a5fcc7ff4b3c9bf2fe77ea5b2f353e453954"
+  }
+}

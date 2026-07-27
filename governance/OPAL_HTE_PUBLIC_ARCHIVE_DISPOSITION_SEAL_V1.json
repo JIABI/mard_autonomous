@@ -1,0 +1,32 @@
+{
+  "bindings": {
+    "audit_code_sha256": "48987c40ce4ad8bedb93f130208e5d6371d1810a2c95cc47fcca092c9bb5ad5d",
+    "config_sha256": "230918b2846e4fa2afdafcfc49799006191d0c5f3a76b401376e7e42a2ecb7d5",
+    "hte01_audit_sha256": "519c6415da3cd1b3c6092607dd2ca929abcdfffd443dea823ea06c37f72a55da",
+    "hte02_audit_sha256": "0c73af6da322d204d67554f5fa00374ccd4bccdc2f3495a60b7121589a28bdb1",
+    "mapping_disposition_sha256": "54bdc5c33a62d04d3ce2a2d243fec0e4187b8d378388dae766ee59a062624892",
+    "power_report_sha256": "5f4590eeda8611ba9ae905273b483152c4df966ecc82415b60167b0bbd71ded1",
+    "protocol_sha256": "a16cb3beadce6741d855cfd0c09e228cf9c9adad9ef655354e46e2d74430939a",
+    "source_snapshots_sha256": "595ffebdf788d416ec5094a59667dc0c5240a997d12197889191e07b967377a5"
+  },
+  "created_utc": "2026-07-26T16:25:04Z",
+  "formal_evaluation_permitted": false,
+  "hte01_status": "DESCRIPTIVE_DEVELOPMENT_ONLY_NOT_LOCKED_EVIDENCE",
+  "hte02_status": "FAIL_CURRENT_EXACT_GLOBAL_BUNDLE_CONTRACT",
+  "next_valid_evidence_route": "a larger prospectively locked archive with documented full action coverage and sufficient independent families, or the approved Remote Lab prospective experiment",
+  "not_claimed": [
+    "formal locked HTE evaluation",
+    "active deployable branch on measured chemistry",
+    "family-level false-activation control on HTE01 or HTE02"
+  ],
+  "power_status": "DESIGN_NOT_FEASIBLE",
+  "schema": "OPAL_HTE_PUBLIC_ARCHIVE_DISPOSITION_SEAL_V1",
+  "status": "NO_PUBLIC_ARCHIVE_ELIGIBLE_FOR_ONE_TIME_FORMAL_EVALUATION",
+  "tasks": {
+    "1_source_snapshot_license_hash": "COMPLETE",
+    "2_schema_coverage_repeat_batch_family_audit": "COMPLETE",
+    "3_dataset_specific_mapping_and_split": "FAIL_CLOSED_NOT_FREEZABLE",
+    "4_family_level_power_assurance": "COMPLETE_DESIGN_NOT_FEASIBLE",
+    "5_canonicalize_freeze_one_time_evaluate": "PROHIBITED_BY_GATES"
+  }
+}

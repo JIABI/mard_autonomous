@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-07-25T17:28:04Z",
+  "d6_implementation_tests": 35,
+  "end_to_end_temp_secret": {
+    "calibration_banks": 128000,
+    "calibration_fixtures": 640,
+    "calibration_lock_status": "CALIBRATION_LOCK_PASSED",
+    "calibration_published": true,
+    "calibration_ran": true,
+    "calibration_validator": "D6_FORMAL_VALIDATION_PASS",
+    "validation_banks": 180000,
+    "validation_fixtures": 900,
+    "validation_primary_status": "SUPPORTED",
+    "validation_published": true,
+    "validation_ran": true,
+    "validation_validator": "D6_FORMAL_VALIDATION_PASS"
+  },
+  "forward_path_tests": {
+    "failed": 0,
+    "file": "tests/test_frontier_d6_formal_execution_v2.py",
+    "passed": 27
+  },
+  "full_regression_tests": 842,
+  "no_author_secret_used": true,
+  "no_formal_output_published": true,
+  "schema": "OPAL_FRONTIER_G3_D6_FORMAL_RUN_TEST_EVIDENCE_V2"
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "D2_V4_SELECTOR_FRONTIER_STAGE1_CONFIG_V1",
+  "run_role": "DESCRIPTIVE_EXPLORATORY_RISK_RETURN_FRONTIER",
+  "confirmatory": false,
+  "scientific_evidence_eligible": false,
+  "changes_original_D2_claims": false,
+  "selects_best_lambda": false,
+  "author_signed": false,
+  "frozen_source_dir": "outputs/opal_g3_d2_adoption_v4_development_HREF1000",
+  "frozen_source_manifest": "governance/D2_V4_CORRECTED_FREEZE_MANIFEST.json",
+  "d2_config": "config/opal_g3_d2_adoption_v4_development.json",
+  "output_dir": "outputs/d2_v4_selector_frontier_stage1_v1",
+  "k_levels": [0, 1, 2],
+  "k_base_variable_name": "K_base",
+  "k_base_provenance": "OUTER_FOLD_LEARNED",
+  "k_base_rule": "per outer fold f: argmax_K mean_{b: fold(b)!=f} V_op(b,K); tie -> smaller K; outer-test fold excluded",
+  "information_regime": "deployable_survey_posterior_frozen_oof",
+  "vary_information_set": false,
+  "cost_scales": ["operational", "lifecycle"],
+  "value_definition": {
+    "operational": "V_op(i,K) = success_value*p_i(K) - opcost(K); opcost(K)=(setup+rc*K+dc) if K>0 else dc; == actual_value_K{K} in k_selector_oof_predictions.csv",
+    "lifecycle": "V_life(i,K) = V_op(i,K) - shared_model_cost_per_deployment (K-invariant; borne by both learned and fixed arms per contract; cancels in every contrast)",
+    "reconstruction_cross_check": "underwriter_crossfit_predictions.csv label_p0/label_p2 via frozen cost contract"
+  },
+  "cost_contract": {
+    "source_config_path": "config/opal_g3_d2_adoption_v4_development.json",
+    "success_value": 1.0,
+    "reservation_cost_per_unit": 0.0099,
+    "adaptive_decision_cost": 0.0033,
+    "setup_cost_per_block": 0.0099,
+    "shared_model_cost_per_deployment": 2.845152,
+    "shared_model_cost_source": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json",
+    "primary_reference_H": 1000,
+    "fixed_k_bears_shared_model_cost": true,
+    "fixed_k_bears_shared_model_cost_source": "raw/resource_cost_ledger.csv arm=best_fixed_k bears_shared_model_cost"
+  },
+  "core_lambda_grid_v1": [
+    {"policy_id": "greedy", "lambda": 0.0, "nominal_one_sided_alpha": 0.5, "gated": false, "semantics": "cross_fitted_net_argmax_no_confidence_gate"},
+    {"policy_id": "legacy_lambda_0p25", "lambda": 0.25, "nominal_one_sided_alpha": null, "gated": true, "semantics": "legacy_D2_v4_reference_coefficient"},
+    {"policy_id": "lambda_alpha_0p20", "lambda": 0.8416212335729143, "nominal_one_sided_alpha": 0.20, "gated": true, "semantics": "gated_paired_contrast"},
+    {"policy_id": "lambda_alpha_0p10", "lambda": 1.2815515655446004, "nominal_one_sided_alpha": 0.10, "gated": true, "semantics": "gated_paired_contrast"},
+    {"policy_id": "lambda_alpha_0p05", "lambda": 1.6448536269514722, "nominal_one_sided_alpha": 0.05, "gated": true, "semantics": "gated_paired_contrast"},
+    {"policy_id": "lambda_alpha_0p003", "lambda": 2.7477813854449926, "nominal_one_sided_alpha": 0.003, "gated": true, "semantics": "gated_paired_contrast"}
+  ],
+  "tie_tolerance": 1e-12,
+  "epsilon_se": 1e-09,
+  "min_calibration_support": 8,
+  "value_tolerance": 1e-09,
+  "paired_contrast_se": {
+    "definition": "sample_SD(ddof=1) of r_j = (Y_jK - Vhat_jK) - (Y_j,Kbase - Vhat_j,Kbase) over calibration banks j with fold(j)!=f",
+    "captures_covariance": true,
+    "independent_variance_formula_forbidden": true
+  },
+  "bootstrap": {
+    "reuse_frozen_plan": true,
+    "plan_path": "raw/primary_bootstrap_resample_plan.csv",
+    "plan_manifest_path": "raw/primary_bootstrap_plan_manifest.csv",
+    "family_id": "OPAL_D2_PRIMARY_ADOPTION_v4",
+    "seed": 12718676792945686027,
+    "reps": 2000,
+    "independent_unit": "bank",
+    "stratification": "mechanism_cell",
+    "unit_not_episode": true,
+    "unified_family_resample": true
+  },
+  "simultaneous_band": {
+    "method": "unified_max_t_over_full_family",
+    "family_members": "policy_id x information_regime x cost_scale",
+    "two_sided_level": 0.95,
+    "exploratory_only": true,
+    "not_confirmatory": true
+  },
+  "directional_exploratory_forecast": "In the frozen D2-v4 development data, we descriptively predict that no scanned lambda will have a simultaneous lower confidence bound above zero relative to the audited fixed-K baseline, on either cost scale. TIMESTAMPED_EXPLORATORY_FORECAST_NOT_PREREGISTERED_HYPOTHESIS (D2 results seen before planning).",
+  "prohibitions": [
+    "select best/recommended/optimal lambda",
+    "round q=8-style borderline point rates",
+    "add/remove/densify lambda grid after run",
+    "lower targets or change cost scale to manufacture significance",
+    "use oracle truth as selector input",
+    "use evaluation outcomes in a decision threshold",
+    "read output_sythetic or any synthetic/smoke data",
+    "modify frozen source or any D1/D2/D3/D3B/S2/D4 artifact"
+  ]
+}

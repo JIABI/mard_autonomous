@@ -1,0 +1,65 @@
+{
+  "audit_verified_outputs": {
+    "audit_report_sha256": "191d115cd69b91433661db77c78aca78cc11ad3c473d07b950d9b3c0d8b6b2b9",
+    "deterministic_rerun_identical": true,
+    "session_manifest_sha256": "752060c331de59221483b6762f8beecf6054af353746b7bfdd15df4eb156626d",
+    "task_registry_v2_sha256": "58c8543c1ba5ec5ee7712bf3c3af2f177de211ece8a2c3a66d25b775ab3a30de"
+  },
+  "causal_policy_value_eligible": false,
+  "confirmatory_eligible": false,
+  "created_utc": "2026-07-26T02:32:04Z",
+  "decision_pins": {
+    "dataset_commit": "6da4e646cf62bc902f87911c866298a8c98ad2eb",
+    "package_commit": "9fb5d82e391bb91a89a64f2e1c9b6ae8e7aed6d6"
+  },
+  "ds03_extracted_vs_manifest_drift": [],
+  "evidence_role": "DESCRIPTIVE_PUBLIC_PHYSICAL_SYSTEM_CONSTRUCTIBILITY",
+  "formal_study4a_started": false,
+  "protected_trees": {
+    "c4_c6_audit": {
+      "n_files": 3,
+      "tree_sha256": "2be082b160da1b152aa97675f908f9557fed2ffbacee18e02cd113b7ced28285"
+    },
+    "d6_calibration": {
+      "n_files": 41,
+      "tree_sha256": "a2ba95f43863a5570e9d798ee69ba0617b0be34ace5fa8c901d1bf601f8602e3"
+    },
+    "d6_comparator": {
+      "n_files": 5,
+      "tree_sha256": "3c62547ac03afc5b54076c8e4d6d8eb11860bb5fe4da6ec8f1bff2808aad181e"
+    },
+    "d6_independent_validation": {
+      "n_files": 41,
+      "tree_sha256": "42ed0ae53e1c9b32b019dbbadcde60f6b3abc58adb648c92b35b15d64cbe2311"
+    },
+    "ds03_archives": {
+      "n_files": 14,
+      "tree_sha256": "27d1f85afa3dfa7494ef6ba563ab4ba371de68d8f1868b1d8f77e51fde87889b"
+    },
+    "ds03_extracted": {
+      "n_files": 197,
+      "tree_sha256": "d93ad05c9fb6fb579c31d56beecf6a89cf01bc0614d1f61e3f56d709769379a5"
+    },
+    "manuscript_v3": {
+      "n_files": 195,
+      "tree_sha256": "5d838e424acf26b991c0acb82849c0b0b64317f5bfc7340b35b0b68b35736c8b"
+    },
+    "manuscript_v4": {
+      "n_files": 84,
+      "tree_sha256": "fc924d985ba3f6234fcfe4c9230bc38200f65ec5f2f790648ba4b4d854705deb"
+    }
+  },
+  "recomputed_audit_hashes": {
+    "audit_report": "191d115cd69b91433661db77c78aca78cc11ad3c473d07b950d9b3c0d8b6b2b9",
+    "session_manifest_v1": "752060c331de59221483b6762f8beecf6054af353746b7bfdd15df4eb156626d",
+    "task_registry_v2": "58c8543c1ba5ec5ee7712bf3c3af2f177de211ece8a2c3a66d25b775ab3a30de"
+  },
+  "repository_pins": {
+    "dataset_commit": "6da4e646cf62bc902f87911c866298a8c98ad2eb",
+    "package_commit": "9fb5d82e391bb91a89a64f2e1c9b6ae8e7aed6d6"
+  },
+  "risk_control_claim_eligible": false,
+  "schema": "OPAL_STUDY4P_BASELINE_HASHES_V1",
+  "study4a": false,
+  "study4a_decision": "DESCRIPTIVE_PHYSICAL_CONSTRUCTIBILITY_ONLY"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "D3B_IMPLEMENTATION_DESIGN_CONTRACT_CONFLICT_V1",
+  "status": "D3B_IMPLEMENTATION_BLOCKED_DESIGN_CONTRACT_INCONSISTENT",
+  "development_permitted": false,
+  "created_utc": "2026-07-23",
+  "summary": "The FROZEN D3B design test suite contains an assertion that directly forbids the exact source files the D3B implementation contract mandates. The two frozen/authorized contracts are mutually exclusive; the implementation is otherwise complete and every substantive gate passes, but the full test suite cannot be green without modifying a frozen design file (forbidden) or re-issuing the design freeze (forbidden while the hash must remain 26a2fbf1).",
+  "exact_conflict": {
+    "frozen_design_assertion": {
+      "file": "tests/test_opal_s_g3_d3b_design.py",
+      "test": "TemplateAndProvenanceTests.test_no_d3b_experiment_code_present",
+      "asserts": "src/opal/generate_d3b.py, reduce_d3b.py, validate_d3b.py, model_d3b.py do NOT exist",
+      "bound_in": "governance/D3B_DESIGN_FREEZE_MANIFEST.json design_file_hashes (design freeze sha256 26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225)"
+    },
+    "implementation_requirement": {
+      "source": "D3B implementation prompt section 2 (D3B independent namespace)",
+      "mandates": "src/opal/generate_d3b.py, src/opal/reduce_d3b.py, src/opal/validate_d3b.py MUST be created"
+    },
+    "result": "test_no_d3b_experiment_code_present necessarily FAILS once the mandated implementation exists -> full test suite reports 1 failure (445 passed, 1 failed)."
+  },
+  "why_not_auto_resolved": [
+    "section 1 forbids modifying/deleting/overwriting any D3B design file (the failing test is a bound design file)",
+    "section 0 requires the design freeze manifest sha256 to remain 26a2fbf1...; re-issuing the freeze to record an updated test hash would change it and trigger D3B_IMPLEMENTATION_BLOCKED_DESIGN_FREEZE_DRIFT",
+    "the implementation cannot omit the mandated files (section 2) or rename them out of src/opal/"
+  ],
+  "everything_else_verified": {
+    "design_freeze_byte_intact": "26a2fbf1... (zero drift in all 10 bound design files; scientific artifacts unchanged)",
+    "implementation_tests": "tests/test_opal_s_g3_d3b.py 52/52 PASS",
+    "validator": "validate_d3b 46/46 independent checks PASS on the smoke run",
+    "smoke": "run_opal_s_g3_d3b.sh --smoke-only -> D3B_SMOKE_VALIDATION_PASS (development_permitted=false)",
+    "gate_check_only": "--development --gate-check-only -> PASS, NO development output created",
+    "sample_size": "dev preflight meets every endpoint minimum within 20M-episode / 64-GiB caps (16,572,416 episodes, 23.71 GiB)",
+    "protected_history": "D1 37/37, D2 raw fingerprint unchanged, D2/D3 freezes + invalid run + v1 partial all intact",
+    "full_suite_excluding_this_assertion": "445 passed, 1 failed (the single frozen obsolete design-phase assertion above)"
+  },
+  "minimal_author_input_required": {
+    "decision": "The author must re-issue the D3B design freeze (a new manifest + new sha256, superseding 26a2fbf1) with the obsolete design-phase assertion test_no_d3b_experiment_code_present removed or replaced by a post-implementation invariant (e.g. assert the design SCIENTIFIC artifacts are byte-identical), OR explicitly waive that single assertion in a signed addendum.",
+    "no_scientific_change": "This is a test-hygiene correction only. It changes NO scientific threshold, endpoint, truth stratum, power sample size, cost, or eta boundary. All such artifacts remain byte-identical.",
+    "must_not": ["lower any threshold", "delete any endpoint", "modify truth strata", "fabricate READY", "modify the frozen design file without an author-authorized re-issue"]
+  },
+  "next_step": "Await author decision. Once the design freeze is re-issued (or the assertion waived) so the full test suite is green, re-run ./run_opal_s_g3_d3b.sh --smoke-only then ./run_opal_s_g3_d3b.sh --development --gate-check-only; only then may READY_TO_RUN_OPAL_S_G3_D3B_DEVELOPMENT be emitted."
+}

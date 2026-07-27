@@ -1,0 +1,67 @@
+{
+  "_note": "DESIGN-ONLY power scenario inputs. Every threshold below is a CANDIDATE power scenario, NOT an author-frozen scientific value. The tool reports required n / MDE / width / cost per candidate and never selects one. variance_inputs are read-only D2 provenance used ONLY for variance/compute calibration.",
+  "schema_version": "opal_s_g3_d3_power_inputs_v1",
+  "seed": 20260901,
+  "alpha": 0.05,
+  "target_power": 0.90,
+  "oc_confidence": 0.95,
+  "oc_assurance": 0.90,
+
+  "variance_inputs": {
+    "source_summary": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2/summaries/20_power_and_precision_summary.csv",
+    "source_sha256": "9ab1f70ce01f451c541eb1e070970238e9d40779cb8a80ba4c69d2c39fa22076",
+    "oracle_gap_source": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2/summaries/11_oracle_gap_summary.csv",
+    "oracle_gap_source_sha256": "31b13b2c2bc3c5274f19a9850631879f7c2bc576286442d6e1a1babe0e7afe76",
+    "probe_gain_source": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2/summaries/31b_probe_realized_gain_ci.csv",
+    "probe_gain_source_sha256": "cd8bcc74d2e50c35a61fb7458d0bfa3f1e7454c48bbcc74818954e5c379cd520",
+    "realized_between_bank_sd": {"friction": 0.0684, "equal_resource": 0.131, "flex_vs_hard": 0.129, "oracle_regret": 0.134, "worst_case_bound": 0.5},
+    "probe_realized_gain_se": 0.000298,
+    "d2_information_oracle_regret_point_operational": 0.0202,
+    "banks_per_cell_reference": 16,
+    "use": "variance_and_compute_calibration_only_never_threshold_selection"
+  },
+
+  "pc1_oc_scenarios": [
+    {"label": "sensitivity_Smin0.80_true0.90", "endpoint": "sensitivity", "limit": 0.80, "true_rate": 0.90, "direction": "geq"},
+    {"label": "sensitivity_Smin0.90_true0.95", "endpoint": "sensitivity", "limit": 0.90, "true_rate": 0.95, "direction": "geq"},
+    {"label": "safe_specificity_Spmin0.90_true0.97", "endpoint": "safe_specificity", "limit": 0.90, "true_rate": 0.97, "direction": "geq"},
+    {"label": "safe_specificity_Spmin0.95_true0.99", "endpoint": "safe_specificity", "limit": 0.95, "true_rate": 0.99, "direction": "geq"},
+    {"label": "false_positive_Fmax0.10_true0.03", "endpoint": "false_positive", "limit": 0.10, "true_rate": 0.03, "direction": "leq"},
+    {"label": "missed_opportunity_Mmax0.10_true0.03", "endpoint": "missed_opportunity", "limit": 0.10, "true_rate": 0.03, "direction": "leq"}
+  ],
+
+  "pc2_ni_scenarios": [
+    {"label": "eps0.0025_sdcell0.02", "epsilon_max": 0.0025, "sd": 0.02, "true_effect": 0.0},
+    {"label": "eps0.005_sdcell0.02", "epsilon_max": 0.005, "sd": 0.02, "true_effect": 0.0},
+    {"label": "eps0.005_sdcell0.035", "epsilon_max": 0.005, "sd": 0.035, "true_effect": 0.0},
+    {"label": "eps0.01_sdcell0.035", "epsilon_max": 0.01, "sd": 0.035, "true_effect": 0.0},
+    {"label": "eps0.01_sdcell0.07", "epsilon_max": 0.01, "sd": 0.07, "true_effect": 0.0}
+  ],
+
+  "pc3_ratio_scenarios": [
+    {"label": "rhomin0.25_rhotrue0.5_GM0.02", "rho_min": 0.25, "rho_true": 0.5, "denom_mean": 0.02, "denom_sd": 0.035, "num_sd": 0.035, "corr": 0.3},
+    {"label": "rhomin0.25_rhotrue0.5_GM0.04", "rho_min": 0.25, "rho_true": 0.5, "denom_mean": 0.04, "denom_sd": 0.035, "num_sd": 0.035, "corr": 0.3},
+    {"label": "rhomin0.50_rhotrue0.7_GM0.04", "rho_min": 0.50, "rho_true": 0.7, "denom_mean": 0.04, "denom_sd": 0.035, "num_sd": 0.035, "corr": 0.3},
+    {"label": "rhomin0.50_rhotrue0.7_GM0.02_low_headroom", "rho_min": 0.50, "rho_true": 0.7, "denom_mean": 0.02, "denom_sd": 0.035, "num_sd": 0.035, "corr": 0.3}
+  ],
+
+  "exploration_scenarios": [
+    {"label": "ac0.15_ng0.01_sd0.05_floor0.2", "min_action_change": 0.15, "min_net_gain": 0.01, "net_gain_sd": 0.05, "propensity_floor": 0.2},
+    {"label": "ac0.10_ng0.005_sd0.05_floor0.2", "min_action_change": 0.10, "min_net_gain": 0.005, "net_gain_sd": 0.05, "propensity_floor": 0.2},
+    {"label": "ac0.10_ng0.005_sd0.05_floor0.1", "min_action_change": 0.10, "min_net_gain": 0.005, "net_gain_sd": 0.05, "propensity_floor": 0.1}
+  ],
+
+  "hstar_scenarios": [
+    {"label": "positive_deltaV0.02_costdiff20", "delta_v_per_deploy": 0.02, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45},
+    {"label": "weak_deltaV0.005_costdiff20", "delta_v_per_deploy": 0.005, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45},
+    {"label": "null_deltaV_nonpositive_costdiff20", "delta_v_per_deploy": -0.001, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45}
+  ],
+
+  "compute_scenarios": [
+    {"label": "grid2x2_45cells_16bpc", "n_cells": 45, "banks_per_cell": 16, "episodes": 64, "eval_paths": 6},
+    {"label": "grid3x3_81cells_16bpc", "n_cells": 81, "banks_per_cell": 16, "episodes": 64, "eval_paths": 6},
+    {"label": "grid3x3_81cells_24bpc", "n_cells": 81, "banks_per_cell": 24, "episodes": 96, "eval_paths": 6}
+  ],
+
+  "compute_cap": {"max_storage_gib": 64.0, "max_eval_episodes": 20000000}
+}

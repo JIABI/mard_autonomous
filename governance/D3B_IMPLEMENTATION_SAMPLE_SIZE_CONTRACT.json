@@ -1,0 +1,81 @@
+{
+  "schema": "OPAL_S_G3_D3B_IMPLEMENTATION_SAMPLE_SIZE_CONTRACT_V1",
+  "smoke": false,
+  "power_report": "design/opal_s_g3_d3b_power_scenarios_v1.json",
+  "power_sha256": "3ebd90820ef646d2140139feeb618b0cf55015f954524a87edc91ff86513ba4c",
+  "frozen_per_endpoint_n": {
+    "H1_actionable_sensitivity": 412,
+    "H2_latent_null_specificity": 1244,
+    "H3_nonactionable_abstention": 1244,
+    "H4_safe_fallback_NI": 10208,
+    "H5_actionable_recovery": 4268
+  },
+  "frozen_eval_cells_by_stratum": {
+    "LATENT_POSITIVE_ACTIONABLE": 4268,
+    "LATENT_NULL": 5104,
+    "LATENT_POSITIVE_NONACTIONABLE": 5104,
+    "LATENT_POSITIVE_TRANSITION": 412,
+    "LATENT_WEAK": 622
+  },
+  "preflight": {
+    "ok": true,
+    "endpoint_meets": {
+      "H1": true,
+      "H2": true,
+      "H3": true,
+      "H4": true,
+      "H5": true
+    },
+    "stratum_meets": {
+      "LATENT_POSITIVE_ACTIONABLE": true,
+      "LATENT_NULL": true,
+      "LATENT_POSITIVE_NONACTIONABLE": true,
+      "LATENT_POSITIVE_TRANSITION": true,
+      "LATENT_WEAK": true
+    },
+    "within_episode_cap": true,
+    "within_storage_cap": true,
+    "total_cells": 16184,
+    "total_banks": 258944,
+    "total_eval_episodes": 16572416,
+    "counterfactual_rows": 99434496,
+    "approx_storage_gib": 23.7051838464
+  },
+  "allocation": {
+    "evaluation": {
+      "LATENT_POSITIVE_ACTIONABLE": 4268,
+      "LATENT_NULL": 5104,
+      "LATENT_POSITIVE_NONACTIONABLE": 5104,
+      "LATENT_POSITIVE_TRANSITION": 412,
+      "LATENT_WEAK": 622
+    },
+    "K0_selection": {
+      "LATENT_POSITIVE_ACTIONABLE": 26,
+      "LATENT_NULL": 26,
+      "LATENT_POSITIVE_NONACTIONABLE": 26,
+      "LATENT_POSITIVE_TRANSITION": 25,
+      "LATENT_WEAK": 25
+    },
+    "policy_training": {
+      "LATENT_POSITIVE_ACTIONABLE": 52,
+      "LATENT_NULL": 51,
+      "LATENT_POSITIVE_NONACTIONABLE": 51,
+      "LATENT_POSITIVE_TRANSITION": 51,
+      "LATENT_WEAK": 51
+    },
+    "tau_and_diagnostic_calibration": {
+      "LATENT_POSITIVE_ACTIONABLE": 39,
+      "LATENT_NULL": 39,
+      "LATENT_POSITIVE_NONACTIONABLE": 38,
+      "LATENT_POSITIVE_TRANSITION": 38,
+      "LATENT_WEAK": 38
+    },
+    "probe_exploration": {
+      "LATENT_POSITIVE_ACTIONABLE": 20,
+      "LATENT_NULL": 20,
+      "LATENT_POSITIVE_NONACTIONABLE": 20,
+      "LATENT_POSITIVE_TRANSITION": 19,
+      "LATENT_WEAK": 19
+    }
+  }
+}

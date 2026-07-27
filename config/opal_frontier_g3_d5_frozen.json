@@ -1,0 +1,225 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_FROZEN_CONFIG_V1",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "run_role": "DESIGN_FROZEN_READY_TO_IMPLEMENT",
+  "confirmatory": false,
+  "scientific_evidence_eligible": false,
+  "author_signed": false,
+  "new_experiment_started": false,
+  "planning_input": {
+    "stage1_v2_freeze": "governance/D2_V4_FRONTIER_STAGE1_V2_FREEZE_MANIFEST.json",
+    "stage1_v2_freeze_sha256": "81dc99ba88c3877a684413da91aa643b9f102dc631b2e8c6aa1b5f05193b4587",
+    "use": "variance/effect-size/compute planning only; NOT evidence"
+  },
+  "truth_regime_boundaries": {
+    "g0_null_upper": 0.01,
+    "g1_positive_lower": 0.03,
+    "eta_min": 0.5,
+    "min_optimalK_class_mass": 0.1,
+    "min_classes_at_0p15": 2,
+    "min_utility_gap": 0.005,
+    "source": "facility-grounded multiples of routing cost unit (RC=0.0099); independent of any OPAL/selector result",
+    "classification": "NULL: G_M<=g0; WEAK: g0<G_M<g1; POSITIVE: G_M>=g1 AND eta>=eta_min AND K-support",
+    "OC_binding": "NULL false-positive and POSITIVE sensitivity only; WEAK descriptive"
+  },
+  "lambda_family_id": "core_lambda_grid_v1",
+  "lambda_family": [
+    {
+      "policy_id": "greedy",
+      "lambda": 0.0,
+      "gated": false
+    },
+    {
+      "policy_id": "legacy_lambda_0p25",
+      "lambda": 0.25,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p20",
+      "lambda": 0.8416212335729143,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p10",
+      "lambda": 1.2815515655446004,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p05",
+      "lambda": 1.6448536269514722,
+      "gated": true
+    },
+    {
+      "policy_id": "lambda_alpha_0p003",
+      "lambda": 2.7477813854449926,
+      "gated": true
+    }
+  ],
+  "lambda_family_invariants": {
+    "same_value_estimator": true,
+    "same_feature_set": true,
+    "same_cross_fitting": true,
+    "same_contrast_uncertainty": true,
+    "same_cost_contract": true,
+    "shared_CRN": true,
+    "shared_bootstrap": true,
+    "only_threshold_varies": true,
+    "no_best_lambda_selection": true
+  },
+  "cohort_safe_rule": {
+    "epsilon": 0.013300000000000003,
+    "epsilon_formula": "r_switch_max * delta_harm_max + C_decision + C_probe",
+    "epsilon_components": {
+      "r_switch_max": 0.2,
+      "delta_harm_max": 0.05,
+      "C_decision": 0.0033,
+      "C_probe_primary": 0.0
+    },
+    "epsilon_component_sources": {
+      "r_switch_max": "max cohort switch rate charged to the safety budget (governance convention)",
+      "delta_harm_max": "per-deviation downside tolerance = 5% of success value (facility risk appetite)",
+      "C_decision": "adaptive decision cost (frozen D2 cost contract)",
+      "C_probe": "0 in the NO_RUNTIME_PROBE primary"
+    },
+    "h_max": 0.05,
+    "h_max_meaning": "per-deviation conditional-harm cap in the lambda_safe rule",
+    "lambda_safe_selection": "selected ONLY on calibration data (training/calibration population; validation never participates): smallest lambda with LCB_{1-alpha}[V(pi_lambda)-V(K*_fixed)] >= -epsilon AND UCB_{1-alpha}(conditional per-deviation harm among switches) <= h_max; tie -> larger lambda; none -> fixed-K fallback; frozen before lock-validation",
+    "cohort_level_not_per_bank": true,
+    "no_per_bank_997_gate": true
+  },
+  "claim_targets": {
+    "rho_min": 0.25,
+    "delta_F": 0.01,
+    "null_fp_max": 0.05,
+    "positive_sensitivity_min": 0.9,
+    "alpha_fwer": 0.05,
+    "power_target": 0.8,
+    "rho_min_source": "scientific relevance: recover >= 25% of oracle headroom in POSITIVE",
+    "delta_F_source": "scientific relevance frontier separation; NOT the Stage-1 observed difference"
+  },
+  "planning_noise": {
+    "sigma_c_d2": 0.06515,
+    "inflation_factor": 1.25,
+    "sigma_plan": 0.0814375,
+    "sigma_c_source": "D2 paired-contrast residual SD (Stage-1 v2 planning input)",
+    "inflation_basis": "development-to-validation degradation + cross-fitting loss (variance x1.5625)"
+  },
+  "sample_size": {
+    "campaign_size_per_stratum": 400,
+    "candidate_grid": [
+      400,
+      800,
+      1600,
+      3200
+    ],
+    "sim_reps": 300,
+    "bootstrap_reps": 1000,
+    "n_fixtures_per_stratum": 3,
+    "selection_rule": "smallest candidate meeting every primary power target"
+  },
+  "probe": {
+    "exploration_propensity": 0.20999999999999994,
+    "exploration_cap": 0.25,
+    "probe_layer_feasible": true,
+    "exploration_cost_per_bank": 0.02939999999999999,
+    "net_evoi_rule": "value counts only on ACTION change; gross decision value - resource - latency",
+    "moe_may_be_global_only": true,
+    "probe_may_be_inactive": true,
+    "primary_isolated": "GLOBAL_MODEL + NO_RUNTIME_PROBE"
+  },
+  "secondary_factorial": {
+    "value_model": [
+      "global",
+      "global+soft_residual_experts"
+    ],
+    "information": [
+      "survey_only",
+      "cost_aware_probe"
+    ],
+    "selector": [
+      "greedy",
+      "cohort_safe"
+    ],
+    "n_policies": 8,
+    "plus": [
+      "fixed_K",
+      "oracle_K_descriptive"
+    ],
+    "soft_experts": "nested CV, one-SE selection, E=0/GLOBAL_ONLY if no stable heterogeneity"
+  },
+  "cost": {
+    "c_incremental_endpoints": [
+      2737.152,
+      2845.152
+    ],
+    "c_incremental_meaning": "partial-identification interval (fixed-K characterization common vs fixed bears nothing)",
+    "components": {
+      "fixed_K_selection_cost": "partial-identification: characterization pool common -> low endpoint",
+      "fixed_K_characterization_cost": 108.0,
+      "learned_K_training_cost": 2737.152,
+      "soft_expert_incremental_cost": "<= learned training (nested-CV addon)",
+      "probe_training_cost": "exploration_cost x calibration banks",
+      "runtime_probe_cost": 0.12,
+      "latency_cost": 0.02,
+      "deployment_inference_cost": "amortized in shared model cost"
+    }
+  },
+  "h_scenarios": [
+    250,
+    1000,
+    3000,
+    10000,
+    100000
+  ],
+  "h_reference": 1000,
+  "h_stress_only": [
+    100000
+  ],
+  "hstar_rules": {
+    "continuous_reporting": true,
+    "h_not_used_to_select_selector": true,
+    "operational_delta_le_0": "NO_FINITE_BREAK_EVEN",
+    "lcb_le_0": "H* upper CI RIGHT_CENSORED_INF",
+    "lifecycle_positive_at_H1000_impossible_if_incremental_cost_exceeds_utility_bound": true
+  },
+  "multiplicity": {
+    "primary_family": [
+      "PC1_NULL_false_positive",
+      "PC1_POSITIVE_sensitivity",
+      "PC2_safety_NULL",
+      "PC2_safety_POSITIVE",
+      "PC3_recovery",
+      "PC4_frontier_interaction",
+      "PC5_boundary_precision"
+    ],
+    "secondary_family": [
+      "full_lambda_frontier",
+      "probe_effects",
+      "MoE_effects",
+      "8_policy_factorial",
+      "WEAK_stratum",
+      "H_scenarios"
+    ],
+    "control": "max-t simultaneous / registered strong control; shared resample plan"
+  },
+  "data_strata": {
+    "layers": [
+      "DESIGN_POWER_SIMULATION",
+      "CALIBRATION_DEVELOPMENT",
+      "LOCK_VALIDATION",
+      "EXTERNAL_SHADOW_VALIDATION"
+    ],
+    "isolation": "non-overlapping seeds/campaign-IDs/banks/CRN/folds; Stage-1/D2 banks excluded from validation"
+  },
+  "development_iteration_budget": {
+    "max_iterations": 2,
+    "power_sims_separate": true,
+    "post_lock_no_tuning": "lambda/regime/margin/probe frozen after lock-validation",
+    "no_rerun_until_pass": true
+  },
+  "truth_regime_feasibility": {
+    "n_positive_candidates": 129,
+    "n_null_candidates": 12,
+    "theory_identity_ok": true
+  }
+}

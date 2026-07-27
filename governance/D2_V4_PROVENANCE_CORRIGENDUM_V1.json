@@ -1,0 +1,52 @@
+{
+  "schema": "D2_V4_PROVENANCE_CORRIGENDUM_V1",
+  "created_utc": "2026-07-22T23:55:38Z",
+  "subject": "OPAL-G3 D2-v4 development generation manifest provenance corrigendum",
+  "original_manifest": {
+    "path": "outputs/opal_g3_d2_adoption_v4_development_HREF1000/reports/generation_manifest.json",
+    "sha256": "09ac91a5e9d0f928052325081a217e9b1f091f6cbf2fd21770f8181ed2093d81",
+    "preserved_not_overwritten": true
+  },
+  "erroneous_fields": {
+    "deployment_contract_path": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V1.json",
+    "gate.phase": "non_evidentiary_smoke"
+  },
+  "corrected_fields": {
+    "deployment_contract_path": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json",
+    "gate.phase": "development"
+  },
+  "supporting_evidence": {
+    "config_path": "config/opal_g3_d2_adoption_v4_development.json",
+    "config_sha256_in_manifest": "a0836b9afff2fb9c56d82209c7a2c3741ff6ff3565766e659b66790f10b1c780",
+    "config_sha256_now": "a0836b9afff2fb9c56d82209c7a2c3741ff6ff3565766e659b66790f10b1c780",
+    "config_declares_contract_path": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json",
+    "actually_loaded_contract_path": "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json",
+    "v2_contract_canonical_internal_sha256": "4cc61b11b486734b988ba6c65a44accfbffe4feca2c8e93dd54f785c5ea219c2",
+    "v2_contract_canonical_internal_sha256_manifest_recorded": "4cc61b11b486734b988ba6c65a44accfbffe4feca2c8e93dd54f785c5ea219c2",
+    "v2_contract_file_BYTE_sha256": "ff1e044a6b049d05bd1e87859763957b846610f700f120cce3fe38566a550669",
+    "hash_distinction_note": "manifest recorded the V2 CANONICAL/internal contract_sha256 (computed over the body excluding contract_sha256); it is NOT the raw file byte hash. Both are recorded here.",
+    "deployment_amortization_population_H": 1000,
+    "deployment_amortization_source": "OPAL-G3-D2-DEPLOYMENT-AMORTIZATION-CONTRACT-v2_external_anchor_ESRF989_Diamond1312",
+    "v2_primary_reference_H": 1000,
+    "shared_cost_identity": {
+      "total_shared_training_cost": 2737.152,
+      "total_shared_characterization_cost": 108.0,
+      "shared_model_cost_per_deployment": 2.845152,
+      "identity_check": "(train+char)/H == per_deployment",
+      "identity_holds": true
+    },
+    "run_role_in_manifest": "development",
+    "phase_in_manifest": "development",
+    "model_fit_phase_in_manifest": "development"
+  },
+  "error_source": {
+    "deployment_contract_path": "generate_d2.py manifest writer hard-coded 'governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V1.json' instead of reading cfg.deployment_amortization_contract.contract_path (which is V2 for the H=1000 development run).",
+    "gate.phase": "generate_d2.py --development-prespecified branch created the gate object with phase 'non_evidentiary_smoke' instead of 'development'."
+  },
+  "corrected_phase_semantics": "This is a DEVELOPMENT_PRE_SPECIFIED (not author-signed, not confirmatory, not smoke) run at H=1000 under the V2 deployment-amortization contract.",
+  "raw_unmodified_declaration": "The 7GB development raw was NOT regenerated or modified. Only the generator manifest-writer code was patched for FUTURE runs; this corrigendum documents the correction for the existing frozen manifest.",
+  "corrective_code": {
+    "generate_d2_py_sha256": "a22eef18e48e6814b1ccbca4ce969002393230196168b4546f0fea9d7b48517a"
+  },
+  "author_signed": false
+}

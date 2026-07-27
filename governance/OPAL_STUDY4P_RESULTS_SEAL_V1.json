@@ -1,0 +1,19 @@
+{
+  "adjudication": "COMPLETE_ARCHIVAL_PREDICTIVE_ADVANTAGE_NOT_OBSERVED",
+  "adjudication_sha256": "1c1871750be1857d73788d71931a0dfff75a2d11163a0e3802d896817e553eb4",
+  "analysis_manifest_sha256": "52a10059e5d410ae3e94da21c14a972f448788dc1cdead3a9d08220f00485486",
+  "causal_policy_value_eligible": false,
+  "confirmatory_eligible": false,
+  "created_utc": "2026-07-26T02:38:28Z",
+  "evidence_role": "DESCRIPTIVE_PUBLIC_PHYSICAL_SYSTEM_CONSTRUCTIBILITY",
+  "figure_sha256": "ea050de470db49dc5c02669e983198b143c3375b54c197c6a602136545daebe5",
+  "formal_study4a_started": false,
+  "manuscript_modified": false,
+  "memo_sha256": "0e3830af46aa4f6249d36c0321a0680c2598d23b1d1d4c02c0068b6a008ee653",
+  "prefix_only_deployment_isomorphism": true,
+  "risk_control_claim_eligible": false,
+  "schema": "OPAL_STUDY4P_RESULTS_SEAL_V1",
+  "study4a": false,
+  "validation_report_sha256": "49a6d389f74d5b93fa7de10da4ff019b92690bd459794cdf501711a8e47ecaa7",
+  "validator_status": "STUDY4P_VALIDATION_PASS"
+}

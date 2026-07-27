@@ -1,0 +1,22 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D6_RUN_GATE_TEMPLATE_V1",
+  "study_id": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1",
+  "purpose": "template the author fills to run the SECRET seed ceremony; NO plaintext seed ever goes in this file",
+  "steps": [
+    "1. OUTSIDE the repository, generate two independent random secret files (calibration_seed.txt, validation_seed.txt) and compute each file's SHA-256.",
+    "2. ./run_opal_frontier_g3_d6.sh --register-run-commitments --calibration-commitment <sha256> --validation-commitment <sha256>",
+    "3. ./run_opal_frontier_g3_d6.sh --calibration --seed-file /absolute/path/outside/repo/calibration_seed.txt",
+    "4. only if calibration lock PASSES and is frozen: ./run_opal_frontier_g3_d6.sh --independent-validation --seed-file /absolute/path/outside/repo/validation_seed.txt"
+  ],
+  "calibration_commitment_sha256": "AUTHOR_PROVIDES_64_HEX",
+  "validation_commitment_sha256": "AUTHOR_PROVIDES_64_HEX_DIFFERENT_FROM_CALIBRATION",
+  "calibration_seed_file_path": "AUTHOR_PROVIDES_ABSOLUTE_PATH_OUTSIDE_REPOSITORY",
+  "validation_seed_file_path": "AUTHOR_PROVIDES_ABSOLUTE_PATH_OUTSIDE_REPOSITORY",
+  "constraints": {
+    "no_plaintext_seed_in_repository": true,
+    "seed_files_must_be_outside_repository": true,
+    "calibration_and_validation_seeds_must_differ": true,
+    "validation_runs_once_only": true,
+    "author_signed": false
+  }
+}

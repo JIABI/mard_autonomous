@@ -1,0 +1,113 @@
+{
+  "schema": "D3B_DESIGN_FREEZE_MANIFEST_V3",
+  "study_id": "OPAL_S_G3_D3B",
+  "status": "D3B_DESIGN_FREEZE_V3_H3_H4_CORRIGENDUM_ACTIVE",
+  "frozen_utc": "2026-07-23T21:42:11.061535+00:00",
+  "author_signed": false,
+  "author_approval_status": "AUTHOR_APPROVED_NOT_SIGNED",
+  "authorization": "D3B_H3_H4_IMPLEMENTATION_AND_POWER_CORRIGENDUM_V1",
+  "means": "Re-issued freeze carrying ONLY: H3 calibration eligibility made explicit, H3 tie-break made explicit, H4 allocation top-up +269/+269, the resulting cell/bank/episode/row/storage arithmetic, and the corrective runner/output pointer.",
+  "supersedes_manifest": "governance/D3B_DESIGN_FREEZE_MANIFEST_V2.json",
+  "supersedes_sha256": "9fecd09a483dde88626a6aecdbefa3c965a8695a68a3f379a7cbadab394cfb87",
+  "supersedes_chain": [
+    "governance/D3B_DESIGN_FREEZE_MANIFEST.json",
+    "governance/D3B_DESIGN_FREEZE_MANIFEST_V2.json"
+  ],
+  "h3_calibration_eligibility": {
+    "required": [
+      "calib_H1_sensitivity>=0.90",
+      "calib_H2_specificity>=0.95",
+      "calib_H3_abstention>=0.95"
+    ],
+    "safe_abstention_definition": "state != ACTIONABLE_OPPORTUNITY",
+    "hetero_thresh_cannot_make_actionable": true,
+    "tie_break": [
+      "max(H1+H2+H3)",
+      "narrowest tau_high-tau_low",
+      "smallest tau_high",
+      "largest tau_low"
+    ],
+    "threshold_grid_unchanged": "0.000..0.060 step 0.001, tau_low<tau_high",
+    "selected_from": "calibration cells only"
+  },
+  "h4_allocation_topup": {
+    "required_K0_routed_n": 10208,
+    "registered_min_routing_rate": 0.95,
+    "required_eligible_cells": 10746,
+    "top_up_total": 538,
+    "top_up_LATENT_NULL": 269,
+    "top_up_LATENT_POSITIVE_NONACTIONABLE": 269,
+    "seed_namespace": "D3B_H4_POWER_TOPUP_V1"
+  },
+  "corrected_allocation": {
+    "LATENT_POSITIVE_ACTIONABLE": 4268,
+    "LATENT_NULL": 5373,
+    "LATENT_POSITIVE_NONACTIONABLE": 5373,
+    "LATENT_POSITIVE_TRANSITION": 412,
+    "LATENT_WEAK": 622
+  },
+  "total_evaluation_cells": 16048,
+  "development_cells": 674,
+  "total_cells": 16722,
+  "banks_per_cell": 16,
+  "total_banks": 267552,
+  "episodes_per_bank": 64,
+  "total_eval_episodes": 17123328,
+  "counterfactual_paths": 6,
+  "counterfactual_rows": 102739968,
+  "approx_storage_gib": 24.49,
+  "within_episode_cap": true,
+  "within_storage_cap": true,
+  "corrective_runner": "./run_opal_s_g3_d3b.sh --h3h4-development",
+  "corrective_output": "outputs/opal_s_g3_d3b_development_corrective_h3h4_v1",
+  "corrigendum": {
+    "md": "d95898276865f5976a646172add7865459e1a8375fd52373c305da928b3bbc0e",
+    "power_json": "2702ca74f2da8f06231b622fcba5313c1b21b89f191687d1be2900c583bcc3b5",
+    "decision_record": "c65ea5b3ded9b034db9a4db9d0e907eee978b5e3d496046bc137040d2f669fc8",
+    "invalid_run_manifest": "adddd0dae3d7fa52dcd6246fd95d8fa03484c0aa635ea1a1643c7a9a9839b2ff"
+  },
+  "design_file_hashes": {
+    "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md": "b98eeb21ff1ad721ea7176f353f2c4ae823c8cae1a7af2f43c3647e136b42096",
+    "protocol/OPAL_S_G3_D3B_POWER_ANALYSIS_V1.md": "c4aa872287a372a31b4d92b7fb63a1f2356a201d3febe03c6207aad528c9f1b9",
+    "config/opal_s_g3_d3b.template.json": "e10949036ba8152682034f2ddb3179752c895cd7ebb3f4a7ef3296e165bdf9eb",
+    "design/power_opal_s_g3_d3b.py": "32ca0c2394ee742a6b066af93548a8306919d5a40678706440365b1d66d6b3da",
+    "design/opal_s_g3_d3b_power_scenarios_v1.json": "3ebd90820ef646d2140139feeb618b0cf55015f954524a87edc91ff86513ba4c",
+    "design/opal_s_g3_d3b_author_selected_design_inputs.json": "766f3dd9d87776104333c6202cb9a56b793e6c698ca3e5a6d91eced509b83929",
+    "governance/D3B_PROVENANCE_AND_SCOPE.md": "37837bfa39d0ccb7a773203946f60ff3b6c4cd9f3df1d36f567366c57a56e14c",
+    "governance/D3B_DESIGN_DECISION_RECORD.json": "ecaede3b18a750a36bd238c3c7ea3f062aae8848063d1775ef8ea05321372457",
+    "governance/D3B_DESIGN_COMPLETION_LEDGER.json": "2241aa6a2b386e6233a7f4652efa5bcd80bc6e3fcf6e466116e018bd792a1b4a",
+    "tests/test_opal_s_g3_d3b_design.py": "5a5d3ed49799216c89f817528644cb791df3e650b31a8902ac22008a56c267f1"
+  },
+  "d3_provenance_hashes": {
+    "governance/D3_CORRECTIVE_V2_PC1_CONFLICT.json": "77668f3cea69a6a70a9a03bb2e8328e681be93baa4a3aa4e2c96bfdea50536e5",
+    "governance/D3_CORRECTIVE_V1_CALIBRATION_FAILURE_MANIFEST.json": "fe6b17a46f00b41a932de6df9ebb3dd842c2aaa79ffdb9863ad7035edd138881",
+    "governance/D3_DESIGN_FREEZE_MANIFEST.json": "5e938954b0751e0693471e7a217482cfc4978f19fcaeadba6a9aec0f9950ed3a",
+    "design/opal_s_g3_d3_power_scenarios_v3.json": "3ea3746c4be2d1daa79ab86732e462ddb807b24acac17835447e77f1a72fd7c6"
+  },
+  "scientific_design_files_identical_to_v2": {
+    "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md": true,
+    "protocol/OPAL_S_G3_D3B_POWER_ANALYSIS_V1.md": true,
+    "config/opal_s_g3_d3b.template.json": true,
+    "design/power_opal_s_g3_d3b.py": true,
+    "design/opal_s_g3_d3b_power_scenarios_v1.json": true,
+    "design/opal_s_g3_d3b_author_selected_design_inputs.json": true,
+    "governance/D3B_PROVENANCE_AND_SCOPE.md": true,
+    "governance/D3B_DESIGN_DECISION_RECORD.json": true,
+    "governance/D3B_DESIGN_COMPLETION_LEDGER.json": true
+  },
+  "primary_endpoint_changes": [],
+  "scientific_threshold_changes": [],
+  "truth_strata_changes": [],
+  "cost_changes": [],
+  "value_model_changes": [],
+  "probe_changes": [],
+  "H_scenario_changes": [],
+  "active_freeze_pointer": "governance/D3B_DESIGN_FREEZE_MANIFEST_V3.json",
+  "design_test_lifecycle_update": {
+    "test": "TemplateAndProvenanceTests.test_d3b_scientific_design_artifacts_unchanged_after_implementation",
+    "change": "the point-in-time assertion 'outputs/opal_s_g3_d3b_development must not exist' is superseded by the corrective output pointer: the CORRECTIVE dir must not exist yet AND the authorized original run must be byte-preserved under its append-only manifest",
+    "scope": "corrective_runner_output_pointer (v3 allowed change)",
+    "sha256_v2": "592e12504ef625a91135b1a46da19b253d63cbc5f75a2ae591898d503e9412ee",
+    "sha256_v3": "5a5d3ed49799216c89f817528644cb791df3e650b31a8902ac22008a56c267f1"
+  }
+}

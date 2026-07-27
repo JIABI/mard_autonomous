@@ -1,0 +1,24 @@
+{
+  "bindings": {
+    "audit_code_sha256": "7e638915d70d13a9230359c04fa973863fd632d6146e837435ab68272898fe00",
+    "behavior_test_sha256": "c40aca706b2afbe496080bfa721a5352b45bc63bd1e1aa9ca8c0c92fbadf86d9",
+    "config_sha256": "f909bfad58ffaffc19f4b5f0b0bfdc14ef5777fb83ab5b11ad2abee43b59cc32",
+    "protocol_sha256": "3c4a286f6a05ff76e0e34cf1219bad35ef7d95a447cbf5cef10d1960678dc669",
+    "runner_sha256": "2ef164c976a0680890ba9c390b017dc7dae0eada7f336327dc53d7899b3e477d",
+    "source_registry_sha256": "4c8c7775260efc2f2ed1538b34f91b589c196151d502ce400763616626a18fa5"
+  },
+  "created_utc": "2026-07-27T00:15:46Z",
+  "formal_evaluation_permitted": false,
+  "next_authorized_step": "download and hash the unmodified public archive, then run the metadata-only identifier/coverage audit",
+  "outcome_access_status": "NO_CTRP_OUTCOME_VALUE_ACCESSED_FOR_MAPPING_POLICY_OR_THRESHOLD",
+  "prohibited": [
+    "CTRP outcome-value inspection for action mapping",
+    "HTE03 policy evaluation",
+    "HTE04 locked evaluation",
+    "manuscript result claim"
+  ],
+  "schema": "OPAL_HTE03_CTRP_METADATA_PROTOCOL_FREEZE_V1",
+  "source_id": "HTE03_CTRP",
+  "source_snapshot_status": "NOT_YET_PINNED",
+  "status": "FROZEN_BEFORE_CTRP_OUTCOME_VALUE_ACCESS"
+}

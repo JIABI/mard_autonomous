@@ -1,0 +1,106 @@
+{
+  "schema": "OPAL_S_G3_D3_CORRECTIVE_SAMPLE_SIZE_CONTRACT_V1",
+  "status": "CONSISTENT",
+  "consistent": true,
+  "corrective_development_permitted_by_sizing": true,
+  "frozen_inputs": {
+    "author_selected_design_inputs_sha256": "06d3b33f2bd06eadc7193bc65d3df415668d9c8669016da1510ede386e74724a",
+    "power_v3_sha256": "3ea3746c4be2d1daa79ab86732e462ddb807b24acac17835447e77f1a72fd7c6",
+    "banks_per_cell": 16,
+    "episodes_per_bank": 64,
+    "counterfactual_paths": 6,
+    "grid_cells": 81,
+    "compute_cap": {
+      "max_storage_gib": 64.0,
+      "max_eval_episodes": 20000000
+    }
+  },
+  "power_v3_minima": {
+    "per_endpoint_n": {
+      "H1": 688,
+      "H2": 938,
+      "H3": 4866,
+      "H4": 2034
+    },
+    "binding_cells": 4866,
+    "banks": 79056,
+    "total_eval_episodes": 5059584,
+    "counterfactual_rows": 30357504,
+    "fleet_replicates_needed": 61
+  },
+  "power_tool_shared_cell_envelope": {
+    "grid_cells": 81,
+    "fleet_replicates_needed": 61,
+    "cells": 4941,
+    "banks": 79056,
+    "total_eval_episodes": 5059584,
+    "counterfactual_rows": 30357504,
+    "binding_cells": 4866,
+    "matches_power_v3": true
+  },
+  "concrete_disjoint_allocation": {
+    "note": "sensitivity(POSITIVE) and specificity(NULL) cannot share held-out cells; provision disjoint cohorts",
+    "evaluation": {
+      "NULL_eval_cells": 4866,
+      "POSITIVE_eval_cells": 2034,
+      "WEAK_eval_cells_descriptive": 81,
+      "eval_cells": 6981,
+      "eval_banks": 111696,
+      "eval_episodes": 7148544,
+      "eval_counterfactual_rows": 42891264
+    },
+    "development_iterations": {
+      "K0_selection_cells": 128,
+      "policy_training_cells": 256,
+      "tau_and_diagnostic_calibration_cells": 128,
+      "probe_exploration_cells": 98,
+      "probe_exploration_pilot_banks_floor": 1555,
+      "dev_cells": 610
+    },
+    "totals": {
+      "total_cells": 7591,
+      "total_banks": 121456,
+      "total_eval_episodes": 7773184,
+      "total_counterfactual_rows": 46639104,
+      "approx_storage_gib": 11.1199
+    }
+  },
+  "endpoint_allocation": {
+    "provisioned_cells_per_endpoint": {
+      "H1": 2034,
+      "H2": 4866,
+      "H3": 4866,
+      "H4": 2034
+    },
+    "required_cells_per_endpoint": {
+      "H1": 688,
+      "H2": 938,
+      "H3": 4866,
+      "H4": 2034
+    },
+    "endpoint_meets_floor": {
+      "H1": true,
+      "H2": true,
+      "H3": true,
+      "H4": true
+    },
+    "binding_endpoint": "H3"
+  },
+  "arithmetic_relations": {
+    "banks = cells * banks_per_cell": "7591 * 16 = 121456",
+    "eval_episodes = banks * episodes_per_bank": "121456 * 64 = 7773184",
+    "counterfactual_rows = eval_episodes * paths": "7773184 * 6 = 46639104"
+  },
+  "cap_checks": {
+    "within_episode_cap": true,
+    "max_eval_episodes": 20000000,
+    "within_storage_cap": true,
+    "max_storage_gib": 64.0
+  },
+  "floor_checks": {
+    "all_endpoints_meet_power_v3": true,
+    "total_banks_ge_power_v3": true,
+    "total_episodes_ge_power_v3": true,
+    "total_cf_ge_power_v3": true
+  }
+}

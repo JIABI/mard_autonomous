@@ -1,0 +1,67 @@
+{
+  "schema": "OPAL_S2_D4_OBSERVATION_VALUE_CONTRACT_V1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "status": "FROZEN_BY_AUTHOR_DIRECTION_2026_07_24",
+  "scientific_role": "design_contract_not_experimental_evidence",
+  "campaign": {
+    "N": 16,
+    "latent_levels": [0, 1, 2],
+    "observed_levels": [0, 1, 2],
+    "sampling": "without_replacement",
+    "deployment_population": "remaining_complement_D_q"
+  },
+  "observation_channel": {
+    "treatment": "known_by_simulator_design",
+    "formula": "P(S=s|kstar=k,p)=p*I(s=k)+(1-p)/3",
+    "registered_p_values": [0.7, 0.8, 0.92],
+    "unknown_plugin_estimation_prohibited": true,
+    "external_validation_rule": "estimate Theta on an independent calibration population and propagate a simultaneous confidence set; the known-simulator-channel claim does not transfer",
+    "source": "src/opal/d3b_environment.py::_survey_likelihood",
+    "source_sha256": "457f91daf6feca29867512e6bc1573f3f298a6707b418b07d99cde6f9947b2af"
+  },
+  "primary_value": {
+    "treatment": "known_by_simulator_design",
+    "success_value": 1.0,
+    "base_success_probability": 0.5,
+    "matched_capacity_step": 0.2,
+    "K_levels": [0, 1, 2],
+    "c_reserve_per_unit": 0.02,
+    "c_setup_if_K_positive": 0.01,
+    "c_decision": 0.005,
+    "success_probability": "min(1,0.5+0.2*min(K,kstar))",
+    "utility": "success_value*success_probability-operational_action_cost",
+    "utility_table_rows_K_columns_kstar": {
+      "K0": [0.495, 0.495, 0.495],
+      "K1": [0.465, 0.665, 0.665],
+      "K2": [0.445, 0.645, 0.845]
+    },
+    "source": "src/opal/d3_cost.py",
+    "source_sha256": "4662501794f17c69cc4d161b13c8b20101429d25663e7bab80efc6ccc9de27a8",
+    "learned_value_nuisance_in_primary": false,
+    "alpha_for_learned_value_nuisance": 0.0
+  },
+  "primary_information_set": {
+    "allowed": [
+      "frozen campaign identifiers",
+      "registered observation-channel context p",
+      "pilot membership selected by frozen hash randomisation",
+      "observed categorical pilot signals through current look q",
+      "registered action and campaign cost contracts"
+    ],
+    "forbidden": [
+      "latent kstar",
+      "unobserved campaign composition M",
+      "unobserved pilot composition H",
+      "deployment-complement truth",
+      "oracle action",
+      "future-look observations",
+      "evaluation outcomes"
+    ]
+  },
+  "primary_scope": {
+    "simulation_claim_only": true,
+    "probe_layer_active": false,
+    "reason_probe_inactive": "the exact primary channel study isolates sequential pilot information; adding a learned probe channel would require a new nuisance contract and multiplicity allocation",
+    "code_may_not_silently_change_channel_or_value_table": true
+  }
+}

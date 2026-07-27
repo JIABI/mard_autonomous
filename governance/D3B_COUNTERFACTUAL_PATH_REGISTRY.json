@@ -1,0 +1,28 @@
+{
+  "schema": "D3B_COUNTERFACTUAL_PATH_REGISTRY_V1",
+  "study_id": "OPAL_S_G3_D3B",
+  "authorization": "author-approved implementation registry realising the six frozen counterfactual paths already counted in the D3B power/storage budget (eval_paths=6); adds NO new primary endpoint",
+  "paths": [
+    {"id": "ARM_K0_DIRECT", "components_used": ["K0"], "components_disabled": ["diagnostic", "Safe-K", "probe"],
+     "cost_items": ["reservation", "setup", "decision"], "information_set": "none", "learned": false,
+     "oracle_only_comparator": false, "role": "primary_baseline (V(K0) in H4/H5 denominators)"},
+    {"id": "ARM_D3B_STAGED_FULL", "components_used": ["diagnostic", "Safe-K", "probe", "K0_fallback"],
+     "components_disabled": [], "cost_items": ["pilot", "diagnostic", "reservation", "setup", "decision", "probe_resource", "latency"],
+     "information_set": "observable survey + known context + pilot summary (+ probe belief when bought)",
+     "learned": true, "oracle_only_comparator": false, "role": "primary policy pi_D3B (V(pi_D3B))"},
+    {"id": "ARM_SAFE_K_NO_DIAGNOSTIC", "components_used": ["Safe-K"], "components_disabled": ["diagnostic", "probe"],
+     "cost_items": ["reservation", "setup", "decision"], "information_set": "observable survey + known context",
+     "learned": true, "oracle_only_comparator": false, "role": "F2 mechanistic ablation (diagnostic value)"},
+    {"id": "ARM_DIAGNOSTIC_K0_ONLY", "components_used": ["diagnostic", "K0"], "components_disabled": ["Safe-K", "probe"],
+     "cost_items": ["pilot", "diagnostic", "reservation", "setup", "decision"], "information_set": "observable (diagnostic) but action fixed to K0",
+     "learned": true, "oracle_only_comparator": false, "role": "F2 mechanistic (diagnostic cost without deviation)"},
+    {"id": "ARM_D3B_NO_PROBE", "components_used": ["diagnostic", "Safe-K", "K0_fallback"], "components_disabled": ["probe"],
+     "cost_items": ["pilot", "diagnostic", "reservation", "setup", "decision"], "information_set": "observable survey + known context",
+     "learned": true, "oracle_only_comparator": false, "role": "F2 mechanistic ablation (probe/Omega value)"},
+    {"id": "ARM_ORACLE", "components_used": ["oracle_action"], "components_disabled": ["diagnostic", "Safe-K", "probe"],
+     "cost_items": ["reservation", "setup", "decision"], "information_set": "full latent (truth only)", "learned": false,
+     "oracle_only_comparator": true, "role": "V(pi_oracle) in H5 recovery denominator (comparator, never deployed)"}
+  ],
+  "counts_match_power_budget": {"eval_paths": 6, "counterfactual_rows_multiplier": 6},
+  "not_a_new_primary_endpoint": true
+}

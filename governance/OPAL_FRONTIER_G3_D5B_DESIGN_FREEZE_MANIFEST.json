@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-07-25T01:46:39Z",
+  "design_code_sha256": {
+    "compute_d5b_power.py": "44b75a235eed753f8f40731d7af7f3eed5099046631abdb51245b18d6fbffe32",
+    "d5b_common.py": "fb44e301c47c22bf2675f4a6a7b92a18eb050ac9815fa69ca268f0ff5b7f227c",
+    "enumerate_unused_fixture_pool.py": "61744c50e3a66909356fbd6d0d9f7b3d2e943eb73d41d98a04287fb16ae289cf",
+    "freeze_d5b_design.py": "2ba7113e707fc610f9349f309afb34190143b4e24272afcdf45f285ae331473b",
+    "validate_d5b_design.py": "a2d82eb92519710260f9b43a2788c11e311d7205274bb6add38b5f08a86fccf6"
+  },
+  "design_result_sha256": "33f4103710bf6e8c3865109507fb81a3bc9332f6d54c3e63d41f576b69c12624",
+  "design_status": "OPAL_FRONTIER_G3_D5B_DESIGN_NOT_FEASIBLE",
+  "design_validation_sha256": "7c089545a05bcadcd2a339f0613c9508caedf509ec76c444cb096534850d40be",
+  "design_validation_status": "D5B_DESIGN_VALIDATION_PASS",
+  "model_freeze_sha256": "dbc1e431a942187b7f1a60627ceeebfabcb8652b640245eb4019a4a0bb0bb8bf",
+  "model_freeze_status": "D5B_MODEL_FREEZE_PASS",
+  "preregistration_sha256": "f0238155f132e8b7d1c2fe13eed0a876aa1776647dca058bc7d1f30fabedcd5d",
+  "report_sha256": {
+    "01_unused_fixture_pool.csv": "d727731eda919ab7561372b23a27fa6179d43967291025697832ad738be626fd",
+    "02_inference_candidate_registry.csv": "8fc34c47b7f4ec851134119c1c2b6b78e1430f48b44e903e1e43853e4263e808",
+    "03_inference_coverage_oc.csv": "d4e9aa52d5c22f4e430132fca8a9ba8ae0803cb92640ba272f31651646f607fd",
+    "04_candidate_design_grid.csv": "6d8a910301ca526ecbfaf1188e19074a567a078d35cee221eaff1fe51296dffd",
+    "05_power_by_candidate.csv": "4eeb839c6d40b3659ce60c26ef35de84cf22fb4bea059d663ca30bc96a697243",
+    "06_pc1_joint_power.csv": "4eeb839c6d40b3659ce60c26ef35de84cf22fb4bea059d663ca30bc96a697243",
+    "07_value_family_power.csv": "d92b61a7effc8eb45af3c1b2ae6f6ca5e5879290cc5867753948c561d0ebc06d",
+    "08_pc5_power.csv": "ff093e3f8beea1cf0efa6752431d479042aff14264d04a5cd8f5280782d99651",
+    "09_compute_budget.csv": "b0ecabb11780f0cf8091ee793fcc1ff29598e3eaf115d7e36fbddfecceeb9f8c",
+    "10_selected_design.csv": "b90e8734beec256ddbdd4d414300e403cee5d95e3356f9d31f0759c12b9092b8",
+    "11_alpha_registry.csv": "a58ac100aec492a4fdc80ab50cf203ac630066a0521833c57ce764aca61c7743",
+    "12_fixture_reservation.csv": "8525ea90c4fda4ad777ae8e5cae5c3d11a05e306c19febe1ce870b663ad1a059",
+    "13_design_integrity_checks.csv": "d1263fda1b2d1a8c236694facad257343ae8b788ab13feee91334e792bec0341"
+  },
+  "schema": "OPAL_FRONTIER_G3_D5B_DESIGN_FREEZE_MANIFEST",
+  "template_config_sha256": "e3382f6418212fbe8e806d757ca47f8283433a1812302d5c7313addd6f44c908",
+  "unused_pool_sha256": "a31a04e9e8c699b41e4e851a2429371c48628235132062b5c5636e305d7755fc"
+}

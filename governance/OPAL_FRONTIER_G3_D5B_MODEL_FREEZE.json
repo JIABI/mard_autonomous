@@ -1,0 +1,53 @@
+{
+  "calibration_data_source": "outputs/opal_frontier_g3_d5_development_v3/raw/value_model_training_ledger.csv",
+  "calibration_ledger_sha256": "79f1c6b34aaf438492dec3998c61890fb2bb42ef1f20a4eb0dadf6638d16158d",
+  "created_utc": "2026-07-25T01:33:28Z",
+  "d5_generator_sha256": "89d69b9b76558d2589c65b09a9b598cdf4de4b50238f684ef53564124ae5db42",
+  "decision_exact_match_required": true,
+  "global_fixed_K": 1,
+  "global_model_gmap_sha256": "6374d8b321ab13c8f4453c292f6cb341d33e274b90a4156930d78d7fd1bf865e",
+  "lambda_frontier": [
+    [
+      0.0,
+      false
+    ],
+    [
+      0.25,
+      true
+    ],
+    [
+      0.8416212335729143,
+      true
+    ],
+    [
+      1.2815515655446004,
+      true
+    ],
+    [
+      1.6448536269514722,
+      true
+    ],
+    [
+      2.7477813854449926,
+      true
+    ]
+  ],
+  "lambda_safe": [
+    0.8416212335729143,
+    true
+  ],
+  "parity": {
+    "decision_exact_match": true,
+    "decision_mismatches": 0,
+    "decisions_checked": 4800,
+    "parity_pass": true,
+    "prediction_source": "value_model_training_ledger (exact)"
+  },
+  "policy_bundle_sha256": "0ba99ff449c99b5fecf47288ca3a10c793b27bf4419046a152eeafebc1a1fbc3",
+  "prediction_tolerance": 1e-09,
+  "schema": "OPAL_FRONTIER_G3_D5B_MODEL_FREEZE",
+  "status": "D5B_MODEL_FREEZE_PASS",
+  "tau": 0.004514,
+  "tau_percentile": 0.99,
+  "validation_outcomes_used_for_fit": false
+}

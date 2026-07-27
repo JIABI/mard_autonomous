@@ -1,0 +1,84 @@
+{
+  "schema": "OPAL_S_G3_D3B_FINAL_READINESS_V1",
+  "written_utc": "2026-07-23T20:59:52.593434+00:00",
+  "author_signed": false,
+  "development_permitted": true,
+  "run_command": "./run_opal_s_g3_d3b.sh --development",
+  "resume_command": "./run_opal_s_g3_d3b.sh --development --resume",
+  "new_output_directory": "outputs/opal_s_g3_d3b_development",
+  "active_design_freeze": "governance/D3B_DESIGN_FREEZE_MANIFEST_V2.json",
+  "design_freeze_sha256": "9fecd09a483dde88626a6aecdbefa3c965a8695a68a3f379a7cbadab394cfb87",
+  "design_freeze_v1_superseded_sha256": "26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225",
+  "supersession": {
+    "authorization": "D3B_DESIGN_FREEZE_TEST_HYGIENE_SUPERSESSION_V1",
+    "addendum_sha256": "8643ea7275e4002a601672e67d7630f4ed6e1fd1dc968b95ceb09451a326c563",
+    "archived_v1_design_test_sha256": "68f119ac2f11d0cf27aecf9d79229c8e90d6b09a5511aa65202e1d34e375531d",
+    "active_design_test_sha256": "592e12504ef625a91135b1a46da19b253d63cbc5f75a2ae591898d503e9412ee",
+    "v1_v2_scientific_diff_sha256": "cfca7ab80a0b60f834aa8a7b52abbd2f2f219eebb88097105b46cefacf47c18d",
+    "scientific_parameter_changes": []
+  },
+  "sample_size_contract_sha256": "2a1246c347d84708d0b2ae2e90fffe801b2938184b93eb056c0d1a276aabe557",
+  "test_evidence_sha256": "8068438be2fb9453625eaeb6a82d4b21d736d4ba228c91f3d40c1fbffe833673",
+  "runner_sha256": "d369d8c8276180e836fdfb3eca14fc660b20fcd7c350bff77905de47d5fb0335",
+  "validator_sha256": "666c35a32f7d0ac3aa3695c9b3a7ef1f2afbcb8f4a8be7a0543ac18d06ef561f",
+  "frozen_reference_hashes": {
+    "design_freeze": "9fecd09a483dde88626a6aecdbefa3c965a8695a68a3f379a7cbadab394cfb87",
+    "design_freeze_v1_superseded": "26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225",
+    "supersession_addendum": "8643ea7275e4002a601672e67d7630f4ed6e1fd1dc968b95ceb09451a326c563",
+    "archived_v1_design_test": "68f119ac2f11d0cf27aecf9d79229c8e90d6b09a5511aa65202e1d34e375531d",
+    "freeze_v1_v2_diff": "cfca7ab80a0b60f834aa8a7b52abbd2f2f219eebb88097105b46cefacf47c18d",
+    "preregistration": "b98eeb21ff1ad721ea7176f353f2c4ae823c8cae1a7af2f43c3647e136b42096",
+    "power_report": "3ebd90820ef646d2140139feeb618b0cf55015f954524a87edc91ff86513ba4c",
+    "template": "e10949036ba8152682034f2ddb3179752c895cd7ebb3f4a7ef3296e165bdf9eb",
+    "counterfactual_registry": "cc75afe57ba1c9326b9133241f1bc738009c882ae99aa6bf15fa6427565f774e"
+  },
+  "implementation_code_hashes": {
+    "src/opal/d3b_environment.py": "457f91daf6feca29867512e6bc1573f3f298a6707b418b07d99cde6f9947b2af",
+    "src/opal/d3b_features.py": "bf4eb97b1114c6a96c2a0ee8368666c7e56a98e56c1f5a79ee429975318d9f22",
+    "src/opal/d3b_folds.py": "a73dbc7a89417b55b849f39b26d949204589f1c1d13dd8e17c4b6e3388d53319",
+    "src/opal/d3b_crn.py": "0d2db969ae6d581d8b9344cd34c4f74a65b6568fc20d9842062ce8123ecb5599",
+    "src/opal/d3b_policy.py": "f004dd482f7921b800fa883dc7e79e9c2957f692b0deaf513552811cecda5a17",
+    "src/opal/d3b_diagnostic.py": "91084f93dd518005ac6ab35d31799c59db5d054b2125a43eebdc5b3cf966a92f",
+    "src/opal/d3b_safe_k.py": "7f0ea58e1156bb2bdf91f6c471de43787f8f75ebd388867299a7dab14be74974",
+    "src/opal/d3b_safe_probe.py": "3f50257f3611a3ecb4e71c3a65955e0ba9c652e6aa183cf7b511f942fd179cef",
+    "src/opal/d3b_cost.py": "1762ec96b1c56303d6b24d2e109aa12753d68df36be1407991bb433c6644d31f",
+    "src/opal/d3b_inference.py": "bcc60efd035ba1705e5dbc07a1315efd847906109a1c631ce993d8284248ae71",
+    "src/opal/d3b_sample_size.py": "ae9cf686464d530ba66036c53ba993bdc0e8bbc27a400a8619f8ef07832c0207",
+    "src/opal/d3b_state.py": "515779c182ea9ca40a217372ca6fbf9ce543f954e69ec3b0258db17dcca0dab8",
+    "src/opal/generate_d3b.py": "380ad90a2798b74427c5cc15294f14288abda680e3d3b18e7c1ba91b29f2d0e9",
+    "src/opal/reduce_d3b.py": "6bb28f835d239476301041672d17528c05da2544f141523e351b1f3a16d46c49",
+    "src/opal/validate_d3b.py": "666c35a32f7d0ac3aa3695c9b3a7ef1f2afbcb8f4a8be7a0543ac18d06ef561f",
+    "src/opal/d3b_gate.py": "3b30670dfdf5dabff5f3e2a40a52d6ea3e5f4bea6ef0099be8a677de2adb2477",
+    "run_opal_s_g3_d3b.sh": "d369d8c8276180e836fdfb3eca14fc660b20fcd7c350bff77905de47d5fb0335",
+    "tests/test_opal_s_g3_d3b.py": "9291ed877bcb71f44ba9b8c51777248a1821d6e9aedea4f6d0e3bc429110661e",
+    "config/opal_s_g3_d3b_development.json": "1310f56b919ecb7d8795cb5f203ae78a7c8699d91f2694d01272d39cdd9beae4",
+    "config/opal_s_g3_d3b_smoke.json": "50f8c8d8df2757e7003ff388a96af2928573263513d28b262ebacda90fd911ef"
+  },
+  "protected_history_hashes": {
+    "d2_freeze": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+    "d3_design_freeze": "5e938954b0751e0693471e7a217482cfc4978f19fcaeadba6a9aec0f9950ed3a",
+    "invalid_run_manifest": "00f2fe1b437958703f24d0f9d58a95ede6d3020c39a99263eec3213d920dcb43",
+    "v1_calibration_failure": "fe6b17a46f00b41a932de6df9ebb3dd842c2aaa79ffdb9863ad7035edd138881"
+  },
+  "sample_size_preflight": {
+    "ok": true,
+    "endpoint_meets": {
+      "H1": true,
+      "H2": true,
+      "H3": true,
+      "H4": true,
+      "H5": true
+    },
+    "total_eval_episodes": 16572416,
+    "approx_storage_gib": 23.7051838464,
+    "within_episode_cap": true,
+    "within_storage_cap": true
+  },
+  "smoke_validation": {
+    "status": "PASS",
+    "n_checks": 46,
+    "n_failed": 0
+  },
+  "disk_free_gib": 48.5,
+  "storage_forecast_gib": 23.71
+}

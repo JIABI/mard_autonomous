@@ -1,0 +1,29 @@
+{
+  "schema": "OPAL_HTE_EXACT_CONFIG_V1",
+  "protocol_status": "NON_EVIDENTIARY_SMOKE_ONLY",
+  "run_role": "NON_EVIDENTIARY_SYNTHETIC_HTE_SMOKE",
+  "external_evaluation_authorized": false,
+  "synthetic_fixture": true,
+  "registered_actions": ["K0", "K1", "K2"],
+  "outcome_orientation": "higher_is_better",
+  "outcome_bounds": [0.0, 1.0],
+  "truth_strata": {
+    "g0": 0.02,
+    "g1": 0.10,
+    "ambiguous_is_descriptive_only": true
+  },
+  "costs": {
+    "information_cost_per_unit": 0.005,
+    "action_cost_source": "SYNTHETIC_MECHANICS_ONLY"
+  },
+  "policy": {
+    "policy_id": "HTE_SAFE_VALUE_SMOKE",
+    "ridge_alpha": 0.01,
+    "tau_grid": [0.0, 0.02, 0.05, 0.10, 0.20],
+    "null_false_activation_target": 0.10,
+    "risk_alpha": 0.10,
+    "same_score_different_thresholds_only": true,
+    "fallback_action_when_no_threshold_eligible": "DEVELOPMENT_SELECTED_FIXED_ACTION"
+  }
+}
+

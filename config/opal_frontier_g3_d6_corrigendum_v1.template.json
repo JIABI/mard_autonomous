@@ -1,0 +1,39 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1_CONFIG_TEMPLATE",
+  "study_id": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1",
+  "supersedes": "OPAL_FRONTIER_G3_D6 (readiness revoked: OPAL_FRONTIER_G3_D6_DESIGN_READINESS_REVOCATION_V1)",
+  "status": "TEMPLATE_NOT_RUNNABLE",
+  "experiment_run_permitted": false,
+  "method": "NEYMAN_PEARSON_CONFORMAL_RISK_CONTROL_FIXTURE_LEVEL",
+  "population": "CONTINUOUS_MECHANISM_POPULATION_V1",
+  "primary_unit": "distinct_continuous_fixture_with_one_fresh_campaign",
+  "m_primary": 1,
+  "banks_per_campaign": 200,
+  "n_pos_cal": 0,
+  "binding_claim": "PC1_D6_NULL_RISK_CONTROL: exact-CP UCB(NULL FPR, alpha=0.005) <= 0.05",
+  "sensitivity_role": "ESTIMATION_ONLY",
+  "fpr_target": 0.05,
+  "risk_alpha": 0.005,
+  "alpha_MC": 0.01,
+  "assurance_target_cp_lcb": 0.80,
+  "point_success_target": 0.90,
+  "sensitivity_ci_halfwidth_target": 0.05,
+  "fallback_rate_target": 0.10,
+  "epsilon": 0.0133,
+  "threshold_calibration": {
+    "class": "TUNING_SCORE_ORDER_STATISTIC_CLASS",
+    "frozen_before_calibration": true,
+    "tuning": "lowest tau with tuning FPR CP-UCB(0.005) <= 0.05",
+    "risk_lock": "independent NULL lock set; ABSTAIN/ALWAYS_FIXED_K if CP-UCB(0.005) > 0.05",
+    "validation": "independent NULL set; binding claim = CP-UCB(0.005) <= 0.05; tau never adjusted on validation"
+  },
+  "partitions": "tuning | risk_lock | null_validation | positive_validation are DISJOINT, sampled WITHOUT replacement",
+  "selected_design": "POPULATED_AT_FREEZE_FROM_D6_DESIGN_CORRIGENDUM_V1_RESULT.selected_design",
+  "seed_namespaces": {
+    "D6C_DESIGN_POWER_SIMULATION": "readable (design only)",
+    "D6C_CALIBRATION": "future calibration runner",
+    "D6C_INDEPENDENT_VALIDATION": "secret + commitment supplied at the future run gate; NOT in source"
+  },
+  "author_signed": false,
+  "confirmatory": false
+}

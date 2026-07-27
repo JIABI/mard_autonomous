@@ -1,0 +1,20 @@
+{
+  "extends": "opal_s2_d4_design_v1.json",
+  "runtime": {
+    "config_id": "opal_s2_d4_development_v2",
+    "run_role": "DEVELOPMENT_ITERATION_2_NOT_CONFIRMATORY",
+    "smoke": false,
+    "development_iteration": 2,
+    "master_seed": 24072412,
+    "episodes_per_bank": 64,
+    "campaigns_by_fixture": {
+      "F_NULL": 80,
+      "F_WEAK": 80,
+      "F_NONACTIONABLE": 80,
+      "F_TRANSITION": 80,
+      "F_ACTIONABLE": 80
+    },
+    "bootstrap_reps": 2000,
+    "scientific_claims_evaluated": false
+  }
+}

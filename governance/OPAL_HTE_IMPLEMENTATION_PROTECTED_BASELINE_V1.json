@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-07-26T15:49:13Z",
+  "protected": {
+    "d6_independent_validation": {
+      "n_files": 41,
+      "tree_sha256": "cfd042308bcdbd22f50eff91010258142054fb6dfd2a14a31a499e1d466c61da"
+    },
+    "d6_validation_seal": {
+      "n_files": 1,
+      "tree_sha256": "b27eeec6cd4c0d7b6eb6ccb7788e3b82526aa2d627a7caccc79290a1d4a886e8"
+    },
+    "study4p_results": {
+      "n_files": 33,
+      "tree_sha256": "6dcd813b2a25811c0ab7af6f668eba09c7c8973e4ace0fb91413a07c11148ab8"
+    },
+    "study4p_results_seal": {
+      "n_files": 1,
+      "tree_sha256": "928efae2b0aeb476d4cd7ed1f7a2ce22e67529aceb41ac9022ac39bceb9ffba7"
+    }
+  },
+  "schema": "OPAL_HTE_IMPLEMENTATION_PROTECTED_BASELINE_V1"
+}

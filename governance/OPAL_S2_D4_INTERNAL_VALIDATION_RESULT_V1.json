@@ -1,0 +1,78 @@
+{
+  "schema": "OPAL_S2_D4_INTERNAL_VALIDATION_RESULT_V1",
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN",
+  "created_date": "2026-07-24",
+  "status": "INTERNAL_VALIDATION_COMPLETE_NO_FEASIBLE_OR_ADOPTABLE_Q",
+  "scientific_role": "EVIDENTIARY_INTERNAL_VALIDATION_NOT_CONFIRMATORY",
+  "output": "outputs/opal_s2_d4_internal_validation",
+  "validation": {
+    "status": "PASS",
+    "checks_passed": 26,
+    "checks_failed": 0,
+    "validated_tree_sha256": "eaf45059d21bad63004a12dc17191df12d69681a29dfee16191e1fe4d19317bd",
+    "campaigns": 7442,
+    "q_decisions": 52094,
+    "potential_outcome_rows": 22861824
+  },
+  "primary_results": {
+    "P1_exact_finite_sample_validity": "SUPPORT",
+    "minimum_empirical_pair_coverage": 0.9982121573301549,
+    "P2_Q_OC": "FAIL_EMPTY",
+    "Q_OC": [],
+    "H1_actionable_sensitivity_by_q": {
+      "2": "0/3001",
+      "4": "0/2979",
+      "6": "0/3333",
+      "8": "0/3397",
+      "10": "0/3514",
+      "12": "0/3607",
+      "14": "0/3664"
+    },
+    "H2_null_safe_specificity": "SUPPORT_ALL_Q",
+    "H3_nonactionable_safe_abstention": "SUPPORT_ALL_Q",
+    "P3_Q_net": "FAIL_EMPTY",
+    "Q_net": [],
+    "P3_Q_adopt": "FAIL_EMPTY",
+    "Q_adopt": [],
+    "P4_sequential_safety": "SUPPORT_PASS_NO_ACTIVE_HARM",
+    "active_campaigns": 0,
+    "P5_information_recovery": "SECONDARY_NOT_IN_PRIMARY_PASS_GATE"
+  },
+  "net_boundary": [
+    {"q": 2, "delta_campaign": -0.06875},
+    {"q": 4, "delta_campaign": -0.13125},
+    {"q": 6, "delta_campaign": -0.19375},
+    {"q": 8, "delta_campaign": -0.25625},
+    {"q": 10, "delta_campaign": -0.31875},
+    {"q": 12, "delta_campaign": -0.38125},
+    {"q": 14, "delta_campaign": -0.44375}
+  ],
+  "interpretation_boundary": {
+    "registered_rule": "no q in {2,4,6,8,10,12,14} simultaneously establishes actionable opportunity and positive net campaign value under the exact deployment-complement contract",
+    "safety_result": "the procedure abstains to K0 without active-policy harm",
+    "not_claimed": [
+      "all possible pilot methods are impossible",
+      "a different observation channel or cost contract would have the same boundary",
+      "external facility prevalence or empirical facility cost validity",
+      "confirmatory superiority"
+    ],
+    "post_hoc_q_threshold_cost_or_alpha_changes_prohibited": true
+  },
+  "governance": {
+    "confirmatory_superiority_run_permitted": false,
+    "reason": "Q_OC, Q_net and Q_adopt are empty in the registered internal validation; a superiority rerun would not be scientifically justified",
+    "corrective_rerun_permitted": false,
+    "next_scientific_action": "report the finite-campaign feasibility boundary and, only as a separately preregistered future study, investigate a different information or cost regime"
+  },
+  "bound_hashes": {
+    "design_freeze_manifest": "8ec534389a770903c13da5b6f3830e20200e805e34ac826eeb1f61fc209b427b",
+    "implementation_freeze_manifest": "270192fcad45e343317b68cbc50cfe3df3d9cfc4487f7b29e0358ef17d2f3af7",
+    "development_lock": "69e8e3e3d96a9949b7dc7c69c9f482beebc1c1fa57dca59b1174207b74927a4a",
+    "internal_validation_config": "0096a3d1c11cd06d657a961d836d5cd37966fcc413aab3a4839c42075b97bc33",
+    "generation_manifest": "d18c348de3c761f7f6f80a2d4b4db47c8cf727d880f060c4992267549d905e9d",
+    "reduction_manifest": "c66e9fa77678098b5646a31b465defd056764b6f1fd67b39a3459f852adf776c",
+    "validation_report": "27818c29f152b758f1b86f100a2a58bb6865de6188650d938f60765e72b5a8b4",
+    "primary_objectives_csv": "947fbc56194eab7f4b6192a97a2fbf256436a8e2664507256e4cf1a1b014dbe7",
+    "q_feasibility_csv": "6918d82cf942d27470c14b1f0793fd82341be144dd5d833512958e46be24aabc"
+  }
+}

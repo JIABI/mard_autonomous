@@ -1,0 +1,99 @@
+{
+  "study_id": "OPAL_S_G3_D3B",
+  "design_freeze_manifest": "governance/D3B_DESIGN_FREEZE_MANIFEST_V3.json",
+  "design_freeze_sha256": "9fecd09a483dde88626a6aecdbefa3c965a8695a68a3f379a7cbadab394cfb87",
+  "power_report": "design/opal_s_g3_d3b_power_scenarios_v1.json",
+  "value": {
+    "success_value": 1.0,
+    "c_reserve": 0.02,
+    "c_setup": 0.01,
+    "c_decision": 0.005,
+    "c_probe": 0.12,
+    "c_latency": 0.02,
+    "K_levels": [
+      0,
+      1,
+      2
+    ]
+  },
+  "cost": {
+    "shared_training_cost": 2845.152,
+    "pilot_cost_per_bank": 0.5,
+    "diagnostic_cost_per_cell": 0.1,
+    "H_scenarios": [
+      250,
+      1000,
+      3000,
+      10000,
+      100000
+    ],
+    "H_reference": 1000
+  },
+  "environment": {
+    "g0": 0.005,
+    "g1": 0.02
+  },
+  "safe_k": {
+    "tau_grid": [
+      0.0,
+      0.0025,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "epsilon_max": 0.005,
+    "r_max": 0.2,
+    "alpha": 0.05
+  },
+  "safe_probe": {
+    "p_min": 0.1,
+    "min_action_change": 0.1,
+    "min_net_gain": 0.01,
+    "propensity_floor": 0.2,
+    "probe_count_cap": 343
+  },
+  "diagnostic": {
+    "S_min": 0.9,
+    "Sp_min": 0.95,
+    "abstention_min": 0.95,
+    "alpha": 0.05
+  },
+  "rho": {
+    "rho_min": 0.5
+  },
+  "inference": {
+    "bootstrap_replicates": 2000,
+    "smoke_bootstrap_replicates": 500,
+    "familywise_alpha": 0.05
+  },
+  "banks_per_cell": 16,
+  "episodes": 64,
+  "eval_paths": 6,
+  "cv_folds": 4,
+  "exploration_probability": 0.5,
+  "pilot_fraction": 0.25,
+  "storage_gib_per_counterfactual_row": 2.384e-07,
+  "run_role": "DEVELOPMENT_NOT_CONFIRMATORY",
+  "implementation_version": "d3b_v1",
+  "shard_size": 128,
+  "evaluation_cells_by_stratum": {
+    "LATENT_POSITIVE_ACTIONABLE": 4268,
+    "LATENT_NULL": 5373,
+    "LATENT_POSITIVE_NONACTIONABLE": 5373,
+    "LATENT_POSITIVE_TRANSITION": 412,
+    "LATENT_WEAK": 622
+  },
+  "development_cells": {
+    "K0_selection": 128,
+    "policy_training": 256,
+    "tau_and_diagnostic_calibration": 192,
+    "probe_exploration": 98
+  },
+  "implementation_governance_version": "h3h4_corrigendum_v1",
+  "h3h4_corrigendum": "protocol/OPAL_S_G3_D3B_H3_H4_CORRIGENDUM_V1.md",
+  "topup_seed_namespace": "D3B_H4_POWER_TOPUP_V1",
+  "baseline_evaluation_cells_by_stratum": {
+    "LATENT_NULL": 5104,
+    "LATENT_POSITIVE_NONACTIONABLE": 5104
+  }
+}

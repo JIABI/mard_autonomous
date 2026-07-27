@@ -1,0 +1,113 @@
+{
+  "schema": "OPAL_STUDY4P_PUBLIC_PHYSICAL_CONSTRUCTIBILITY_CONFIG_V1",
+  "study": "OPAL Study 4P: Descriptive public physical-system constructibility evaluation",
+  "evidence_role": "DESCRIPTIVE_PUBLIC_PHYSICAL_SYSTEM_CONSTRUCTIBILITY",
+  "study4a": false,
+  "formal_study4a_started": false,
+  "causal_policy_value_eligible": false,
+  "risk_control_claim_eligible": false,
+  "confirmatory_eligible": false,
+  "repository_pins": {
+    "dataset_commit": "6da4e646cf62bc902f87911c866298a8c98ad2eb",
+    "package_commit": "9fb5d82e391bb91a89a64f2e1c9b6ae8e7aed6d6"
+  },
+  "authoritative_inputs": {
+    "task_registry_v2": "external_data/ds03/derived/c4_c6_audit_v1/OPAL_CAUSAL_CHAMBERS_TASK_REGISTRY_V2.csv",
+    "session_manifest_v1": "external_data/ds03/derived/c4_c6_audit_v1/OPAL_CAUSAL_CHAMBERS_SESSION_MANIFEST_V1.csv",
+    "audit_decision": "governance/OPAL_DS03_C4_C6_AUDIT_AND_STUDY4A_DECISION_V1.json",
+    "extracted_root": "external_data/ds03/raw/extracted"
+  },
+  "eligibility_selection": {
+    "expected_scalar_datasets": 13,
+    "criteria": {
+      "image_dataset": false,
+      "archive_md5_verified": "PASS",
+      "c1_ordered": "PASS",
+      "c2_two_probes": "PASS",
+      "c3_tracker_response": "PASS",
+      "c5_reproducible": "PASS",
+      "study4a_scalar_score_constructible": true,
+      "final_status_prefix": "C1_C5_PASS"
+    },
+    "session_inference_eligible_flag": "c4_splits == PASS_EXPERIMENT_LEVEL",
+    "descriptive_only_flag": "c4_splits == PASS_TIME_SEGMENT_DESCRIPTIVE_ONLY -> independent_session_inference_eligible=false"
+  },
+  "independent_unit": "one named experiment CSV = one physical session; timestamp rows are repeated measurements, never independent units",
+  "partitions_source": "session_manifest_v1 split column (TRAIN / CALIBRATION / LOCKED_EVALUATION); never re-partitioned",
+  "pilot_window_rule": {
+    "pilot_rows": "min(500, max(100, floor(0.20 * n_rows)))",
+    "suffix_eligible_if": "n_rows - pilot_rows >= 100",
+    "insufficient_suffix_status": "INSUFFICIENT_SUFFIX",
+    "pilot_is_strict_time_prefix": true
+  },
+  "response_and_horizon": {
+    "target": "registered response at the next timestamp (fixed next-step horizon h=1)",
+    "prediction_family": "standardized_ridge_regression",
+    "penalty_selection": "on TRAIN + CALIBRATION only; grid alphas",
+    "ridge_alpha_grid": [0.1, 1.0, 10.0, 100.0, 1000.0],
+    "normalization": "robust response scale (median / MAD) fit on TRAIN + CALIBRATION only",
+    "locked_evaluation_never_used_for": ["model_fit", "penalty_selection", "normalization", "feature_group_selection", "threshold_selection"]
+  },
+  "pilot_summary_features": [
+    "last_finite_value", "median", "robust_scale_mad", "linear_slope_over_time",
+    "lag1_autocorrelation", "missingness_fraction", "n_finite_pilot_observations"
+  ],
+  "measurement_capacity_mapping": {
+    "note": "K is an ARCHIVE-BACKED PREDICTIVE MEASUREMENT-CAPACITY PROXY, not a physically randomized OPAL intervention; not a physical treatment; metadata-backed only.",
+    "K0_definition": "mandatory actuator/state variables + lagged baseline response history only",
+    "K1_definition": "K0 + one documented optional scalar probe family (probe_family_1)",
+    "K2_definition": "K0 + two distinct documented optional scalar probe families (probe_family_1 AND probe_family_2)",
+    "lags": [1, 2, 3],
+    "chambers": {
+      "wt": {
+        "chamber_documentation": "Causal Chambers wind tunnel: hatch + fan-load actuators drive downstream pressure; barometer and microphone probe families are documented optional scalar sensors.",
+        "response_column": "pressure_downwind",
+        "actuator_state_columns": ["hatch", "load_in", "load_out", "pot_1", "pot_2"],
+        "probe_family_1": {"name": "auxiliary_barometers", "columns": ["pressure_upwind", "pressure_ambient", "pressure_intake"]},
+        "probe_family_2": {"name": "acoustic_microphone", "columns": ["mic", "signal_1", "signal_2"]}
+      },
+      "lt": {
+        "chamber_documentation": "Causal Chambers light tunnel: RGB LED + polarizer/angle actuators drive photodiode readings; infrared photodiodes and their thermal sensors are documented optional scalar probe families.",
+        "response_column": "vis_1",
+        "actuator_state_columns": ["red", "green", "blue", "pol_1", "pol_2", "angle_1", "angle_2"],
+        "probe_family_1": {"name": "infrared_photodiodes", "columns": ["ir_1", "ir_2", "ir_3"]},
+        "probe_family_2": {"name": "infrared_thermal", "columns": ["t_ir_1", "t_ir_2", "t_ir_3"]}
+      }
+    },
+    "mapping_not_defensible_status": "MAPPING_NOT_DEFENSIBLE (schema-constructibility only, no synthetic K action) when fewer than two documented optional probe families are present"
+  },
+  "deployable_score": {
+    "definition": "S_dep = normalized_loss(K0) - min(normalized_loss(K1), normalized_loss(K2))",
+    "loss": "pilot-internal rolling-origin next-step squared prediction error of the response, using the frozen per-K TRAIN model; normalized by the frozen robust response scale",
+    "pilot_only": true,
+    "suffix_never_used_in_score": true
+  },
+  "action_rules": {
+    "greedy": {"name": "GREEDY_ARCHIVAL_PREDICTIVE_CAPACITY", "rule": "K_hat = argmin_K pilot rolling-origin loss(K); tie -> smaller K"},
+    "primary_fallback": {"name": "ONE_SE_ARCHIVAL_FALLBACK", "rule": "deviate from K0 to the best more-complex K only if its pilot loss improvement exceeds its session-level standard error; else return K0"}
+  },
+  "fallback_conditions": [
+    "missing_mandatory_pilot_fields", "non_finite_score", "zero_or_degenerate_uncertainty",
+    "insufficient_pilot", "insufficient_suffix", "ood_pilot_features", "mapping_not_defensible",
+    "prediction_fit_failure", "no_positive_pilot_only_improvement"
+  ],
+  "ood_rule": "pilot summary feature outside the TRAIN robust range (median +/- ood_k * MAD, per feature) -> fallback",
+  "ood_k": 6.0,
+  "descriptive_evaluation": {
+    "comparators": ["K0", "fixed_K1", "fixed_K2", "greedy_selected_K", "one_se_selected_K", "archive_oracle_K"],
+    "archive_oracle_definition": "NON_DEPLOYABLE_ARCHIVAL_PREDICTIVE_ORACLE: the K with minimum observed suffix predictive loss (never physical/causal/potential-outcome oracle)",
+    "metrics": ["suffix_predictive_MAE", "suffix_predictive_RMSE", "normalized_predictive_loss"],
+    "bootstrap_unit": "session",
+    "bootstrap_stratified_by": "dataset",
+    "bootstrap_resamples": 2000,
+    "no_row_level_binomial": true,
+    "prohibited_metrics": ["FPR", "sensitivity", "treatment_effect", "causal_gain", "policy_value", "risk_control_pass", "non_inferiority", "external_validation_pass"]
+  },
+  "prohibited_claims": [
+    "independent physical risk control validated", "external FPR control", "causal policy value",
+    "OPAL improves physical outcomes", "OPAL outperforms fixed-K", "action propensity reconstructable",
+    "timestamp rows are independent experimental units", "Study 4A started or passed",
+    "archive-backed predictive contrast is an experimental intervention gain", "prospective confirmatory study"
+  ],
+  "author_signed": false
+}

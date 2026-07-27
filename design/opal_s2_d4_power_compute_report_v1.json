@@ -1,0 +1,135 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "H1_allocation_at_least_exact_requirement": true,
+    "H2_allocation_at_least_exact_requirement": true,
+    "H3_allocation_at_least_exact_requirement": true,
+    "equal_weight_effective_n_at_least_worst_case_net_requirement": true,
+    "full_program_bank_episodes_at_most_20m": true,
+    "full_program_storage_at_most_64GiB": true
+  },
+  "compute_contract": {
+    "bank_episode_cap_full_program": 20000000,
+    "campaign_size": 16,
+    "confirmatory_phases": 1,
+    "development_campaigns_per_iteration": 400,
+    "development_iterations": 2,
+    "episodes_per_bank": 64,
+    "internal_validation_phases": 1,
+    "n_stored_potential_outcome_paths": 3,
+    "q_specific_policy_values": "derived from the three CRN-coupled potential outcomes; no q-by-arm episode duplication",
+    "storage_cap_full_program_gib": 64.0,
+    "storage_gib_per_counterfactual_row": 2.384e-07,
+    "storage_overhead_fraction": 0.1,
+    "stored_potential_outcome_paths": [
+      "K0_potential_outcome",
+      "K1_potential_outcome",
+      "K2_potential_outcome"
+    ]
+  },
+  "equal_weight_effective_n": 3587.150052711725,
+  "evaluation_campaigns_per_evidentiary_phase": 7442,
+  "exact_binomial_designs": {
+    "H1_sensitivity_p0_0.90_p1_0.95": {
+      "alpha_one_sided": 0.0007142857142857143,
+      "critical_rate": 0.9387040280210157,
+      "critical_successes": 536,
+      "n": 571,
+      "null_tail_probability": 0.0006946602416957476,
+      "p0": 0.9,
+      "p1": 0.95,
+      "power_at_design_alternative": 0.9058428680637163,
+      "target_power": 0.9
+    },
+    "H2_H3_p0_0.95_p1_0.99": {
+      "alpha_one_sided": 0.0007142857142857143,
+      "critical_rate": 0.9835616438356164,
+      "critical_successes": 359,
+      "n": 365,
+      "null_tail_probability": 0.0007039401988198013,
+      "p0": 0.95,
+      "p1": 0.99,
+      "power_at_design_alternative": 0.923535806977205,
+      "target_power": 0.9
+    }
+  },
+  "frozen_evaluation_allocation_per_evidentiary_phase": {
+    "LATENT_NULL": 1678,
+    "LATENT_POSITIVE_ACTIONABLE": 3356,
+    "LATENT_POSITIVE_NONACTIONABLE": 1678,
+    "LATENT_POSITIVE_TRANSITION": 365,
+    "LATENT_WEAK": 365
+  },
+  "net_value_designs": [
+    {
+      "alpha_one_sided": 0.002142857142857143,
+      "mde": 0.005,
+      "n": 274,
+      "sd": 0.02,
+      "target_power": 0.9
+    },
+    {
+      "alpha_one_sided": 0.002142857142857143,
+      "mde": 0.005,
+      "n": 839,
+      "sd": 0.035,
+      "target_power": 0.9
+    },
+    {
+      "alpha_one_sided": 0.002142857142857143,
+      "mde": 0.005,
+      "n": 3356,
+      "sd": 0.07,
+      "target_power": 0.9
+    }
+  ],
+  "primary_target_population": {
+    "external_prevalence_claim": false,
+    "external_reweighting": "secondary_only",
+    "type": "five_truth_strata_equal_weight_mechanism_population",
+    "weights": {
+      "LATENT_NULL": 0.2,
+      "LATENT_POSITIVE_ACTIONABLE": 0.2,
+      "LATENT_POSITIVE_NONACTIONABLE": 0.2,
+      "LATENT_POSITIVE_TRANSITION": 0.2,
+      "LATENT_WEAK": 0.2
+    }
+  },
+  "resources": {
+    "full_program_bank_episodes": 16060416,
+    "full_program_potential_outcome_rows": 48181248,
+    "full_program_storage_gib_with_10pct_overhead": 12.63505047552,
+    "one_development_iteration": {
+      "bank_episodes": 409600,
+      "campaigns": 400,
+      "potential_outcome_rows": 1228800,
+      "storage_gib_before_overhead": 0.29294591999999997,
+      "storage_gib_with_10pct_overhead": 0.322240512
+    },
+    "one_evidentiary_phase": {
+      "bank_episodes": 7620608,
+      "campaigns": 7442,
+      "potential_outcome_rows": 22861824,
+      "storage_gib_before_overhead": 5.4502588416,
+      "storage_gib_with_10pct_overhead": 5.99528472576
+    }
+  },
+  "risk_inputs": {
+    "MDE_net_value": 0.005,
+    "SD_sensitivity_grid": [
+      0.02,
+      0.035,
+      0.07
+    ],
+    "alpha_OC_per_endpoint_q": 0.0007142857142857143,
+    "alpha_net_per_q": 0.002142857142857143,
+    "power": 0.9
+  },
+  "role": "DESIGN_ONLY_NOT_EXPERIMENTAL_EVIDENCE",
+  "schema": "OPAL_S2_D4_POWER_COMPUTE_REPORT_V1",
+  "scientific_run_executed": false,
+  "software": {
+    "python": "3.11.5"
+  },
+  "study_id": "OPAL_S2_D4_FINITE_CAMPAIGN"
+}

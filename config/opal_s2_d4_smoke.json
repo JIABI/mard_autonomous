@@ -1,0 +1,19 @@
+{
+  "extends": "opal_s2_d4_design_v1.json",
+  "runtime": {
+    "config_id": "opal_s2_d4_smoke",
+    "run_role": "NON_EVIDENTIARY_SMOKE",
+    "smoke": true,
+    "master_seed": 24072401,
+    "episodes_per_bank": 8,
+    "campaigns_by_fixture": {
+      "F_NULL": 4,
+      "F_WEAK": 4,
+      "F_NONACTIONABLE": 4,
+      "F_TRANSITION": 4,
+      "F_ACTIONABLE": 4
+    },
+    "bootstrap_reps": 200,
+    "scientific_claims_evaluated": false
+  }
+}

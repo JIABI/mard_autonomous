@@ -1,0 +1,89 @@
+{
+  "_note": "AUTHOR-SPECIFIED D3B scientific thresholds + labelled DESIGN forecasts. Thresholds/endpoints/multiplicity/caps are fixed inputs the power tool never mutates; the assumed_* / *_forecast fields are DESIGN assumptions (inherited from the frozen D3 author-selected inputs for the same facility + value model) to be replaced by real D3B development calibration, NEVER results.",
+  "schema_version": "opal_s_g3_d3b_author_selected_inputs_v1",
+  "selection_basis": "AUTHOR_SPECIFIED_D3B_ACTIONABILITY_ESTIMAND_2026_07_23; power forecasts inherited from design/opal_s_g3_d3_author_selected_design_inputs.json",
+  "not_selected_from_d3_observed_performance": true,
+  "seed": 20260902,
+
+  "alpha_familywise": 0.05,
+  "planning_alpha_per_endpoint": 0.01,
+  "marginal_power_target": 0.90,
+  "conjunctive_power_target": 0.80,
+  "oc_assurance": 0.90,
+  "oc_confidence": 0.95,
+
+  "g0": 0.005,
+  "g1": 0.020,
+  "eta_nonactionable_max": 0.20,
+  "eta_actionable_min": 0.60,
+
+  "S_min_actionable_sensitivity": 0.90,
+  "Sp_min_latent_null": 0.95,
+  "abstention_min_nonactionable": 0.95,
+  "epsilon_max": 0.005,
+  "r_switch_max": 0.20,
+  "rho_actionable_min": 0.50,
+
+  "p_min": 0.10,
+  "min_action_change": 0.10,
+  "min_net_gain": 0.010,
+  "net_gain_sd": 0.05,
+  "propensity_floor": 0.20,
+
+  "assumed_actionable_sensitivity": 0.97,
+  "assumed_latent_null_specificity": 0.98,
+  "assumed_nonactionable_abstention": 0.98,
+  "cell_sd_scenarios": [0.02, 0.035, 0.07],
+  "oracle_headroom_scenarios": [0.020, 0.040],
+  "rho_actionable_true_scenario": 0.70,
+  "ratio_denom_sd": 0.035,
+  "ratio_num_sd": 0.035,
+  "ratio_corr": 0.3,
+
+  "per_probe_resource_cost": 0.12,
+  "per_probe_latency_cost": 0.02,
+  "probe_safety_margin": 0.10,
+
+  "tau_grid": [0.0, 0.0025, 0.005, 0.010, 0.020],
+  "delta_harm_forecast_of_tau": {"0.0": 0.05, "0.0025": 0.03, "0.005": 0.02, "0.01": 0.012, "0.02": 0.006},
+
+  "holm_sim": {
+    "true_effects": [0.97, 0.98, 0.98, 0.0, 0.70],
+    "ses": [0.02, 0.015, 0.015, 0.002, 0.06],
+    "margins": [0.90, 0.95, 0.95, -0.005, 0.50],
+    "directions": ["greater", "greater", "greater", "non_inferior", "greater"],
+    "corr": 0.3,
+    "reps": 50000
+  },
+
+  "hstar_scenarios": [
+    {"label": "actionable_deltaV0.02_costdiff20", "delta_v_per_deploy": 0.02, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45},
+    {"label": "transition_deltaV0.005_costdiff20", "delta_v_per_deploy": 0.005, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45},
+    {"label": "nonactionable_deltaV_nonpositive", "delta_v_per_deploy": -0.001, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45}
+  ],
+
+  "strata_prevalence_design": {
+    "note": "D3B uses STRATIFIED provisioning (not uniform grid replication) so the rare binding strata (ACTIONABLE, NONACTIONABLE) get enough independent evaluation cells within the compute cap.",
+    "binding_strata": ["LATENT_POSITIVE_ACTIONABLE", "LATENT_NULL", "LATENT_POSITIVE_NONACTIONABLE"],
+    "descriptive_strata": ["LATENT_WEAK", "LATENT_POSITIVE_TRANSITION"]
+  },
+
+  "banks_per_cell": 16,
+  "episodes": 64,
+  "eval_paths": 6,
+  "cv_folds": 4,
+  "development_pilot_banks_floor": 1555,
+  "development_calibration_cells": {"K0_selection": 128, "policy_training": 256, "tau_and_diagnostic_calibration": 192, "probe_exploration": 98},
+  "compute_cap": {"max_storage_gib": 64.0, "max_eval_episodes": 20000000},
+  "storage_gib_per_counterfactual_row": 2.384e-07,
+
+  "inherited_from": {
+    "d3_author_inputs": "design/opal_s_g3_d3_author_selected_design_inputs.json",
+    "fields": ["assumed_latent_null_specificity(<-assumed_true_specificity)", "cell_sd_scenarios",
+               "oracle_headroom_scenarios", "rho_actionable_true(<-rho_true_scenario)", "ratio_*",
+               "tau_grid", "delta_harm_forecast", "hstar_scenarios", "banks_per_cell", "episodes",
+               "eval_paths", "compute_cap"],
+    "new_for_d3b": ["assumed_actionable_sensitivity", "assumed_nonactionable_abstention",
+                    "abstention_min_nonactionable", "eta bands (from frozen D3 AXIS-T ratio rule)"]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_note": "AUTHOR-SPECIFIED scientific thresholds (2026-07-23) + labelled DESIGN forecasts. The thresholds are fixed inputs the tool never mutates; the *_forecast / assumed_* fields are design assumptions to be replaced by real development calibration, NEVER results.",
+  "schema_version": "opal_s_g3_d3_author_selected_inputs_v1",
+  "selection_basis": "AUTHOR_SPECIFIED_SCIENTIFIC_UTILITY_AND_SAFETY_TOLERANCE_2026_07_23",
+  "not_selected_from_d2_observed_performance": true,
+  "seed": 20260901,
+  "alpha": 0.05,
+  "target_power": 0.90,
+  "oc_assurance": 0.90,
+
+  "g0": 0.005,
+  "g1": 0.020,
+  "S_min": 0.90,
+  "Sp_min": 0.95,
+  "epsilon_max": 0.005,
+  "r_max": 0.20,
+  "rho_min": 0.50,
+  "p_min": 0.10,
+  "min_action_change": 0.10,
+  "min_net_gain": 0.010,
+  "net_gain_sd": 0.05,
+  "propensity_floor": 0.20,
+
+  "assumed_true_sensitivity": 0.95,
+  "assumed_true_specificity": 0.98,
+  "cell_sd_scenarios": [0.02, 0.035, 0.07],
+  "oracle_headroom_scenarios": [0.020, 0.040],
+  "rho_true_scenario": 0.70,
+  "ratio_denom_sd": 0.035,
+  "ratio_num_sd": 0.035,
+  "ratio_corr": 0.3,
+
+  "per_probe_resource_cost": 0.12,
+  "probe_safety_margin": 0.10,
+
+  "tau_grid": [0.0, 0.0025, 0.005, 0.010, 0.020],
+  "delta_harm_forecast_of_tau": {"0.0": 0.05, "0.0025": 0.03, "0.005": 0.02, "0.01": 0.012, "0.02": 0.006},
+
+  "holm_sim": {
+    "true_effects": [0.95, 0.98, 0.0, 0.70],
+    "ses": [0.02, 0.015, 0.002, 0.06],
+    "margins": [0.90, 0.95, -0.005, 0.50],
+    "directions": ["greater", "greater", "non_inferior", "greater"],
+    "corr": 0.3,
+    "reps": 20000
+  },
+
+  "hstar_scenarios": [
+    {"label": "positive_deltaV0.02_costdiff20", "delta_v_per_deploy": 0.02, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45},
+    {"label": "weak_deltaV0.005_costdiff20", "delta_v_per_deploy": 0.005, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45},
+    {"label": "null_deltaV_nonpositive", "delta_v_per_deploy": -0.001, "delta_v_se": 0.035, "cost_diff": 20.0, "n_cells": 45}
+  ],
+
+  "grid_cells": 81,
+  "banks_per_cell": 16,
+  "episodes": 64,
+  "eval_paths": 6,
+  "compute_cap": {"max_storage_gib": 64.0, "max_eval_episodes": 20000000},
+
+  "variance_inputs": {
+    "source_summary": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2/summaries/20_power_and_precision_summary.csv",
+    "source_sha256": "9ab1f70ce01f451c541eb1e070970238e9d40779cb8a80ba4c69d2c39fa22076",
+    "use": "variance_and_compute_calibration_only_never_threshold_selection"
+  }
+}

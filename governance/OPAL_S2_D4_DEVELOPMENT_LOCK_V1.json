@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-07-24T04:04:56.072836+00:00",
+  "design_manifest_sha256": "8ec534389a770903c13da5b6f3830e20200e805e34ac826eeb1f61fc209b427b",
+  "development_runs": [
+    {
+      "output": "<repository>/outputs/opal_s2_d4_development_v1",
+      "validated_tree_sha256": "33b6752b4a2843e61deee696af31a99b7ccf2b37f9ac293776fb17709d40396a",
+      "validation_report_sha256": "ad80888161c216db0002c80a2381bb3981a210d516ea28d3cd3ce4722cd664f1"
+    },
+    {
+      "output": "<repository>/outputs/opal_s2_d4_development_v2",
+      "validated_tree_sha256": "d8d26f0fb034583098f3557f674b140eb24497ba5e83d4e90e99fbffd2f850f1",
+      "validation_report_sha256": "ebca73f83a8bccbe71ce472ef307a29f9d89ce654223131f11664f4bb9f96a6d"
+    }
+  ],
+  "implementation_manifest_sha256": "270192fcad45e343317b68cbc50cfe3df3d9cfc4487f7b29e0358ef17d2f3af7",
+  "internal_validation_config_sha256": "0096a3d1c11cd06d657a961d836d5cd37966fcc413aab3a4839c42075b97bc33",
+  "internal_validation_permitted": true,
+  "run_command": "./run_opal_s2_d4.sh --internal-validation",
+  "schema": "OPAL_S2_D4_DEVELOPMENT_LOCK_V1",
+  "status": "D3_D4_DEVELOPMENT_COMPLETE_NOT_CONFIRMATORY"
+}

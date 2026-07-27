@@ -1,0 +1,437 @@
+{
+  "J": 3,
+  "N": 16,
+  "all_rows_pass": true,
+  "alpha_H_prediction_per_look": 0.0014285714285714286,
+  "alpha_M_per_look": 0.0014285714285714286,
+  "alpha_composition_sequence": 0.02,
+  "alpha_pair_per_look": 0.002857142857142857,
+  "channel": "P(S=s|k)=p*1{s=k}+(1-p)/J",
+  "design_only": true,
+  "known_channel_p_grid": [
+    0.7,
+    0.8,
+    0.92
+  ],
+  "minimum_pair_coverage_observed": 0.9973927734754441,
+  "pipeline_imported": false,
+  "q_grid": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "rows": [
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9991666666666666,
+      "minimum_exact_M_coverage": 0.9999999999999999,
+      "minimum_exact_pair_coverage": 0.9991666666666666,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 6,
+      "pass": true,
+      "q": 2,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        12,
+        2,
+        2
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.9992962962962962,
+      "minimum_exact_M_coverage": 0.9999999999999998,
+      "minimum_exact_pair_coverage": 0.9992962962962962,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 6,
+      "pass": true,
+      "q": 2,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        11,
+        2,
+        3
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9993244444444442,
+      "minimum_exact_M_coverage": 0.9985777777777777,
+      "minimum_exact_pair_coverage": 0.9985777777777777,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 6,
+      "pass": true,
+      "q": 2,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        0,
+        0,
+        16
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9990522527472527,
+      "minimum_exact_M_coverage": 0.9986099999999998,
+      "minimum_exact_pair_coverage": 0.9983307142857142,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 15,
+      "pass": true,
+      "q": 4,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        2,
+        12,
+        2
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.9990395441595441,
+      "minimum_exact_M_coverage": 0.9986567901234568,
+      "minimum_exact_pair_coverage": 0.9981067643467643,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 15,
+      "pass": true,
+      "q": 4,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        11,
+        2,
+        3
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9988791369768008,
+      "minimum_exact_M_coverage": 0.9985950683880069,
+      "minimum_exact_pair_coverage": 0.9977602544718489,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 15,
+      "pass": true,
+      "q": 4,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        5,
+        2,
+        9
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9988447937062934,
+      "minimum_exact_M_coverage": 0.9985795288461536,
+      "minimum_exact_pair_coverage": 0.9975247192807191,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 28,
+      "pass": true,
+      "q": 6,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.9988769509119138,
+      "minimum_exact_M_coverage": 0.9985876277905908,
+      "minimum_exact_pair_coverage": 0.9976735273505645,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 28,
+      "pass": true,
+      "q": 6,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        4,
+        4,
+        8
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9988335920517553,
+      "minimum_exact_M_coverage": 0.9985948768738058,
+      "minimum_exact_pair_coverage": 0.9974300778680777,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 28,
+      "pass": true,
+      "q": 6,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        5,
+        3,
+        8
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9988469244250192,
+      "minimum_exact_M_coverage": 0.9985761326083914,
+      "minimum_exact_pair_coverage": 0.9974758903030299,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 45,
+      "pass": true,
+      "q": 8,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        7,
+        3,
+        6
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.9987873035895227,
+      "minimum_exact_M_coverage": 0.9985763276363592,
+      "minimum_exact_pair_coverage": 0.9974397332257258,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 45,
+      "pass": true,
+      "q": 8,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        7,
+        2,
+        7
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9988079306806679,
+      "minimum_exact_M_coverage": 0.9985748106402352,
+      "minimum_exact_pair_coverage": 0.9973927734754441,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 45,
+      "pass": true,
+      "q": 8,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9989175084913583,
+      "minimum_exact_M_coverage": 0.9985893055999995,
+      "minimum_exact_pair_coverage": 0.9976739894630992,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 66,
+      "pass": true,
+      "q": 10,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        5,
+        6,
+        5
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.9988588138639981,
+      "minimum_exact_M_coverage": 0.9985757364670105,
+      "minimum_exact_pair_coverage": 0.9975244112607644,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 66,
+      "pass": true,
+      "q": 10,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        7,
+        2,
+        7
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9987874036875121,
+      "minimum_exact_M_coverage": 0.9986041917021015,
+      "minimum_exact_pair_coverage": 0.9973998385036678,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 66,
+      "pass": true,
+      "q": 10,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        8,
+        4,
+        4
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9992146040371351,
+      "minimum_exact_M_coverage": 0.998579360854934,
+      "minimum_exact_pair_coverage": 0.9978876773687729,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 91,
+      "pass": true,
+      "q": 12,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        6,
+        7,
+        3
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.999039183564221,
+      "minimum_exact_M_coverage": 0.9985813868801914,
+      "minimum_exact_pair_coverage": 0.9977050436717546,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 91,
+      "pass": true,
+      "q": 12,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        5,
+        9,
+        2
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9988614920254589,
+      "minimum_exact_M_coverage": 0.9985791859674688,
+      "minimum_exact_pair_coverage": 0.997701936318101,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 91,
+      "pass": true,
+      "q": 12,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        4,
+        6,
+        6
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.7,
+      "minimum_exact_H_prediction_coverage": 0.9998480354108419,
+      "minimum_exact_M_coverage": 0.9985767344920193,
+      "minimum_exact_pair_coverage": 0.9985003098663189,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 120,
+      "pass": true,
+      "q": 14,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        5,
+        2,
+        9
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.8,
+      "minimum_exact_H_prediction_coverage": 0.9998163077019238,
+      "minimum_exact_M_coverage": 0.9985762168587966,
+      "minimum_exact_pair_coverage": 0.9984883484462491,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 120,
+      "pass": true,
+      "q": 14,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        2,
+        5,
+        9
+      ]
+    },
+    {
+      "alpha_H_prediction": 0.0014285714285714286,
+      "alpha_M": 0.0014285714285714286,
+      "alpha_pair_per_look": 0.002857142857142857,
+      "channel_p": 0.92,
+      "minimum_exact_H_prediction_coverage": 0.9991230212273228,
+      "minimum_exact_M_coverage": 0.9985968971258372,
+      "minimum_exact_pair_coverage": 0.9977737967572384,
+      "n_finite_compositions": 153,
+      "n_observed_count_vectors": 120,
+      "pass": true,
+      "q": 14,
+      "required_pair_coverage": 0.9971428571428571,
+      "worst_finite_composition": [
+        12,
+        2,
+        2
+      ]
+    }
+  ],
+  "schema": "OPAL_S2_D4_EXACT_COVERAGE_CERTIFICATE_V1",
+  "scientific_run_executed": false,
+  "sequential_pair_coverage_lower_bound_union": 0.98,
+  "software": {
+    "python": "3.11.5"
+  },
+  "target": "joint finite composition M and realised pilot latent composition H; deployment complement R=M-H",
+  "value_bound_corollary": "infimum of Delta_campaign over covered (M,H) pairs covers realised deployment-complement value when the value/cost table is fixed",
+  "zero_sample_variance_used": false
+}

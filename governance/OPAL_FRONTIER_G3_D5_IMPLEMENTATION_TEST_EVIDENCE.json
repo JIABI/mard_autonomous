@@ -1,0 +1,69 @@
+{
+  "all_pass": true,
+  "code_tree_hash": "99aeb3faa3e9e22e409d5cb345c5e69cd0ce7f6064e9a8f6d7a56f15e27fa73c",
+  "config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+  "full_suite_status": "647 passed (existing + new); re-verified at final code state",
+  "full_suite_total_passed": 647,
+  "n_new_frontier_d5_tests": 67,
+  "protocol_sha256": "1dbdac08206c3a39213fd2dc39e17f19d125a7f2bfdc56ea017d5b534f930777",
+  "python_version": "3.11.5",
+  "schema": "OPAL_FRONTIER_G3_D5_IMPLEMENTATION_TEST_EVIDENCE",
+  "smoke_validation_hash": "a4dba73767c52b193387eec186a666042a742d9c09a26987cae396877f5be571",
+  "suites": [
+    {
+      "n_failed": 0,
+      "n_passed": 8,
+      "passed": true,
+      "suite": "test_frontier_d5_contract"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 8,
+      "passed": true,
+      "suite": "test_frontier_d5_generation"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 9,
+      "passed": true,
+      "suite": "test_frontier_d5_models"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 7,
+      "passed": true,
+      "suite": "test_frontier_d5_probe"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 10,
+      "passed": true,
+      "suite": "test_frontier_d5_inference"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 7,
+      "passed": true,
+      "suite": "test_frontier_d5_costs"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 5,
+      "passed": true,
+      "suite": "test_frontier_d5_validator"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 5,
+      "passed": true,
+      "suite": "test_frontier_d5_runner"
+    },
+    {
+      "n_failed": 0,
+      "n_passed": 8,
+      "passed": true,
+      "suite": "test_frontier_d5_final_gate"
+    }
+  ],
+  "timestamp": "2026-07-25T00:10:26Z"
+}

@@ -1,0 +1,664 @@
+{
+  "schema": "D3B_FINITE_POPULATION_ESTIMAND_AUDIT_V1_RESULTS",
+  "audit": "OPAL-S / G3-D3B FINITE-POPULATION ESTIMAND AND DIAGNOSTIC-LCB VALIDITY AUDIT V1",
+  "read_only": true,
+  "new_scientific_run_executed": false,
+  "pipeline_mutated": false,
+  "evaluation_permitted": false,
+  "input_hashes": {
+    "config/opal_s_g3_d3b_pilot_calibration_v2.json": "8ef657d7584fe3f3a081713badcd1656691ec0fbd4071719dd1ddf33fd7dc933",
+    "outputs/opal_s_g3_d3b_pilot_calibration_v2/reports/pilot_tuning_frozen.json": "bac35874b3b7e15a619e41f3b036e4374fffa9585cffc7a5ea5c90f55a867d39",
+    "outputs/opal_s_g3_d3b_pilot_calibration_v2/reports/value_model.json": "a39a2e91320815ab1777c7fea796a9f2f8bf60b8c5e92e2ef68ae8e0f3c0fc15",
+    "outputs/opal_s_g3_d3b_pilot_calibration_v2/raw/k0_candidate_ledger.csv": "069747e2daad3294571247fbb0e59de6dfc12e0ebb07589d02d6cd30b7c0275f",
+    "outputs/opal_s_g3_d3b_pilot_calibration_v2/raw/pilot_oc_tuning_curve.csv": "89c15b18263aea15d12edfe0d9d00ab0e14da55a89041d291715c24d2165bd77",
+    "src/opal/d3_diagnostic.py": "42632af761fd3b83392328207103b7ccec7af9eedc9cfaae03f16d838ac19a29",
+    "src/opal/d3b_diagnostic.py": "9f0e98bf041c20fa5ba64f35ea6a86bf71e34fed174fdbffa06592bcf1d60003",
+    "src/opal/d3b_pilot_v2.py": "b6291390976396cd57c9068359f6808c1d31f669c676f3bd1d2bba7d74f2a604",
+    "src/opal/d3b_environment.py": "457f91daf6feca29867512e6bc1573f3f298a6707b418b07d99cde6f9947b2af",
+    "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md": "b98eeb21ff1ad721ea7176f353f2c4ae823c8cae1a7af2f43c3647e136b42096"
+  },
+  "software": {
+    "python": "3.11.5",
+    "scipy": "1.17.1"
+  },
+  "section_3_finite_population_derivations": [
+    {
+      "population": "P0",
+      "N": 16,
+      "q": 4,
+      "S2": 0.26666666666666666,
+      "n_samples_enumerated": 1820,
+      "var_pilot_minus_fleet_enumerated": 0.05,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 0.05,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 0.0888888888888906,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 0.08888888888888888,
+      "match_E2": true,
+      "naive_S2_over_q": 0.06666666666666667,
+      "naive_vs_E1_ratio": 1.3333333333333333,
+      "naive_vs_E2_ratio": 0.7500000000000001,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": true
+    },
+    {
+      "population": "P0",
+      "N": 16,
+      "q": 6,
+      "S2": 0.26666666666666666,
+      "n_samples_enumerated": 8008,
+      "var_pilot_minus_fleet_enumerated": 0.02777777777777588,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 0.027777777777777776,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 0.07111111111111519,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 0.07111111111111111,
+      "match_E2": true,
+      "naive_S2_over_q": 0.044444444444444446,
+      "naive_vs_E1_ratio": 1.6,
+      "naive_vs_E2_ratio": 0.625,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": true
+    },
+    {
+      "population": "P0",
+      "N": 16,
+      "q": 8,
+      "S2": 0.26666666666666666,
+      "n_samples_enumerated": 12870,
+      "var_pilot_minus_fleet_enumerated": 0.016666666666666666,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 0.016666666666666666,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 0.06666666666666667,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 0.06666666666666667,
+      "match_E2": true,
+      "naive_S2_over_q": 0.03333333333333333,
+      "naive_vs_E1_ratio": 2.0,
+      "naive_vs_E2_ratio": 0.5,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": true
+    },
+    {
+      "population": "P1",
+      "N": 16,
+      "q": 4,
+      "S2": 0.000265,
+      "n_samples_enumerated": 1820,
+      "var_pilot_minus_fleet_enumerated": 4.968750000000026e-05,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 4.9687499999999995e-05,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 8.83333333333331e-05,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 8.833333333333333e-05,
+      "match_E2": true,
+      "naive_S2_over_q": 6.625e-05,
+      "naive_vs_E1_ratio": 1.3333333333333335,
+      "naive_vs_E2_ratio": 0.75,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": true
+    },
+    {
+      "population": "P1",
+      "N": 16,
+      "q": 6,
+      "S2": 0.000265,
+      "n_samples_enumerated": 8008,
+      "var_pilot_minus_fleet_enumerated": 2.760416666666539e-05,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 2.7604166666666666e-05,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 7.066666666666967e-05,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 7.066666666666666e-05,
+      "match_E2": true,
+      "naive_S2_over_q": 4.4166666666666665e-05,
+      "naive_vs_E1_ratio": 1.6,
+      "naive_vs_E2_ratio": 0.625,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": true
+    },
+    {
+      "population": "P1",
+      "N": 16,
+      "q": 8,
+      "S2": 0.000265,
+      "n_samples_enumerated": 12870,
+      "var_pilot_minus_fleet_enumerated": 1.6562499999999593e-05,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 1.65625e-05,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 6.624999999999837e-05,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 6.625e-05,
+      "match_E2": true,
+      "naive_S2_over_q": 3.3125e-05,
+      "naive_vs_E1_ratio": 2.0,
+      "naive_vs_E2_ratio": 0.5,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": true
+    },
+    {
+      "population": "P2",
+      "N": 16,
+      "q": 4,
+      "S2": 0.0,
+      "n_samples_enumerated": 1820,
+      "var_pilot_minus_fleet_enumerated": 0.0,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 0.0,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 0.0,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 0.0,
+      "match_E2": true,
+      "naive_S2_over_q": 0.0,
+      "naive_vs_E1_ratio": null,
+      "naive_vs_E2_ratio": null,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": false
+    },
+    {
+      "population": "P2",
+      "N": 16,
+      "q": 6,
+      "S2": 0.0,
+      "n_samples_enumerated": 8008,
+      "var_pilot_minus_fleet_enumerated": 0.0,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 0.0,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 0.0,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 0.0,
+      "match_E2": true,
+      "naive_S2_over_q": 0.0,
+      "naive_vs_E1_ratio": null,
+      "naive_vs_E2_ratio": null,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": false
+    },
+    {
+      "population": "P2",
+      "N": 16,
+      "q": 8,
+      "S2": 0.0,
+      "n_samples_enumerated": 12870,
+      "var_pilot_minus_fleet_enumerated": 0.0,
+      "var_pilot_minus_fleet_closed_form_(1-q/N)S2/q": 0.0,
+      "match_E1": true,
+      "var_pilot_minus_deployment_enumerated": 0.0,
+      "var_pilot_minus_deployment_closed_form_S2(1/q+1/(N-q))": 0.0,
+      "match_E2": true,
+      "naive_S2_over_q": 0.0,
+      "naive_vs_E1_ratio": null,
+      "naive_vs_E2_ratio": null,
+      "naive_conservative_for_E1": true,
+      "naive_anticonservative_for_E2": false
+    }
+  ],
+  "section_3_independence_probe": {
+    "probe_rows": [
+      {
+        "pilot_vote_multiset": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "own_vote": 0,
+        "freq_bucket": 0,
+        "best_K": 2,
+        "gain_point": 0.0,
+        "gain_lcb": 0.0,
+        "ood": true,
+        "gx_term": 0.0
+      },
+      {
+        "pilot_vote_multiset": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "own_vote": 0,
+        "freq_bucket": 1,
+        "best_K": 0,
+        "gain_point": 0.03484026054591283,
+        "gain_lcb": 0.025386543531999758,
+        "ood": false,
+        "gx_term": 0.03484026054591283
+      },
+      {
+        "pilot_vote_multiset": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "own_vote": 0,
+        "freq_bucket": 1,
+        "best_K": 0,
+        "gain_point": 0.03484026054591283,
+        "gain_lcb": 0.025386543531999758,
+        "ood": false,
+        "gx_term": 0.03484026054591283
+      },
+      {
+        "pilot_vote_multiset": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_vote": 0,
+        "freq_bucket": 1,
+        "best_K": 0,
+        "gain_point": 0.03484026054591283,
+        "gain_lcb": 0.025386543531999758,
+        "ood": false,
+        "gx_term": 0.03484026054591283
+      },
+      {
+        "pilot_vote_multiset": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "own_vote": 0,
+        "freq_bucket": 0,
+        "best_K": 2,
+        "gain_point": 0.0,
+        "gain_lcb": 0.0,
+        "ood": true,
+        "gx_term": 0.0
+      }
+    ],
+    "own_vote_held_fixed": true,
+    "distinct_gx_terms_for_identical_own_vote": [
+      0.0,
+      0.03484026054591283
+    ],
+    "terms_are_iid": false,
+    "finding": "the per-bank terms are EXCHANGEABLE but NOT INDEPENDENT: freq_bucket is a function of the whole pilot sample, so a bank's own contribution changes with its company. se = sqrt(s^2/q) presumes i.i.d. draws and therefore has no valid justification even as a superpopulation (E3) standard error."
+  },
+  "section_3_e1_vs_e3_identity": {
+    "per_stratum": [
+      {
+        "stratum": "LATENT_POSITIVE_ACTIONABLE",
+        "R_level": "R_POSITIVE",
+        "prior": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "realized_frequency": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "realized_equals_prior": true
+      },
+      {
+        "stratum": "LATENT_NULL",
+        "R_level": "R_NULL",
+        "prior": {
+          "2": 1.0
+        },
+        "realized_frequency": {
+          "2": 1.0
+        },
+        "realized_equals_prior": true
+      },
+      {
+        "stratum": "LATENT_POSITIVE_NONACTIONABLE",
+        "R_level": "R_POSITIVE",
+        "prior": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "realized_frequency": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "realized_equals_prior": true
+      },
+      {
+        "stratum": "LATENT_POSITIVE_TRANSITION",
+        "R_level": "R_POSITIVE",
+        "prior": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "realized_frequency": {
+          "0": 0.5,
+          "2": 0.5
+        },
+        "realized_equals_prior": true
+      },
+      {
+        "stratum": "LATENT_WEAK",
+        "R_level": "R_WEAK",
+        "prior": {
+          "1": 0.6,
+          "2": 0.4
+        },
+        "realized_frequency": {
+          "1": 0.625,
+          "2": 0.375
+        },
+        "realized_equals_prior": false
+      }
+    ],
+    "binding_strata_realized_equals_prior": true,
+    "quantization_discrepancy": {
+      "stratum": "LATENT_WEAK",
+      "R_level": "R_WEAK",
+      "prior": {
+        "1": 0.6,
+        "2": 0.4
+      },
+      "realized": {
+        "1": 0.625,
+        "2": 0.375
+      },
+      "cause": "_assign_kstar uses round(frac*N); round(0.6*16)=10 gives 10/6, not 9.6/6.4",
+      "affects_primary_denominators": false,
+      "note": "LATENT_WEAK is descriptive only and enters no H1/H2/H3 denominator, but it is a genuine E1 != E3 discrepancy in the registered environment"
+    },
+    "conclusion": "_assign_kstar lays down a DETERMINISTIC quota. For the three BINDING strata the realized 16-bank composition equals the mixture prior exactly, so E1 (fixed fleet mean) and E3 (superpopulation mean) coincide NUMERICALLY there; for LATENT_WEAK the quota quantization makes them differ. They remain DIFFERENT ESTIMANDS with different sampling variances, and E2 (deployment complement) is a random quantity distinct from both."
+  },
+  "section_4_zero_variance": {
+    "estimator": "lcb = mean - 1.6448536269514722 * sqrt(s^2/q), s^2 with (q-1) denominator",
+    "all_equal_q4": {
+      "ghat_x": 0.02,
+      "se": 0.0,
+      "lcb": 0.02,
+      "ucb": 0.02,
+      "n": 4
+    },
+    "single_observation": {
+      "ghat_x": 0.02,
+      "se": 0.0,
+      "lcb": 0.02,
+      "ucb": 0.02,
+      "n": 1
+    },
+    "empty": {
+      "ghat_x": 0.0,
+      "se": 0.0,
+      "lcb": 0.0,
+      "ucb": 0.0,
+      "n": 0
+    },
+    "se_is_zero_when_pilot_homogeneous": true,
+    "lcb_equals_point_estimate_when_homogeneous": true,
+    "implication": "for q < N a homogeneous pilot certifies nothing about the N-q unobserved banks; the finite-population variance of (pilot mean - deployment mean) is S^2*(1/q + 1/(N-q)), which is zero only if the WHOLE fleet is homogeneous. A zero SAMPLE variance is an estimate of S^2, not a proof that S^2 = 0."
+  },
+  "section_5_enumeration_summary": {
+    "LATENT_POSITIVE_ACTIONABLE|q=4": {
+      "stratum": "LATENT_POSITIVE_ACTIONABLE",
+      "q": 4,
+      "n_gain_banks_in_fleet": 8,
+      "analytic_P_actionable_call_at_tau0": 0.6892910123760683,
+      "analytic_P_zero_sample_variance": 0.34744660409496664,
+      "analytic_P_zero_variance_and_actionable": 0.036737616471035135,
+      "total_probability_mass": 0.9999999999999998
+    },
+    "LATENT_POSITIVE_ACTIONABLE|q=6": {
+      "stratum": "LATENT_POSITIVE_ACTIONABLE",
+      "q": 6,
+      "n_gain_banks_in_fleet": 8,
+      "analytic_P_actionable_call_at_tau0": 0.6599815682868261,
+      "analytic_P_zero_sample_variance": 0.08247729707077994,
+      "analytic_P_zero_variance_and_actionable": 0.0037970573497788894,
+      "total_probability_mass": 0.9999999999999993
+    },
+    "LATENT_POSITIVE_ACTIONABLE|q=8": {
+      "stratum": "LATENT_POSITIVE_ACTIONABLE",
+      "q": 8,
+      "n_gain_banks_in_fleet": 8,
+      "analytic_P_actionable_call_at_tau0": 0.9040478058690803,
+      "analytic_P_zero_sample_variance": 0.09612751631764942,
+      "analytic_P_zero_variance_and_actionable": 0.00017532218672960042,
+      "total_probability_mass": 1.0
+    },
+    "LATENT_NULL|q=4": {
+      "stratum": "LATENT_NULL",
+      "q": 4,
+      "n_gain_banks_in_fleet": 0,
+      "analytic_P_actionable_call_at_tau0": 0.02435555555555555,
+      "analytic_P_zero_sample_variance": 0.9756641975308642,
+      "analytic_P_zero_variance_and_actionable": 1.975308641975307e-05,
+      "total_probability_mass": 0.9999999999999999
+    },
+    "LATENT_NULL|q=6": {
+      "stratum": "LATENT_NULL",
+      "q": 6,
+      "n_gain_banks_in_fleet": 0,
+      "analytic_P_actionable_call_at_tau0": 0.00508356652949245,
+      "analytic_P_zero_sample_variance": 0.9443275500685872,
+      "analytic_P_zero_variance_and_actionable": 8.779149519890249e-08,
+      "total_probability_mass": 0.9999999999999999
+    },
+    "LATENT_NULL|q=8": {
+      "stratum": "LATENT_NULL",
+      "q": 8,
+      "n_gain_banks_in_fleet": 0,
+      "analytic_P_actionable_call_at_tau0": 0.012863026099679918,
+      "analytic_P_zero_sample_variance": 0.9871369742905047,
+      "analytic_P_zero_variance_and_actionable": 3.901844231062331e-10,
+      "total_probability_mass": 1.0000000000000004
+    },
+    "LATENT_POSITIVE_NONACTIONABLE|q=4": {
+      "stratum": "LATENT_POSITIVE_NONACTIONABLE",
+      "q": 4,
+      "n_gain_banks_in_fleet": 8,
+      "analytic_P_actionable_call_at_tau0": 0.05230000000000002,
+      "analytic_P_zero_sample_variance": 0.9478000000000003,
+      "analytic_P_zero_variance_and_actionable": 0.00010000000000000007,
+      "total_probability_mass": 1.0000000000000002
+    },
+    "LATENT_POSITIVE_NONACTIONABLE|q=6": {
+      "stratum": "LATENT_POSITIVE_NONACTIONABLE",
+      "q": 6,
+      "n_gain_banks_in_fleet": 8,
+      "analytic_P_actionable_call_at_tau0": 0.01585,
+      "analytic_P_zero_sample_variance": 0.8857359999999999,
+      "analytic_P_zero_variance_and_actionable": 1.0000000000000012e-06,
+      "total_probability_mass": 0.9999999999999996
+    },
+    "LATENT_POSITIVE_NONACTIONABLE|q=8": {
+      "stratum": "LATENT_POSITIVE_NONACTIONABLE",
+      "q": 8,
+      "n_gain_banks_in_fleet": 8,
+      "analytic_P_actionable_call_at_tau0": 0.03809179000000004,
+      "analytic_P_zero_sample_variance": 0.9619082200000001,
+      "analytic_P_zero_variance_and_actionable": 1.0000000000000015e-08,
+      "total_probability_mass": 1.0000000000000002
+    }
+  },
+  "section_5_analytic_vs_observed": [
+    {
+      "q": 4,
+      "analytic_P_actionable": 0.6892910123760683,
+      "observed_tuning_H1": 0.6722222222222223,
+      "difference": -0.017068790153845992,
+      "mc_se_of_observed_at_analytic_p": 0.015426129082884849,
+      "difference_in_se_units": -1.1064856298125796,
+      "observed_within_3se": true
+    },
+    {
+      "q": 6,
+      "analytic_P_actionable": 0.6599815682868261,
+      "observed_tuning_H1": 0.6511111111111111,
+      "difference": -0.008870457175714996,
+      "mc_se_of_observed_at_analytic_p": 0.01579049987979719,
+      "difference_in_se_units": -0.5617591110629822,
+      "observed_within_3se": true
+    },
+    {
+      "q": 8,
+      "analytic_P_actionable": 0.9040478058690803,
+      "observed_tuning_H1": 0.8966666666666666,
+      "difference": -0.007381139202413678,
+      "mc_se_of_observed_at_analytic_p": 0.009817522349372292,
+      "difference_in_se_units": -0.7518331957640626,
+      "observed_within_3se": true
+    }
+  ],
+  "section_7_h1_boundary": {
+    "count": 807,
+    "n": 900,
+    "point_rate": 0.8966666666666666,
+    "target": 0.9,
+    "difference_vs_target": -0.0033333333333334103,
+    "one_sided_95_lower_bound": 0.8784438284005956,
+    "two_sided_95_interval": [
+      0.8749086507569891,
+      0.9157846676787631
+    ],
+    "one_sided_p_value_H0_p_ge_0.90": 0.38537355347603314,
+    "exact_tail_P_X_ge_k_at_p0.90": 0.6559374904974868,
+    "two_sided_interval_contains_0.90": true,
+    "one_sided_lower_bound_reaches_0.90": false,
+    "DECISION_EFFECT": "NONE. The preregistered tuning rule is a POINT-rate eligibility test (H1 >= 0.90). 0.8966667 < 0.90, so q=8 is ineligible regardless of any interval. Rounding, locking, or enlarging tuning n to reselect are all prohibited."
+  },
+  "dataflow": [
+    {
+      "quantity": "G_M / G_X / G_A / eta (truth registry)",
+      "written_definition": "actionability decomposition of a fleet cell (prereg s.3)",
+      "actual_code_estimand": "E3: expectation over the k* mixture prior (d3b_environment.build_cell, sum over prior[k] of value differences)",
+      "independent_unit": "cell",
+      "information_set": "full latent (oracle)",
+      "deployment_consumer": "stratum label; H1/H3 denominators; F2 information deficit",
+      "consistency": "internally consistent; NOT the realized-fleet average by construction, though numerically equal here because _assign_kstar lays down an exact 8/8 quota"
+    },
+    {
+      "quantity": "combined_score (cell score point estimate)",
+      "written_definition": "learned deployable actionable score (d3b_diagnostic docstring)",
+      "actual_code_estimand": "mean of per-bank (gx + omega) over the q PILOT banks",
+      "independent_unit": "bank within cell",
+      "information_set": "pilot observables only",
+      "deployment_consumer": "diagnostic 4-state call",
+      "consistency": "estimates the PILOT mean; used as a proxy for the deployment complement"
+    },
+    {
+      "quantity": "combined_lcb",
+      "written_definition": "'actionable lower confidence bound' (prereg Theorem 3, line 193-194)",
+      "actual_code_estimand": "mean - 1.645*s/sqrt(q), i.i.d. normal-approx one-sided bound (E3 form)",
+      "independent_unit": "bank within cell",
+      "information_set": "pilot observables only",
+      "deployment_consumer": "sole gate for ACTIONABLE_OPPORTUNITY (d3b_diagnostic.decide)",
+      "consistency": "NO finite-population correction; degenerate when the pilot is homogeneous; its OC is nevertheless validated empirically by H1/H2/H3 on independent cells"
+    },
+    {
+      "quantity": "V(pi_D3B) / V(K0) / V(oracle)",
+      "written_definition": "cell value under each registered arm",
+      "actual_code_estimand": "E2: mean over the DEPLOYMENT COMPLEMENT banks only (generate_d3b._eval_cell iterates drows; nb = len(dep))",
+      "independent_unit": "cell",
+      "information_set": "realized deployment banks",
+      "deployment_consumer": "H4 NI, H5 rho, lifecycle utility, H*",
+      "consistency": "consistent with the policy's actual scope (the complement)"
+    },
+    {
+      "quantity": "H4 safe-fallback NI",
+      "written_definition": "cohort paired bootstrap / maxT simultaneous band; per-bank independent LCBs may NOT stand in (prereg line 136-140)",
+      "actual_code_estimand": "paired bootstrap over cells actually routed to K0 (d3b_inference)",
+      "independent_unit": "cell",
+      "information_set": "realized deployment banks",
+      "deployment_consumer": "F1 endpoint",
+      "consistency": "does not depend on combined_lcb coverage"
+    },
+    {
+      "quantity": "Safe-K epsilon budget",
+      "written_definition": "epsilon = r_switch(tau)*delta_harm(tau,alpha) <= epsilon_max (Theorem 3)",
+      "actual_code_estimand": "cohort SIMULTANEOUS band m - Z*z_simul*se over calibration banks (d3_safe_k.evaluate_candidates)",
+      "independent_unit": "bank in the calibration fold",
+      "information_set": "calibration observables",
+      "deployment_consumer": "Safe-K tau selection",
+      "consistency": "explicitly a simultaneous cohort band, not a per-bank LCB"
+    },
+    {
+      "quantity": "pilot / diagnostic cost",
+      "written_definition": "diagnostic resource + latency + pilot opportunity cost",
+      "actual_code_estimand": "diagnostic_cost_per_cell + pilot_cost_per_bank * q (generate_d3b._eval_cell cost ledger)",
+      "independent_unit": "cell",
+      "information_set": "design constants",
+      "deployment_consumer": "lifecycle utility and H*",
+      "consistency": "charged on the q PILOT banks while utility is averaged over the N-q DEPLOYMENT banks -- the numerator and denominator populations differ"
+    }
+  ],
+  "method_comparison_NON_EVIDENTIARY": {
+    "label": "NON_EVIDENTIARY_METHOD_SENSITIVITY / NOT_FOR_MODEL_SELECTION",
+    "rows": [
+      {
+        "method": "current normal LCB  mean - 1.645*s/sqrt(q)",
+        "target_estimand": "E3 (i.i.d. superpopulation)",
+        "assumptions": "i.i.d. banks; normal approximation; s^2 estimable",
+        "small_sample_validity": "poor at q=4..8",
+        "zero_variance_handling": "SE=0 -> LCB=point estimate (degenerate)",
+        "supports_cohort_safety": "no",
+        "needs_new_development_data": "no",
+        "is_new_method_or_protocol": "no (status quo)"
+      },
+      {
+        "method": "finite-population corrected interval",
+        "target_estimand": "E1 (fixed 16-bank fleet mean)",
+        "assumptions": "SRSWOR from N=16; variance (1-q/N)S^2/q",
+        "small_sample_validity": "better; still normal-approx",
+        "zero_variance_handling": "still degenerate unless bounded",
+        "supports_cohort_safety": "partial (fleet mean only)",
+        "needs_new_development_data": "no",
+        "is_new_method_or_protocol": "yes"
+      },
+      {
+        "method": "remaining-cohort prediction bound",
+        "target_estimand": "E2 (deployment complement mean)",
+        "assumptions": "SRSWOR; variance S^2(1/q + 1/(N-q))",
+        "small_sample_validity": "moderate",
+        "zero_variance_handling": "requires a variance floor or bounded support",
+        "supports_cohort_safety": "yes (this is the decision-relevant target)",
+        "needs_new_development_data": "no",
+        "is_new_method_or_protocol": "yes"
+      },
+      {
+        "method": "exact hypergeometric / permutation bound",
+        "target_estimand": "E1 or E2",
+        "assumptions": "bounded or discrete per-bank values; exact combinatorics",
+        "small_sample_validity": "exact",
+        "zero_variance_handling": "exact, no degeneracy",
+        "supports_cohort_safety": "yes",
+        "needs_new_development_data": "no",
+        "is_new_method_or_protocol": "yes"
+      },
+      {
+        "method": "bounded empirical-Bernstein",
+        "target_estimand": "E2 or E3",
+        "assumptions": "known bounded range of per-bank gain",
+        "small_sample_validity": "valid non-asymptotically",
+        "zero_variance_handling": "range term keeps the bound non-degenerate",
+        "supports_cohort_safety": "yes",
+        "needs_new_development_data": "no",
+        "is_new_method_or_protocol": "yes"
+      },
+      {
+        "method": "conformal / distribution-free risk control",
+        "target_estimand": "risk of the routing decision",
+        "assumptions": "exchangeability of calibration and deployment cells",
+        "small_sample_validity": "finite-sample valid",
+        "zero_variance_handling": "not variance-based",
+        "supports_cohort_safety": "yes (marginal risk control)",
+        "needs_new_development_data": "calibration set",
+        "is_new_method_or_protocol": "yes"
+      },
+      {
+        "method": "sequential pilot with alpha spending",
+        "target_estimand": "E2",
+        "assumptions": "valid sequential boundary; q grows adaptively",
+        "small_sample_validity": "valid by construction",
+        "zero_variance_handling": "boundary-based",
+        "supports_cohort_safety": "yes",
+        "needs_new_development_data": "yes (adaptive pilots)",
+        "is_new_method_or_protocol": "yes"
+      },
+      {
+        "method": "cost-aware stopping",
+        "target_estimand": "E2 + pilot cost",
+        "assumptions": "explicit cost model and stopping rule",
+        "small_sample_validity": "depends on the base bound",
+        "zero_variance_handling": "inherits the base bound",
+        "supports_cohort_safety": "yes",
+        "needs_new_development_data": "yes",
+        "is_new_method_or_protocol": "yes"
+      }
+    ]
+  }
+}

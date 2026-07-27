@@ -1,0 +1,30 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5B_TEMPLATE_CONFIG_V1",
+  "study_id": "OPAL_FRONTIER_G3_D5B",
+  "study_role": "INDEPENDENT_CORRECTIVE_VALIDATION",
+  "confirmatory": false,
+  "author_signed": false,
+  "development_data_seen": true,
+  "validation_fixture_outcomes_seen_before_freeze": false,
+  "rerun_until_pass_permitted": false,
+  "maximum_independent_validation_runs": 1,
+  "primary_estimand": "FINITE_REGISTERED_MECHANISM_GRID_WITH_FRESH_CAMPAIGN_RANDOMNESS",
+  "secondary_estimand": "SUPERPOPULATION_GENERALIZATION_DESCRIPTIVE_ONLY",
+  "frozen_bundle": {
+    "global_fixed_K": 1,
+    "lambda_safe": 0.8416212335729143,
+    "diagnostic_tau": 0.004514,
+    "tau_percentile": 0.99,
+    "primary_value_model": "GLOBAL_MODEL",
+    "primary_information_regime": "NO_RUNTIME_PROBE",
+    "moe_final_E": 0,
+    "lambda_frontier": [0.0, 0.25, 0.8416212335729143, 1.2815515655446004, 1.6448536269514722, 2.7477813854449926],
+    "banks_per_campaign": 200
+  },
+  "margins": {"epsilon": 0.0133, "rho_min": 0.25, "delta_F": 0.01, "null_fp_max": 0.05, "positive_sensitivity_min": 0.90},
+  "alpha_ledger": {"PC1_NULL_FP": 0.005, "PC1_POS_sensitivity": 0.005, "PC2_PC4_value_maxt": 0.035, "PC5_boundary": 0.005, "total": 0.05},
+  "candidate_design_grid": {"F_null": [65, 90, 120, "CENSUS_NULL"], "F_positive": [44, 65, 90, 120, 180, 240, "CENSUS_POS"], "M_campaigns_per_fixture": [1, 2, 4, 8, 16], "banks_per_campaign": 200},
+  "design_selection_rule": "coverage-valid AND PC1 joint power CP-LCB>=0.80 (point>=0.90) AND value/boundary power; cost-min real bank budget; NO performance-based fixture selection; NO retro-fit from D5 observed rates",
+  "seed_namespace": "OPAL_FRONTIER_G3_D5B_INDEPENDENT_VALIDATION",
+  "frozen_config_note": "no opal_frontier_g3_d5b_frozen.json is produced: the design is NOT feasible (see D5B_DESIGN_RESULT.json / D5B_DESIGN_READINESS.json). No independent validation is run."
+}

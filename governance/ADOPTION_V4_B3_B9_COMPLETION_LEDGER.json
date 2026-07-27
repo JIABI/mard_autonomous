@@ -1,0 +1,265 @@
+{
+  "schema": "ADOPTION_V4_B3_B9_COMPLETION_LEDGER_v1",
+  "order": [
+    "B3_soft_experts",
+    "B4_probe_remainder",
+    "B5_real_factorial",
+    "B6_bootstrap_plan",
+    "B7_independent_hstar",
+    "B9_validator_tests_reanalysis"
+  ],
+  "items": {
+    "B3_soft_experts": {
+      "status": "FIXED_VERIFIED",
+      "modified_files": [
+        "src/opal/soft_experts_v4.py",
+        "src/opal/generate_d2.py"
+      ],
+      "tests": [
+        "SoftExpertsWiringTests.test_soft_value_policy_is_belief_dependent",
+        "test_soft_ood_belief_falls_back_to_global",
+        "test_soft_outer_test_perturbation_invariance",
+        "AdoptionV4Tests.test_soft_experts_manifest_and_fallback"
+      ],
+      "validator_checks": [
+        "soft_expert_support_pass",
+        "soft_k_ledger_consistent"
+      ],
+      "output_artifacts": [],
+      "remaining_failures": [],
+      "done": [
+        "strict nested CV per outer fold (outer_test_excluded_from_selection=true, verified in test + validator)",
+        "belief-dependent soft/global value policy (probe-updated belief changes K, behavior test)",
+        "serializable callable OOF bundle + predict_k_soft + OOD->global fallback",
+        "unified adoption_K routes full_opal/static through soft(E>0) else ridge; both belief-dependent",
+        "validator soft_k_ledger_consistent recomputes per-bank policy K == reservation ledger K (PASS)",
+        "3 behavior tests + manifest test pass"
+      ]
+    },
+    "B4_probe_remainder": {
+      "status": "FIXED_VERIFIED",
+      "modified_files": [
+        "src/opal/reduce_d2.py"
+      ],
+      "tests": [
+        "AdoptionV4Tests.test_probe_omega_per_candidate_identity",
+        "test_probe_omega_reconciliation_and_ci_files",
+        "test_validator_probe_omega_recompute_pass_clean",
+        "test_validator_rejects_broken_omega_identity",
+        "test_validator_rejects_broken_realized_gain",
+        "test_validator_rejects_action_reservation_mismatch"
+      ],
+      "validator_checks": [
+        "probe_option_value_reconciles",
+        "probe_omega_recompute_pass",
+        "soft_k_ledger_consistent"
+      ],
+      "output_artifacts": [
+        "summaries/31_probe_option_value.csv"
+      ],
+      "remaining_failures": [],
+      "done": [
+        "per-candidate raw/probe_omega_ledger.csv with gross/resource/latency/net identity (identity_ok all True)",
+        "CRN-recomputed realized gain full_opal vs static on SHARED env/outcome draws, reconciled to resource ledger operational_utility (0 violations)",
+        "action before/after re-derived from same belief-dependent policy; matches reservation ledger 45/45 both sides (survey NA cell + primary-phi decision cell fix)",
+        "bank-level paired CI (31b realized_gain_all_banks) + conditional CI given action changed",
+        "raw/summary + numeric reconciliation report 31c (4 checks all ok)",
+        "validator INDEPENDENT probe_omega_recompute_pass (identity/raw-summary/decision-action/realized-gain), folded into enforced probe_option_value_reconciles gate",
+        "honest smoke result: 3 probes purchased, 0 action change at primary phi (net EVOI negative) -> CONSISTENT_WITH_ZERO_OPTION_VALUE"
+      ],
+      "bug_fixed": "reducer belief lookup collided across (mode,phi); survey posterior is phi-invariant (phi=NA) while decision is per-phi. Fixed _bfeat to select primary-phi decision cell + NA survey cell; the earlier bank-43 2->1 was a key-collision artifact, true primary-phi action is unchanged."
+    },
+    "B5_real_factorial": {
+      "status": "FIXED_VERIFIED",
+      "modified_files": [],
+      "tests": [
+        "AdoptionV4Tests.test_factorial_is_executed_per_component",
+        "test_probe_option_value_and_factorial(updated)",
+        "test_validator_rejects_duplicate_component_digest",
+        "test_validator_rejects_legacy_arm_alias",
+        "test_validator_rejects_missing_factorial_policy"
+      ],
+      "validator_checks": [
+        "factorial_ablation_complete",
+        "factorial_diagnostics"
+      ],
+      "output_artifacts": [],
+      "remaining_failures": [],
+      "done": [
+        "nine EXECUTED per-component factorial policies = 3 value-model x 3 information, run on primary (mode,phi) CRN draws via compute_path + frozen cost contract (NOT legacy-arm relabeling)",
+        "component registry raw/factorial_component_registry.csv: 6 components (3 value + 3 info), each with a params-derived digest (all distinct)",
+        "assignment ledger raw/factorial_assignment_ledger.csv + resource ledger raw/factorial_resource_ledger.csv (per policy per bank: K, belief digest, operational utility)",
+        "summary 30_factorial_ablation.csv executed operational value + equal-resource contrast vs no-learn/no-probe baseline + lifecycle H-scaling (learned only); 30b_factorial_integrity.csv",
+        "validator independent recompute: 9 distinct policy digests, 6 distinct component digests, 9 distinct pairs, 0 legacy-arm aliases, all executed",
+        "honest smoke: full_panel_probe negative contrast (info not worth it); soft==global (E=0 degradation) but DISTINCT digests/policies"
+      ]
+    },
+    "B6_bootstrap_plan": {
+      "status": "FIXED_VERIFIED",
+      "modified_files": [],
+      "tests": [
+        "AdoptionV4Tests.test_primary_bootstrap_plan_is_real_and_shared",
+        "test_validator_replays_bootstrap_plan",
+        "test_validator_rejects_tampered_bootstrap_plan",
+        "test_validator_rejects_member_name_hash"
+      ],
+      "validator_checks": [
+        "primary_bootstrap_plan_pass",
+        "primary_family_shared_resample_hash_consistent"
+      ],
+      "output_artifacts": [],
+      "remaining_failures": [],
+      "done": [
+        "maxt_family(record_plan=True) records exact per-replicate per-cell sampled bank ids WITHOUT changing the draw sequence",
+        "raw/primary_bootstrap_resample_plan.csv (replicate,cell,position,sampled_bank_id) + raw/primary_bootstrap_plan_manifest.csv (seed,reps,per-cell population,hash)",
+        "shared_resample_hash = canonical hash of SAMPLED BANK IDS (reps x cells x draw order), NOT member names; single shared draw across P1-P4 (02d all members share one hash)",
+        "inference_d2.rebuild_resample_plan_hash replays draw from (population,reps,seed); validator confirms replay_hash==manifest, replay_rows==persisted, family hash singleton==replay, and not_member_name_hash",
+        "primary_bootstrap_plan_pass folded into enforced non-reanalysis checks"
+      ]
+    },
+    "B7_independent_hstar": {
+      "status": "FIXED_VERIFIED",
+      "modified_files": [],
+      "tests": [
+        "AdoptionV4Tests.test_hstar_family_independent_of_c4",
+        "test_hstar_band_inversion_and_censoring",
+        "test_endpoint_marginal_vs_simultaneous_separated",
+        "test_validator_rejects_hstar_seed_collision_with_c4",
+        "test_validator_rejects_endpoint_simultaneous_narrower_than_marginal",
+        "test_hstar_identity_and_censoring(updated)"
+      ],
+      "validator_checks": [
+        "hstar_family_independent_of_c4",
+        "endpoint_marginal_simultaneous_separated",
+        "hstar_identity_pass",
+        "hstar_band_inversion_pass"
+      ],
+      "output_artifacts": [],
+      "remaining_failures": [],
+      "done": [
+        "INDEPENDENT H* max-t family: 2 regimes x 7 phi = 14 operational members, OWN seed (hstar_operational_family) + OWN crit_maxt, separate from the 28-key C4 joint family",
+        "report 27 band inversion uses the H* family simultaneous CI (not c4 per_key); report 28 uses the same H* band; all censoring cases (finite/right-unbounded/no-finite/nonfinite/no-member)",
+        "report 29 friction endpoint = 2-member (active,static) max-t family with MARGINAL (pointwise) and SIMULTANEOUS (max-t) CIs reported SEPARATELY; simultaneous never narrower than marginal",
+        "adoption_boundary_bootstrap_family_manifest carries hstar crit+seed+family_size=14 and records c4 crit/seed for audit; independent_of_c4",
+        "validator: hstar_family_independent_of_c4 (14 members, own seed != c4, report27 uses hstar crit) + endpoint_marginal_simultaneous_separated (both enforced in non-reanalysis gate)",
+        "smoke degeneracy noted: 1 bank/cell -> se=0 -> both crit=0; independence proven structurally (14 vs 28 members, distinct seed), not by crit value"
+      ]
+    },
+    "B9_validator_tests_reanalysis": {
+      "status": "FIXED_VERIFIED",
+      "modified_files": [],
+      "tests": [
+        "test_opal",
+        "test_costaligned_v2",
+        "test_costaligned_v3",
+        "test_adoption_v4",
+        "test_final_gate"
+      ],
+      "validator_checks": [],
+      "output_artifacts": [],
+      "remaining_failures": [],
+      "progress": {
+        "config_cleanup": "DONE (dropped descriptive_sensitivity_grid [720,10000,100000,1000000] incl forbidden 720=eval-size; unified probe cap max_probes_per_bank 8->3 to match max_probe_panel_per_bank=3) across adoption_v4 + _development + _internal_validation",
+        "validator_dataflow_checks": "probe_omega_recompute_pass(4 sub), factorial_diagnostics, primary_bootstrap_plan_pass(5 sub), hstar_family_independent_of_c4, endpoint_marginal_simultaneous_separated, adoption_manifest_complete",
+        "behavior_tests": "24 new (B3:3,B4:6,B5:5,B6:4,B7:6) all pass; 4 suites green: test_opal 150, v2 22, v3 13, adoption_v4 35 = 220 total",
+        "d1_immutability": "37/37 unchanged",
+        "final_gate_script": "governance/adoption_v4_final_gate.py binds readiness to pipeline code hashes; emits READY only when ledger all FIXED_VERIFIED + D1 37/37 + smoke PASS + reanalysis PASS + tests pass",
+        "reanalysis": "IN PROGRESS (full v3 dev raw 720+90 banks); fixed reducer to degrade factorial block on legacy raw (NOT_EXECUTED_IN_REANALYSIS_LEGACY_RAW) instead of crashing on missing factorial ledger",
+        "readiness": "NOT emitted; development_permitted=false until reanalysis PASS confirmed"
+      },
+      "done": [
+        "--development-reanalysis mode in reduce_d2+validate_d2: development seed 20260901 (NOT smoke 7), FULL 2000 reps, run_role=DEVELOPMENT_REANALYSIS_NOT_CONFIRMATORY, smoke_semantics=false, real claims (SEE_21_registered_claim_checks not NOT_EVALUATED_SMOKE)",
+        "validator verifies source: provenance, live source raw unmodified on disk (hash==provenance), input tables byte-identical source->output, bank_count 810, source role development, dev seed != smoke seed, full reps",
+        "runner --reanalyze-v3 now calls --development-reanalysis (never --smoke) and writes reanalysis_provenance.json; reanalyze-v3-smoke keeps --smoke",
+        "validate-only resolves config+flag from the target reduction summary (config hash matched), never smoke-config for dev/reanalysis",
+        "final-gate script: --check-only / --write-readiness, ATOMIC readiness write, real test-evidence binding to code-tree hash, hash binding over 7 modules+runner+3 configs+V2 contract+H registry+ledger+test-evidence",
+        "runner --development calls final-gate --check-only (rejects stale/NOT_READY/hash-mismatch); --gate-check-only supported; smoke-only NO LONGER writes readiness",
+        "config cleanup: dropped descriptive_sensitivity_grid [720,10000,100000,1000000]; unified probe cap max_probes_per_bank 8->3",
+        "data-flow validator checks + adoption_manifest_complete; 5 test suites 225 tests PASS incl test_final_gate mutation tests"
+      ]
+    }
+  },
+  "already_fixed_prior": {
+    "B1": "FIXED_VERIFIED",
+    "B2": "FIXED_VERIFIED",
+    "B4_action_changed": "FIXED_VERIFIED",
+    "B8": "FIXED_VERIFIED"
+  },
+  "code_hashes": {
+    "src/opal/inference_d2.py": "d5646ccc3bd7eb2b",
+    "src/opal/generate_d2.py": "00639ff327ed32dc",
+    "src/opal/reduce_d2.py": "2573f1907c678b01",
+    "src/opal/validate_d2.py": "3b08a3415915b504"
+  },
+  "readiness": "ALL_BLOCKERS_FIXED_VERIFIED; final gate to be written by governance/adoption_v4_final_gate.py",
+  "development_permitted": false,
+  "final_gate_evidence": {
+    "test_evidence": {
+      "path": "reports/adoption_v4_test_gate.json",
+      "sha256": "a0903e5566c9bf6e06b696db999cad40cbf18bce9f5c0ee4df27a15b1ac3412f",
+      "all_passed": true,
+      "total_tests": 225,
+      "code_tree_hash": "a41ae89c1bc3b1d4f6d086e2637016ce4db14fa775dcd174502ce637dbc5e293",
+      "suites": {
+        "test_opal": {
+          "exit": 0,
+          "tests": 150
+        },
+        "test_costaligned_v2": {
+          "exit": 0,
+          "tests": 22
+        },
+        "test_costaligned_v3": {
+          "exit": 0,
+          "tests": 13
+        },
+        "test_adoption_v4": {
+          "exit": 0,
+          "tests": 35
+        },
+        "test_final_gate": {
+          "exit": 0,
+          "tests": 5
+        }
+      }
+    },
+    "reanalysis": {
+      "path": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2",
+      "status": "PASS",
+      "run_role": "DEVELOPMENT_REANALYSIS_NOT_CONFIRMATORY",
+      "source_is_full_development": true,
+      "smoke_semantics": false,
+      "source_ok": true,
+      "source_raw_tree_hash": "a4159b6e67cdc5ecad0ef7816398e9a3aa6afddd8dcca5006f077731f96b931a",
+      "source_bank_count": 810,
+      "source_run_role": "development"
+    },
+    "smoke": {
+      "path": "outputs/opal_g3_d2_adoption_v4_smoke_HREF1000_r2",
+      "status": "PASS",
+      "validation_sha256": "a4d308bd27171a5bf1b127b85373929ce8796adc3641f960b085c693ea2937a0"
+    },
+    "code_hashes": {
+      "src/opal/k_selector_v4.py": "5ba19f32e86d115442b01ba0667c6d78ce449e4a8e91e71cb3b582dce81611e4",
+      "src/opal/soft_experts_v4.py": "228408c6cfdeaf08b15c710d0a00b3ef7c369d59a9aec626b4e739068c88e305",
+      "src/opal/inference_d2.py": "d5646ccc3bd7eb2b4b74448274469eeb06944e6a7c3694548456d5a59077c85f",
+      "src/opal/generate_d2.py": "00639ff327ed32dcc198d74dbf98f5321fb46e5b83db9e45f2fcec850c2aa6e9",
+      "src/opal/reduce_d2.py": "aae930fe716602de6fdd8533c24883b341ae073a90181e7d02f192433bc2d8da",
+      "src/opal/validate_d2.py": "fbafcd61f81ae7dc22d2cf7bd866971fab7a0331b01d4f37e5e6033e25c5f09e",
+      "src/opal/cost_contract.py": "9b345fb9df2c399b941c5e02ca61cb135df9802a572c79cc9d8cf7bb29bd4806",
+      "run_opal_g3_d2_adoption_v4.sh": "d010fee9bb921fcfc4e988422cd3b7809853ade3a1fcf070143de4134227de21"
+    },
+    "config_hashes": {
+      "config/opal_g3_d2_adoption_v4.json": "16713a639b18c19912fbb8126af085fe9bb93fac10ce8345be4828c8f8bc20ff",
+      "config/opal_g3_d2_adoption_v4_development.json": "a0836b9afff2fb9c56d82209c7a2c3741ff6ff3565766e659b66790f10b1c780",
+      "config/opal_g3_d2_adoption_v4_internal_validation.json": "61c984f09c9baff8bd4121af1390375e80bea2d6f6ffc416ddf85a2bf34d3267",
+      "config/opal_g3_d2_v3_reanalysis.json": "a39870873d11cf6213f01f972223f8b0117ebbe45fee06e64d083171e2fdab16"
+    },
+    "contract_registry_hashes": {
+      "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json": "ff1e044a6b049d05bd1e87859763957b846610f700f120cce3fe38566a550669",
+      "governance/H_SCENARIO_REGISTRY_V1.csv": "a947c44a22f0fc881fb4690507ae930bc82032df37b44e90756f9b0d8c041b81"
+    },
+    "d1_immutability": "37/37",
+    "protected_history_changed": []
+  }
+}

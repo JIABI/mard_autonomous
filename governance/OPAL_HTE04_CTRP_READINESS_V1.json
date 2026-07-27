@@ -1,0 +1,21 @@
+{
+  "assignment_freeze_permitted": true,
+  "bindings": {
+    "calibrated_bundle_sha256": "e21f27a08586fcdf634a3aa2dfb4025a0abb97116054c803c98e798961b4b3b0",
+    "calibration_freeze_sha256": "714fc1277e3bdaae298d69c99e27171ee503b34ff4ba20888e73fa319d57ac10",
+    "implementation_freeze_sha256": "dc17ba2eca8d9d45271fc7645739122e38e977c2cf7a649e20618e01f8cf0c43",
+    "implementation_tree_sha256": "60b94cbf238a1c8b39fc5af195728b763efa120776fdc42394ba9747ab173549",
+    "smoke_tree_sha256": "46f5ff24f4fc37d2294f3b5459272b4d4eeb24861557fb545a91f2fd5cc3014d",
+    "test_evidence_sha256": "16810d3ddf6ea7f8522e8bd454bb842a699caf2b1ebe9e3852e40f9db5c1a7b9"
+  },
+  "created_utc": "2026-07-27T01:44:43Z",
+  "independent_evaluation_permitted": false,
+  "locked_evaluation_outcomes_accessed": false,
+  "next_authorized_command": "./run_opal_hte04_ctrp.sh --freeze-assignments",
+  "schema": "OPAL_HTE04_CTRP_READINESS_V1",
+  "status": "READY_TO_FREEZE_HTE04_CTRP_ASSIGNMENTS",
+  "test_evidence": {
+    "failed": 0,
+    "passed": 96
+  }
+}

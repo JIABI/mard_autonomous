@@ -1,0 +1,19 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_LOCK_VALIDATION_CONFIG_V3",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "run_role": "LOCK_VALIDATION_EXTERNAL_SHADOW",
+  "phase": "lock_validation",
+  "output_dir": "outputs/opal_frontier_g3_d5_lock_validation_v3",
+  "fixture_assignment": "governance/OPAL_FRONTIER_G3_D5_FIXTURE_ASSIGNMENT_V3.json",
+  "estimand": "MECHANISM_GRID_REGIME_GENERALIZATION",
+  "baseline_reservation_K": 1,
+  "scientific_evidence_eligible": false,
+  "claims_evaluated": true,
+  "confirmatory": false,
+  "author_signed": false,
+  "new_experiment_started": false,
+  "overwrite_ok": false,
+  "requires_development_adjudication": "OPAL_FRONTIER_G3_D5_DEVELOPMENT_ADJUDICATION_V3.json",
+  "requires_model_config_freeze": "OPAL_FRONTIER_G3_D5_LOCK_MODEL_FREEZE_V3.json",
+  "note": "external shadow validation; non-overlapping seeds/campaigns/banks/CRN/folds; requires an independent development adjudication marker + model/config freeze that this task does not create"
+}

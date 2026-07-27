@@ -1,0 +1,31 @@
+{
+  "extends": "opal_g3_d2.json",
+  "schema_version": "OPAL-G3-D2-EXPLORATORY-FULL-v2",
+  "run_role": "non_evidentiary_exploratory_full",
+  "protocol_status": "EXPLORATORY_FULL_NON_EVIDENTIARY_NOT_AUTHOR_FROZEN",
+  "seeds": {
+    "exploratory_full": 20260831
+  },
+  "governance": {
+    "external_evaluation_authorized": false,
+    "confirmatory_authorized": false,
+    "note": "Full-size exploratory simulation only. It uses a seed distinct from development, internal validation and confirmatory, cannot satisfy a formal phase gate, and must not be reported as frozen or confirmatory evidence."
+  },
+  "d2_inference": {
+    "c1_disposition": "descriptive_feasibility_no_common_support",
+    "equal_resource_target_budget": null,
+    "equal_resource_resource_definition": "full_lifecycle_total_resource=commitment_scaled+spot+decision+delay+probe_information+amortized_training+amortized_characterization",
+    "equal_resource_tolerance": 0.001,
+    "minimum_phase_boundary_shift": null,
+    "phase_boundary_shift_interpretation": "DESCRIPTIVE_PHI_STAR_WITH_SIMULTANEOUS_CONFIDENCE_SET_NO_PASS_FAIL_MARGIN",
+    "c4_role": "descriptive",
+    "c7_primary_oracle": "full_action_space_oracle_descriptive",
+    "c7_estimand": "net_oracle_recovery_after_single_evidence_cost_deduction_with_absolute_cost_gate",
+    "minimum_oracle_recovery_fraction": 0.5,
+    "maximum_information_cost": 4.12745,
+    "minimum_registered_cells": 45,
+    "minimum_banks_per_cell": 16,
+    "margin_status": "EXPLORATORY_PRE_SPECIFIED_NOT_AUTHOR_CONFIRMED",
+    "note": "Exploratory pre-specified values, chosen from design semantics rather than observed outcomes: C1 is descriptive when full-lifecycle supports do not overlap; C4 reports phi* and its simultaneous confidence set without inventing a second regime; C7 requires at least half of full-action-oracle improvement after deducting evidence cost exactly once. The total information-cost ceiling is the registered per-bank training allocation (3.8016) plus characterization (3 x 0.05 = 0.15) plus at most one complete registered probe panel (0.02 + 0.06585 + 0.09 = 0.17585), totaling 4.12745. Formal use still requires author confirmation and a phase freeze."
+  }
+}

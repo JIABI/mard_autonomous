@@ -1,0 +1,39 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_READINESS_V1",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "status": "DESIGN_POWER_INFERENCE_AUDIT_FAILED_NOT_READY_TO_IMPLEMENT",
+  "confirmatory": false,
+  "author_signed": false,
+  "new_experiment_started": false,
+  "design_validation_status": "STAGE2_DESIGN_VALIDATION_PASS",
+  "n_checks": 40,
+  "n_failed": 0,
+  "frozen_campaign_size": 400,
+  "protocol_sha256": "1dbdac08206c3a39213fd2dc39e17f19d125a7f2bfdc56ea017d5b534f930777",
+  "frozen_config_sha256": "b87a3d4af8417107d34a5a06c3ef5bc5de2b4f74c03ea9b8a46bd5c4bd484bce",
+  "freeze_manifest_sha256": "163422c1e819a3e12b832fc7975ef6aa3bd81f96a793c02dd1973affc9e3b633",
+  "lineage_sha256": "fbfbb965d42e49273450f0e61773da92af61b5348c8a46b59645013c7ced6d9c",
+  "stage1_v2_freeze_sha256": "81dc99ba88c3877a684413da91aa643b9f102dc631b2e8c6aa1b5f05193b4587",
+  "d2_freeze_sha256": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+  "code_sha256": {
+    "frontier_stage2_common.py": "02a9f7c7af6a86b84b1f384e05a00d551f8301b4131a89fe82cb50d0f11f6007",
+    "build_truth_regimes.py": "0848361ad104bc4158f1289c233a3a9e747c5a4080c684bac0241b1517882f63",
+    "compute_diagnostic_oc.py": "c739e15e1446be8181794f9b9d528b90dbaf4c3156ed901a0cf5150ff71b3515",
+    "compute_frontier_power.py": "c490cd65a732cf115da503b92511d14110b2dbbbdc66dd583bce3c34c025fd01",
+    "compute_safe_selector_bounds.py": "192bbab200df3c130a03b29739091023b0949c2ab4d028965f7287f8ba6fa8c8",
+    "compute_probe_exploration_power.py": "305ebc21a9b80af6fe9f3f6a8bda4076b6a45e1d82f6382010f8b4445c8da8e9",
+    "compute_adoption_boundary_precision.py": "9a2593b10eb806f0ff0422ead98c9dab9fd2201e86fdeae70bf6d8ec2610e25c",
+    "validate_frontier_stage2_design.py": "e3d6c497a5a91749f2089dfea2ccdc8acc604f0a39631181c9234864f0e2ac2d",
+    "freeze_frontier_stage2.py": "4a62e88c3ad469acf8cf4ad40783e8f8cb44d49420b6fa76dd56f99a3f138829",
+    "run_frontier_stage2_design.sh": "cf0ec304756d9a58b8dfb840142864843c3f7d1aa04be3a28f8922f01fb7cceb"
+  },
+  "next_allowed_action": "implement and validate the OPAL-FRONTIER G3-D5 experiment pipeline (never run from this design stage)",
+  "superseded_by": "OPAL_FRONTIER_G3_D5_STAGE2_POWER_INFERENCE_CORRIGENDUM_V2",
+  "audit_findings": [
+    "max-t claimed in config but power decision used pointwise 1.645*SE LCB; PC4 had no CI and was not in the family",
+    "power certified by 300-sim point proportions (no Monte Carlo CP): NULL FP 0.0367~11/300 has one-sided 95% UCB > 0.05",
+    "bootstrap treated 400 banks as independent (cluster-agnostic) while protocol claims campaign/fixture clustering",
+    "N=400 selected under pointwise/non-cluster/non-max-t criteria; PC5 used ~100 sims"
+  ],
+  "not_ready_reason": "premature READY_TO_IMPLEMENT; power/multiplicity/clustering inference require corrigendum v2"
+}

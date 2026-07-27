@@ -1,0 +1,17 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_SMOKE_CONFIG_V3",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "run_role": "NON_EVIDENTIARY_SMOKE",
+  "phase": "smoke",
+  "output_dir": "outputs/opal_frontier_g3_d5_smoke_v3",
+  "fixture_assignment": "governance/OPAL_FRONTIER_G3_D5_FIXTURE_ASSIGNMENT_V3.json",
+  "estimand": "MECHANISM_GRID_REGIME_GENERALIZATION",
+  "baseline_reservation_K": 1,
+  "scientific_evidence_eligible": false,
+  "claims_evaluated": false,
+  "confirmatory": false,
+  "author_signed": false,
+  "new_experiment_started": false,
+  "overwrite_ok": true,
+  "note": "small non-evidentiary smoke; separate smoke fixtures/seeds; never scientific evidence"
+}

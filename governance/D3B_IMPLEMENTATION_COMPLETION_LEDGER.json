@@ -1,0 +1,62 @@
+{
+  "schema": "D3B_IMPLEMENTATION_COMPLETION_LEDGER_V1",
+  "study_id": "OPAL_S_G3_D3B",
+  "created_utc": "2026-07-23",
+  "scope": "IMPLEMENTATION ONLY under the FROZEN D3B design (freeze hash 26a2fbf1...); no scientific threshold/endpoint/strata/power/cost changed; full development NOT started",
+  "design_freeze_verified": {"manifest": "governance/D3B_DESIGN_FREEZE_MANIFEST.json",
+    "sha256": "26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225", "drift": "NONE"},
+  "modules": {
+    "reuse_wrappers": ["d3b_cost", "d3b_crn", "d3b_features", "d3b_policy", "d3b_safe_k", "d3b_safe_probe", "d3b_state"],
+    "new": ["d3b_environment (5 strata + G_M/G_X/Omega/G_A/eta, oracle-only truth, Bayes-optimal pi_X, identity 0<=G_X<=G_A<=G_M)",
+            "d3b_folds (deterministic stratified allocation)", "d3b_sample_size (frozen power report + preflight + contract)",
+            "d3b_diagnostic (4-state)", "d3b_inference (5-endpoint F1 Holm)",
+            "generate_d3b", "reduce_d3b (14 summaries)", "validate_d3b (46 independent checks)", "d3b_gate"],
+    "runner": "run_opal_s_g3_d3b.sh", "configs": ["config/opal_s_g3_d3b_smoke.json", "config/opal_s_g3_d3b_development.json"],
+    "counterfactual_registry": "governance/D3B_COUNTERFACTUAL_PATH_REGISTRY.json (6 paths)",
+    "sample_size_contract": "governance/D3B_IMPLEMENTATION_SAMPLE_SIZE_CONTRACT.json"
+  },
+  "items": {
+    "D3B_ENVIRONMENT_AND_TRUTH": {"status": "FIXED_VERIFIED", "note": "5 mutually-exclusive/exhaustive strata constructed deterministically; oracle-only truth hashed before training; 0<=G_X<=G_A<=G_M identity holds; eta bands 0.20/0.60 unchanged"},
+    "D3B_OBSERVABLE_FEATURES": {"status": "FIXED_VERIFIED", "note": "learned key (survey_vote, signal_context, freq_bucket); registered-context OOD->K0; oracle-mutation invariance; no k*/G_M/G_A/stratum/oracle in learned features"},
+    "D3B_K0_AND_CROSSFIT": {"status": "FIXED_VERIFIED", "note": "global K0 selected once on K0-selection fold; TRUE cell-level cross-fitting (OOF excludes own cell) + separate final model on policy-training cells only"},
+    "D3B_DIAGNOSTIC_4STATE": {"status": "FIXED_VERIFIED", "note": "ACTIONABLE/NO_OPPORTUNITY/NONACTIONABLE_OR_TOO_LATE/INDETERMINATE; thresholds calibration-only on frozen grid; fail-closed if infeasible; transition excluded from H1/H3; GX+Omega score decomposition"},
+    "D3B_SAFE_K_AND_PROBE": {"status": "FIXED_VERIFIED", "note": "cohort Safe-K simultaneous band + epsilon identity r_switch*delta_harm + switch-rate UCB<=r_max + no-switch fallback; Safe-Probe propensity/no_probe/net-EVOI gate; Omega_net<=0 -> no_probe"},
+    "D3B_SIX_PATHS_AND_CRN": {"status": "FIXED_VERIFIED", "note": "6 registered counterfactual paths; single paired uniform per (bank,episode), action-independent base seed, validator replays it"},
+    "D3B_F1_INFERENCE": {"status": "FIXED_VERIFIED", "note": "5-endpoint family: H1/H2/H3 exact binomial, H4 paired bootstrap NI, H5 joint-inversion recovery; outer Holm; canonical hashed resamples; undefined H5 p=1; no blank / no dev NOT_EVALUATED_SMOKE; F2 FDR + F3 estimation not upgraded to F1"},
+    "D3B_SAMPLE_SIZE_STREAMING": {"status": "FIXED_VERIFIED", "note": "deterministic stratified allocation from frozen power report; runner preflight enforces per-endpoint/per-stratum minima + 20M episode + 64 GiB caps + 1.5x disk; streaming shards + atomic checkpoint + run_state machine + resume w/ hash-drift refusal"},
+    "D3B_VALIDATOR": {"status": "FIXED_VERIFIED", "note": "validate_d3b independently recomputes 46 checks from raw"},
+    "D3B_TESTS": {"status": "FIXED_VERIFIED", "note": "52 behavior/mutation/integration tests PASS; full suite green"},
+    "D3B_SMOKE": {"status": "FIXED_VERIFIED", "note": "./run_opal_s_g3_d3b.sh --smoke-only -> validator PASS 46/46, development_permitted=false; real F1 p-values (H1/H2/H3 rates 100% at smoke n, honestly not yet significant); NOT_EVALUATED_SMOKE not needed"},
+    "D3B_FINAL_GATE": {"status": "FIXED_VERIFIED", "note": "--development --gate-check-only -> PASS, NO output; readiness governance/FINAL_READINESS_OPAL_S_G3_D3B.json (development_permitted=true)"}
+  },
+  "protected_history": {"D1_immutability": "37/37", "D2_raw_fingerprint": "38146e7e... unchanged",
+    "D2_D3_freeze": "intact", "invalid_run": "intact", "v1_calibration_failure": "intact", "D3B_design_freeze": "intact"},
+  "design_freeze_test_hygiene_supersession_v1": {
+    "authorization": "D3B_DESIGN_FREEZE_TEST_HYGIENE_SUPERSESSION_V1",
+    "author_approval_status": "AUTHOR_APPROVED_TEST_HYGIENE_SUPERSESSION_NOT_SIGNED",
+    "resolved_blocker": "D3B_IMPLEMENTATION_BLOCKED_DESIGN_CONTRACT_INCONSISTENT (governance/D3B_IMPLEMENTATION_DESIGN_CONTRACT_CONFLICT.json)",
+    "what_changed": "ONLY the design-test lifecycle assertion: test_no_d3b_experiment_code_present (point-in-time 'no implementation code exists') was replaced by test_d3b_scientific_design_artifacts_unchanged_after_implementation (durable post-implementation invariant that every frozen scientific design artifact is byte-identical).",
+    "v1_freeze_preserved": {"path": "governance/D3B_DESIGN_FREEZE_MANIFEST.json", "sha256": "26a2fbf1fe6a7dcc9c02cd3f102e7ed2186da1b54f442d3a8e28d9ed82526225", "unmodified": true},
+    "v1_design_test_archived": {"path": "governance/archive/D3B_DESIGN_PHASE_TEST_V1_FROZEN.py", "sha256": "68f119ac2f11d0cf27aecf9d79229c8e90d6b09a5511aa65202e1d34e375531d", "byte_identical": true},
+    "active_freeze_v2": {"path": "governance/D3B_DESIGN_FREEZE_MANIFEST_V2.json", "sha256": "9fecd09a483dde88626a6aecdbefa3c965a8695a68a3f379a7cbadab394cfb87"},
+    "addendum": "governance/D3B_DESIGN_FREEZE_SUPERSESSION_ADDENDUM_V1.json",
+    "v1_v2_diff": "governance/D3B_DESIGN_FREEZE_V1_V2_DIFF.json",
+    "scientific_parameter_changes": [], "endpoint_changes": [], "power_changes": [],
+    "truth_strata_changes": [], "cost_changes": [], "sample_size_changes": [],
+    "all_9_scientific_design_artifacts_byte_identical_v1_to_v2": true,
+    "no_bypass_used": "no pytest ignore / deselect / -k / skip / xfail / conftest monkeypatch / renamed implementation files / deleted design test / manual readiness edit",
+    "test_evidence": "governance/D3B_FREEZE_V2_TEST_EVIDENCE.json (466 passed / 0 failed)",
+    "new_smoke_output": "outputs/opal_s_g3_d3b_smoke_freeze_v2 (prior smoke preserved)"
+  },
+  "final_status": {
+    "D3B_DESIGN_FREEZE_V2_SUPERSESSION_COMPLETE": true,
+    "D3B_IMPLEMENTATION_COMPLETE": true,
+    "D3B_FULL_TEST_SUITE_PASS": true,
+    "D3B_SMOKE_VALIDATION_PASS": true,
+    "READY_TO_RUN_OPAL_S_G3_D3B_DEVELOPMENT": true,
+    "development_permitted": true,
+    "full_d3b_development_started": false,
+    "run_command": "./run_opal_s_g3_d3b.sh --development",
+    "resume_command": "./run_opal_s_g3_d3b.sh --development --resume"
+  }
+}

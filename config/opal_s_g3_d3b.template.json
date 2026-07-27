@@ -1,0 +1,104 @@
+{
+  "schema": "opal_s_g3_d3b_config_template_v1",
+  "study_id": "OPAL_S_G3_D3B",
+  "role": "DESIGN_TEMPLATE_NOT_RUNNABLE",
+  "means": "Machine-readable D3B design contract. Scientific thresholds / endpoints / multiplicity / compute caps are FILLED (frozen author inputs). Every numeric development-calibration output is null and is a FUTURE D3B development output — never fabricated, never selected on results.",
+  "provenance": {
+    "new_preregistered_study": true,
+    "not_corrective_rerun": true,
+    "d3_feasibility_conflict": "governance/D3_CORRECTIVE_V2_PC1_CONFLICT.json",
+    "preregistration": "protocol/OPAL_S_G3_D3B_PREREGISTRATION.md",
+    "power_analysis": "protocol/OPAL_S_G3_D3B_POWER_ANALYSIS_V1.md",
+    "author_design_inputs": "design/opal_s_g3_d3b_author_selected_design_inputs.json"
+  },
+
+  "frozen_scientific_thresholds": {
+    "g0": 0.005,
+    "g1": 0.020,
+    "eta_nonactionable_max": 0.20,
+    "eta_actionable_min": 0.60,
+    "S_min_actionable_sensitivity": 0.90,
+    "Sp_min_latent_null": 0.95,
+    "abstention_min_nonactionable": 0.95,
+    "epsilon_max": 0.005,
+    "r_switch_max": 0.20,
+    "rho_actionable_min": 0.50,
+    "p_min": 0.10,
+    "min_action_change": 0.10,
+    "min_net_gain": 0.010,
+    "propensity_floor": 0.20,
+    "tau_grid": [0.0, 0.0025, 0.005, 0.010, 0.020],
+    "diagnostic_threshold_grid": {"low": 0.000, "high": 0.060, "step": 0.001}
+  },
+
+  "truth_strata": {
+    "LATENT_NULL": "G_M < g0",
+    "LATENT_WEAK": "g0 <= G_M < g1",
+    "LATENT_POSITIVE_NONACTIONABLE": "G_M >= g1 and eta <= 0.20",
+    "LATENT_POSITIVE_TRANSITION": "G_M >= g1 and 0.20 < eta < 0.60 (descriptive/mechanistic only)",
+    "LATENT_POSITIVE_ACTIONABLE": "G_M >= g1 and eta >= 0.60",
+    "mutually_exclusive_exhaustive": true,
+    "constructed": "oracle_only_never_opal_outcomes"
+  },
+
+  "diagnostic_states": ["ACTIONABLE_OPPORTUNITY", "NO_OPPORTUNITY", "NONACTIONABLE_OR_TOO_LATE", "INDETERMINATE"],
+  "routing": {"ACTIONABLE_OPPORTUNITY": "Safe-OPAL", "NO_OPPORTUNITY": "K0",
+              "NONACTIONABLE_OR_TOO_LATE": "K0", "INDETERMINATE": "K0"},
+
+  "primary_family_F1_D3B": {
+    "familywise_alpha": 0.05,
+    "multiplicity": "outer_holm_closed_testing",
+    "planning_alpha_per_endpoint": 0.01,
+    "endpoints": [
+      {"id": "H1", "name": "actionable_sensitivity", "stratum": "LATENT_POSITIVE_ACTIONABLE", "test": "one_sided_exact_binomial", "threshold": "P>=0.90", "indeterminate_counts_as": "miss"},
+      {"id": "H2", "name": "latent_null_safe_specificity", "stratum": "LATENT_NULL", "test": "one_sided_exact_binomial", "threshold": "P>=0.95"},
+      {"id": "H3", "name": "nonactionable_safe_abstention", "stratum": "LATENT_POSITIVE_NONACTIONABLE", "test": "one_sided_exact_binomial", "threshold": "P>=0.95"},
+      {"id": "H4", "name": "safe_fallback_non_inferiority", "cohort": "all_K0_routed_cells", "test": "paired_bootstrap_maxT_NI", "threshold": "V(pi_D3B)-V(K0) >= -0.005", "band": "simultaneous"},
+      {"id": "H5", "name": "actionable_opportunity_recovery", "stratum": "LATENT_POSITIVE_ACTIONABLE", "test": "joint_inversion_ratio", "threshold": "rho_A_LCB > 0.50", "undefined_low_oracle_margin": "p=1_conservative_not_deleted"}
+    ]
+  },
+
+  "secondary_families": {
+    "F2_MECHANISTIC": {"control": "registered_FDR", "members": ["eta_response_curve", "T_partial_transition", "information_deficit_GM_minus_GA", "omega_net_activation", "action_change_rate", "safe_k_switching", "phase_boundary_slope", "c2_structural_information_implementation_decomposition"]},
+    "F3_ESTIMATION": {"confirmatory_superiority_claims": false, "members": ["hstar", "phi_H_eta_adoption_surface", "per_T_operating_characteristics", "strict_three_four_state_classification", "cost_decomposition", "lifecycle_sensitivity"]}
+  },
+
+  "probe": {"explicit_no_probe": true, "resource_cost": 0.12, "latency_cost": 0.02,
+            "forced_exploration": true, "propensity_recorded": true, "action_before_after": true,
+            "net_evoi_gate": "Pr(action_change|X)>=p_min AND net_EVOI_LCB>0 AND cost_safety_gate",
+            "omega_net_zero_output": "no_probe_or_abstention_not_failure", "probe_cost_change_allowed": false},
+
+  "hstar": {"formula": "(C_shared + C_pilot) / delta_operational(phi, eta)",
+            "finite_only_if_operational_benefit_positive": true,
+            "censoring_code": "NO_FINITE_HSTAR_NONPOSITIVE_BENEFIT",
+            "H_scenarios": [250, 1000, 3000, 10000, 100000], "H_reference": 1000},
+
+  "structural_identities": {"information_monotonicity": "G_X <= G_A <= G_M",
+                            "actionable_bound": "0 <= G_A <= G_M",
+                            "violation_flag": "CONTRACT_OR_SIMULATOR_DEFECT"},
+
+  "compute_cap": {"max_eval_episodes": 20000000, "max_storage_gib": 64.0},
+  "planned_sizing": {"banks_per_cell": 16, "episodes": 64, "eval_paths": 6, "cv_folds": 4,
+                     "fleet_multiplier": 4,
+                     "per_endpoint_cells": {"H1": 412, "H2": 1244, "H3": 1244, "H4": 10208, "H5": 4268},
+                     "evaluation_cells_by_stratum": {"LATENT_POSITIVE_ACTIONABLE": 4268, "LATENT_NULL": 5104, "LATENT_POSITIVE_NONACTIONABLE": 5104, "LATENT_POSITIVE_TRANSITION": 412, "LATENT_WEAK": 622},
+                     "total_cells": 16184, "total_eval_episodes": 16572416, "counterfactual_rows": 99434496, "approx_storage_gib": 23.71},
+
+  "iterations": {"development_max": 2, "internal_validation": 1, "confirmatory": 1, "external_minimum_claim": 1,
+                 "iteration_1": "oracle_only_truth + diagnostic/K0/Safe-K calibration",
+                 "iteration_2": "forced_exploration_probe_calibration",
+                 "on_primary_failure": "downgrade_to_feasibility_negative_control; no_D3C_D4; no_threshold_change; no_rerun"},
+
+  "future_development_calibration_outputs": {
+    "numeric_K0": null,
+    "numeric_diagnostic_threshold_tau_low": null,
+    "numeric_diagnostic_threshold_tau_high": null,
+    "numeric_safe_k_tau": null,
+    "numeric_probe_gate": null,
+    "numeric_axis_fixtures": null,
+    "numeric_eta_axis_values": null,
+    "development_seeds": null,
+    "value_model_final_hash": null,
+    "status": "FUTURE_D3B_DEVELOPMENT_OUTPUTS_NOT_FABRICATED"
+  }
+}

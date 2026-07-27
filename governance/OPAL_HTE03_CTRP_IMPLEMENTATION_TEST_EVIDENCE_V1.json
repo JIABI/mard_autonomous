@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-07-27T00:54:27Z",
+  "failed": 0,
+  "implementation_tree_sha256": "2753aa53f757f4aaafad053da899a6f5c1eb911f06f7e71961cc79a95ef18973",
+  "passed": 60,
+  "schema": "OPAL_HTE03_CTRP_IMPLEMENTATION_TEST_EVIDENCE_V1",
+  "status": "PASS",
+  "stderr": "",
+  "stdout": "............................................................             [100%]\n60 passed in 2.94s\n",
+  "tests": [
+    "tests/test_hte_exact.py",
+    "tests/test_hte_public_source_audit.py",
+    "tests/test_hte03_ctrp_metadata_audit.py",
+    "tests/test_hte03_ctrp_design.py",
+    "tests/test_hte03_ctrp_development.py"
+  ]
+}

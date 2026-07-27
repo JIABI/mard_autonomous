@@ -3,35 +3,27 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mrad-paper"
-version = "5.2.0"
-description = "R1-R4 reproducibility pipeline for the MRAD mobile-ridge manuscript"
+name = "opal-adaptive-experiment-certification"
+version = "1.0.0"
+description = "Certifying adaptive experimentation from decision-time information"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
 authors = [
-  { name = "Jia Bi" },
-  { name = "Chenyang Zhu" },
+  {name = "Jia Bi"},
+  {name = "Chenyang Zhu"}
 ]
 dependencies = [
-  "numpy>=1.26,<2.3",
-  "scipy>=1.11,<2",
-  "pandas>=2.1,<3",
-  "scikit-learn>=1.4,<2",
-  "matplotlib>=3.8,<4",
-  "pyyaml>=6.0,<7",
+  "numpy==1.26.4",
+  "pandas==2.3.3",
+  "scipy==1.17.1",
+  "matplotlib==3.10.9"
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9", "ruff>=0.5"]
-legacy = ["torch>=2.2", "tqdm>=4.66", "openpyxl>=3.1"]
-
-[project.scripts]
-mrad-paper = "mrad.paper_v5.cli:main"
+dev = [
+  "pytest>=8,<10"
+]
 
 [tool.setuptools.packages.find]
-include = ["mrad*"]
+where = ["src"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"

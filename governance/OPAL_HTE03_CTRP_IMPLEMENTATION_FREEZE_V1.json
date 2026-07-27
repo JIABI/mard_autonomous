@@ -1,0 +1,22 @@
+{
+  "calibration_outcomes_accessed": false,
+  "calibration_runs_permitted": 0,
+  "created_utc": "2026-07-27T00:53:48Z",
+  "design_freeze_sha256": "891b33f69ea8525da6349c0213d982a5f1c0ebc68383c76736260de00075457f",
+  "design_readiness_sha256": "7aa3d6311ccafebcc03fc81936d2e39dce3ef0bf22b5e71b9118ed78e53d6964",
+  "development_outcomes_accessed": false,
+  "development_runs_permitted": 1,
+  "hte04_runs_permitted": 0,
+  "implementation_files": {
+    "run_opal_hte03_ctrp_development.sh": "7180893032c5e3785b314a82aa1f9ff4570279c4cce92ed3e9682574b439ceb6",
+    "src/opal/hte03_ctrp/__init__.py": "812ddf55b2825ffe55607518e48bd34656e98d1f641374ad82bdb2c898b08b4f",
+    "src/opal/hte03_ctrp/development.py": "f5e556b37d9977071c7c332cae2916d27227bcfb5c72c0259635b136d8885a8b",
+    "src/opal/hte03_ctrp/run.py": "e1edfcf36a3f94cc6240a50c8ae41623cd11f5fbace57bdceb31d828aa739712",
+    "src/opal/hte03_ctrp/validate.py": "5afc09b74c77a96292701c88f21e09696be0135ec6b930ab1516160964f821c1",
+    "tests/test_hte03_ctrp_development.py": "987b10abeeba85c5ecaceb7b2278db8f2919569f8bd73b14a02d0c216973c272"
+  },
+  "implementation_tree_sha256": "2753aa53f757f4aaafad053da899a6f5c1eb911f06f7e71961cc79a95ef18973",
+  "locked_evaluation_outcomes_accessed": false,
+  "schema": "OPAL_HTE03_CTRP_IMPLEMENTATION_FREEZE_V1",
+  "status": "IMPLEMENTATION_FROZEN_BEFORE_DEVELOPMENT_OUTCOME_OPENING"
+}

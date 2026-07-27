@@ -1,0 +1,7 @@
+{
+  "calibration_commitment_sha256": "0af91fdd6379d503303e805c2237d23d8729ac4385fefe33bf58a4341bf9501c",
+  "created_utc": "2026-07-25T18:36:44Z",
+  "note": "commitments only; no plaintext seed; secrets live in external files supplied at run time",
+  "schema": "OPAL_FRONTIER_G3_D6_RUN_COMMITMENTS_V1",
+  "validation_commitment_sha256": "653d3ecd42c63104b724477a4c27fcc4776c6ebf0d3dd15fca4e8826831f75a9"
+}

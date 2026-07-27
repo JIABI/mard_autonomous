@@ -1,0 +1,41 @@
+{
+  "K0": 1,
+  "alpha_MC_coverage": 0.01,
+  "assurance_target": 0.8,
+  "author_signed": false,
+  "banks_per_campaign": 200,
+  "binding_claim": "PC1_D6_NULL_RISK_CONTROL: independent-validation UCB(NULL FPR) <= 0.05",
+  "confirmatory": false,
+  "design_axes": {
+    "banks_per_campaign": 200,
+    "campaigns_per_fixture": "design axis",
+    "n_null_risk_lock": "design axis",
+    "n_null_tuning": "design axis",
+    "n_null_val": "design axis",
+    "n_pos_cal": "design axis",
+    "n_pos_val": "design axis"
+  },
+  "epsilon": 0.0133,
+  "experiment_run_permitted": false,
+  "fallback": "ALWAYS_FIXED_K / ABSTAIN",
+  "fpr_target": 0.05,
+  "frozen_score": "D5 per-campaign opportunity statistic (greedy delta vs K0=1)",
+  "knife_edge_registration": "KNIFE_EDGE_REGISTRATION_PROHIBITED",
+  "method": "NEYMAN_PEARSON_CONFORMAL_RISK_CONTROL",
+  "name": "CONSTRAINED_RISK_OPPORTUNITY_DIAGNOSTIC",
+  "note": "design/power/readiness only; frozen config produced by freeze_d6_design after readiness",
+  "point_success_target": 0.9,
+  "population": "CONTINUOUS_MECHANISM_POPULATION_V1",
+  "risk_alpha": 0.005,
+  "role": "PROSPECTIVE_METHOD_REDESIGN_AND_INDEPENDENT_VALIDATION_PLAN",
+  "schema": "OPAL_FRONTIER_G3_D6_TEMPLATE_CONFIG_V1",
+  "seed_namespaces": [
+    "D6_DESIGN_POWER_SIMULATION",
+    "D6_CALIBRATION",
+    "D6_INDEPENDENT_VALIDATION"
+  ],
+  "sensitivity_ci_halfwidth_target": 0.05,
+  "sensitivity_role": "ESTIMATION_ONLY",
+  "study_id": "OPAL_FRONTIER_G3_D6",
+  "threshold_calibration": "SPLIT_NP_TUNING_RISK_LOCK"
+}

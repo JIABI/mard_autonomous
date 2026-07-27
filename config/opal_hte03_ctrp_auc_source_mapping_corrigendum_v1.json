@@ -1,0 +1,49 @@
+{
+  "schema": "OPAL_HTE03_CTRP_AUC_SOURCE_MAPPING_CORRIGENDUM_CONFIG_V1",
+  "status": "CORRECTIVE_SOURCE_MAPPING_TO_FREEZE",
+  "supersedes_implementation_mapping": "v20.data.curves_post_qc.txt::area_under_curve",
+  "source": {
+    "repository": "https://github.com/remontoire-pac/ctrp-reference",
+    "git_commit": "c86e648b266696742a7679361eb2f2f95fcb2ef4",
+    "relative_path": "auc/new-abs-auc-with-qc.txt",
+    "local_path": "external_data/hte/HTE03_CTRP/reference_auc_c86e648b266696742a7679361eb2f2f95fcb2ef4/new-abs-auc-with-qc.txt",
+    "sha256": "00e6b8645cd75fe7a62a742fbfda04ae22fcfbb56b0f0fad3d7fb802f15303bc",
+    "reference_code_local_path": "external_data/hte/HTE03_CTRP/reference_auc_c86e648b266696742a7679361eb2f2f95fcb2ef4/publicRefitCTRPv2AUC.m",
+    "reference_code_sha256": "5d03669e667b209270852a63e05b3d451311c5202beb16a0dfe79907382093cd",
+    "readme_local_path": "external_data/hte/HTE03_CTRP/reference_auc_c86e648b266696742a7679361eb2f2f95fcb2ef4/README.md",
+    "readme_sha256": "cb79f48da3044d1ea8442daefc836c48e67923531290825b873b4a22de7d2492"
+  },
+  "normalized_auc_contract": {
+    "column": "area_under_curve",
+    "normalization": "COMMON_LOG2_CONCENTRATION_RANGE_INTEGRAL_DIVIDED_BY_RANGE",
+    "efficacy": "1_MINUS_NORMALIZED_AUC",
+    "finite_required": true,
+    "hard_interval": null,
+    "outcome_clipping": false,
+    "prediction_clipping": false
+  },
+  "unchanged_scientific_parameters": {
+    "panel": ["26956", "36599", "411737", "56554"],
+    "actions": {"K1": 1, "K2": 2, "K4": 4},
+    "lambda_reference": 0.01,
+    "lambda_sensitivity": [0.0, 0.005, 0.02],
+    "g0": 0.01,
+    "g1": 0.05,
+    "threshold_grid": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0],
+    "bootstrap_family_reps": 500
+  },
+  "corrected_partition_counts": {
+    "DEVELOPMENT": 125,
+    "CALIBRATION": 244,
+    "LOCKED_EVALUATION": 254
+  },
+  "failed_attempt": {
+    "status": "INVALID_IMPLEMENTATION_LEGACY_UNNORMALIZED_AUC_MAPPING",
+    "development_runs_consumed": 0,
+    "output_created": false,
+    "development_freeze_created": false,
+    "calibration_values_parsed": 0,
+    "locked_evaluation_values_parsed": 0
+  }
+}
+

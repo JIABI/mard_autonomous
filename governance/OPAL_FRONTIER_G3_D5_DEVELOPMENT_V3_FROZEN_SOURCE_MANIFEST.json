@@ -1,0 +1,18 @@
+{
+  "config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+  "fixture_assignment_sha256": "d930c79fc5f73bf843ff89cf3f25f423f38e1203568a137948f8a000834f2b2c",
+  "forensic_snapshot_hash": "3ca6b0834adef909b0c5156a54b014975913486b4d591c2c74f62722daa9fcf8",
+  "generation_manifest_hash": "cc3f037e489075620cfcb742b4c58fb1c609e52fa9f7dad6b5018ad7d628928c",
+  "original_reduction_inventory_hash": "6d4c52f3aa6dd2a8b228422e4b17a38574077bc8c3ac0cf6499e7debe50c8416",
+  "original_reduction_status": "SUPERSEDED_BY_CORRECTIVE_REANALYSIS_V1",
+  "original_validation_hash": "da49a470674c5fa35161fe016ff02a694081e1a4d1207f3d47d5c3b564cfb068",
+  "original_validation_status": "SUPERSEDED_BY_CORRECTIVE_REANALYSIS_V1",
+  "precorrection_implementation_code_hash": "507b770169b15ac765e646663fe5507cfeb31c972177983f529a0ac0d3744bd5",
+  "raw_inventory_hash": "36b77ce9de85b28d353eeef0eb9b44666b2896b6a4af86ea34f570492ba6d6f6",
+  "raw_status": "FROZEN_READ_ONLY",
+  "readiness_sha256": "47b5fbf750b8d2373dafaafd413c564d9af8a0a07e1db30e06eb8a316211ff86",
+  "run_status": "DEVELOPMENT_GENERATION_COMPLETED",
+  "schema": "OPAL_FRONTIER_G3_D5_DEVELOPMENT_V3_FROZEN_SOURCE_MANIFEST",
+  "scientific_evidence_status": "PENDING_CORRECTIVE_REANALYSIS",
+  "seed_registry_sha256": "0bb46a43d66414ae6cce076bd40e0426ddef83d62aca404f8da3f0c91cc1f7ca"
+}

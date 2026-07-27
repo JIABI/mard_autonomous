@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-07-24T03:53:06.896111+00:00",
+  "design_manifest_sha256": "8ec534389a770903c13da5b6f3830e20200e805e34ac826eeb1f61fc209b427b",
+  "development_configs": {
+    "iteration_1": "edcaa77e9321898232e62f5037ed9fe1212c2087788c041353905cc9c28d426e",
+    "iteration_2": "a268e63d84c965618a1bd4e19d3fb2136f5cf80ed1f1014e4b3b038c6ebbac2d"
+  },
+  "development_permitted": true,
+  "implementation_manifest_sha256": "270192fcad45e343317b68cbc50cfe3df3d9cfc4487f7b29e0358ef17d2f3af7",
+  "internal_validation_permitted": false,
+  "run_command": "./run_opal_s2_d4.sh --development",
+  "schema": "OPAL_S2_D4_FINAL_READINESS_V1",
+  "smoke_config_sha256": "ad0c041dcfb266b4784392300f20e21d7f19052d2d0ffc1f0a5b5ba581a0de6f",
+  "smoke_output": "<repository>/outputs/opal_s2_d4_smoke",
+  "smoke_validated_tree_sha256": "401a0079686eef2549036082e945ef5f20abd94778421ddb6b5796b5a53ab60e",
+  "smoke_validation_report_sha256": "195083d267e2d9e1fda993c84857ad45c96727203f27ef8612f93189c61524af",
+  "status": "READY_TO_RUN_S2_D4_DEVELOPMENT"
+}

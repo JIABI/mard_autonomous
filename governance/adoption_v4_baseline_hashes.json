@@ -1,0 +1,37 @@
+{
+  "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V1.json": {
+    "sha256": "6c987b72896f98b824de8c7631f46df9d48477685a974f8bb72a0a27b01cef5e",
+    "size": 1747,
+    "mtime": 1784632673.4708626
+  },
+  "config/opal_g3_d2_costaligned_v3.json": {
+    "sha256": "bee10d5b11b6471ce751e3172925c2ff285a396012ac7a00e974eabed61a9c44",
+    "size": 22147,
+    "mtime": 1784646586.5328262
+  },
+  "config/opal_g3_d2_costaligned_v3_development.json": {
+    "sha256": "c84c22969c73a1415d5572b5c8276c0fbd7413209230bdb5363e1e93ac2e62fd",
+    "size": 22141,
+    "mtime": 1784646586.5337558
+  },
+  "FINAL_COSTALIGNED_V3_READINESS.json": {
+    "sha256": "1b95285a3810f473d322608534b9cc7b6470bcb79170fc38ebf278567fe829c0",
+    "size": 838,
+    "mtime": 1784647850.8409767
+  },
+  "outputs/opal_g3_d2_costaligned_v2_development_H100000": {
+    "tree_sha256": "240d229a932f9aa5400419c56a3bfcc0bacc7665ed08f542cccb32e45d51370b",
+    "n_files": 81
+  },
+  "outputs/opal_g3_d2_exploratory_full_rerun_20260721": {
+    "tree_sha256": "ebbd9f752a60b6d6b5c49ca1a31a4c973c52e5f071f75b4fa3b1a0e33ed74733",
+    "n_files": 94
+  },
+  "output_sythetic": {
+    "tree_sha256": "6192240fe30712ee4a28daa5e07a39d5f1a7f59b2095929be72bee0cad83ecea",
+    "n_files": 63
+  },
+  "D1_manifest": {
+    "sha256": "fba4ecfcf919fe088fe68625eb4ab3e65d878f07838b488416e0deda1ecc1a1f"
+  }
+}

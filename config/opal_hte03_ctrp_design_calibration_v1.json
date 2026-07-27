@@ -1,0 +1,213 @@
+{
+  "schema": "OPAL_HTE03_CTRP_DESIGN_CALIBRATION_CONFIG_V1",
+  "protocol_status": "PROSPECTIVE_OUTCOME_BLIND_DESIGN_TO_FREEZE",
+  "source_id": "HTE03_CTRP",
+  "source_version": "CTRPv2.0_2015_ctd2_ExpandedDataset",
+  "formal_hte04_evaluation_permitted": false,
+  "source_root": "external_data/hte/HTE03_CTRP/extracted/CTRPv2.0_2015_ctd2_ExpandedDataset",
+  "source_snapshot": "governance/OPAL_HTE03_CTRP_SOURCE_SNAPSHOT_V1.json",
+  "metadata_audit": "reports/opal_hte03_ctrp_metadata_compatibility_v1/01_metadata_compatibility_summary.json",
+  "files": {
+    "coverage": "v20.data.curves_post_qc.txt",
+    "experiments": "v20.meta.per_experiment.txt",
+    "cell_lines": "v20.meta.per_cell_line.txt",
+    "compounds": "v20.meta.per_compound.txt"
+  },
+  "identifier_projection": {
+    "coverage": [
+      "experiment_id",
+      "master_cpd_id"
+    ],
+    "experiments": [
+      "experiment_id",
+      "master_ccl_id",
+      "snp_fp_status",
+      "growth_mode",
+      "culture_media",
+      "cells_per_well",
+      "baseline_signal"
+    ],
+    "cell_lines": [
+      "master_ccl_id",
+      "ccl_availability",
+      "ccle_primary_site",
+      "ccle_primary_hist",
+      "ccle_hist_subtype_1"
+    ],
+    "compounds": [
+      "master_cpd_id",
+      "cpd_name",
+      "cpd_status",
+      "inclusion_rationale",
+      "gene_symbol_of_protein_target",
+      "target_or_activity_of_compound"
+    ]
+  },
+  "outcome_columns_prohibited_during_design": [
+    "area_under_curve",
+    "apparent_ec50_umol",
+    "pred_pv_high_conc",
+    "p1_center",
+    "p2_slope",
+    "p3_total_decline",
+    "p4_baseline"
+  ],
+  "family": {
+    "key": "master_ccl_id",
+    "experiment_qc_column": "snp_fp_status",
+    "experiment_qc_value": "SNP-matched-reference",
+    "repeat_aggregation_after_authorized_outcome_access": "MEDIAN_WITHIN_FAMILY_COMPOUND",
+    "partition_namespace": "OPAL_HTE03_CTRP_FAMILY_SPLIT_V1",
+    "development_upper": 0.2,
+    "calibration_upper": 0.6
+  },
+  "panel_selection": {
+    "single_agent_only": true,
+    "required_status": "FDA",
+    "required_inclusion_token": "std-of-care",
+    "selection_order": [
+      "NEGATIVE_FAMILY_COVERAGE",
+      "NUMERIC_MASTER_CPD_ID"
+    ],
+    "mechanism_axes": [
+      {
+        "axis": "MICROTUBULE",
+        "target_activity_regex": "microtubule"
+      },
+      {
+        "axis": "TOPOISOMERASE",
+        "target_activity_regex": "topoisomerase"
+      },
+      {
+        "axis": "PROTEASOME",
+        "target_activity_regex": "proteasome"
+      },
+      {
+        "axis": "HDAC",
+        "target_activity_regex": "HDAC|histone deacetylase"
+      }
+    ],
+    "expected_panel_size": 4,
+    "outcome_values_used": false
+  },
+  "decision_observables": {
+    "categorical": [
+      "ccle_primary_site",
+      "ccle_primary_hist",
+      "ccle_hist_subtype_1",
+      "growth_mode",
+      "culture_media"
+    ],
+    "numeric_transform_log1p_median": [
+      "cells_per_well",
+      "baseline_signal"
+    ],
+    "categorical_aggregation": "MODE_LEXICOGRAPHIC_TIE",
+    "missing_category": "<MISSING>",
+    "unseen_category": "<OTHER>",
+    "numeric_imputation": "DEVELOPMENT_MEDIAN_WITH_MISSING_INDICATOR",
+    "prohibited": [
+      "experiment_date",
+      "run_id",
+      "assay_plate_response_statistics",
+      "curve_qc_statistics",
+      "outcomes",
+      "truth_strata",
+      "oracle_headroom"
+    ]
+  },
+  "actions": {
+    "K1": 1,
+    "K2": 2,
+    "K4": 4,
+    "membership": "TOP_K_FROM_FROZEN_DEVELOPMENT_RESPONSE_RANKER",
+    "compound_wells_per_slot": 32
+  },
+  "value_contract": {
+    "efficacy": "1_MINUS_AUC",
+    "auc_required_interval": [
+      0.0,
+      1.0
+    ],
+    "lambda_reference": 0.01,
+    "lambda_sensitivity": [
+      0.0,
+      0.005,
+      0.02
+    ],
+    "formula": "MAX_TOP_K_EFFICACY_MINUS_LAMBDA_TIMES_K_MINUS_1",
+    "monetary_claim_permitted": false
+  },
+  "models": {
+    "response_ranker": "GLOBAL_RIDGE_COMPOUND_INTERACTIONS",
+    "capacity_value_models": "GLOBAL_RIDGE_PER_K",
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "ridge_alpha_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "selection_rule": "ONE_STANDARD_ERROR_LARGER_ALPHA",
+    "prediction_clip": [
+      0.0,
+      1.0
+    ],
+    "bootstrap_family_reps": 500,
+    "bootstrap_seed": 2026072703,
+    "se_floor": 1e-06,
+    "moe_enabled": false,
+    "probe_enabled": false
+  },
+  "fixed_action": {
+    "selection_partition": "DEVELOPMENT_OOF_ONLY",
+    "criterion": "MAX_MEAN_VALUE_ONE_SE_SMALLER_K"
+  },
+  "score": {
+    "formula": "PREDICTED_BEST_K_ADVANTAGE_VS_FIXED_DIVIDED_BY_BOOTSTRAP_SE",
+    "candidate_tie_break": "SMALLER_K",
+    "degenerate_rule": "FORCE_FIXED_K"
+  },
+  "calibration": {
+    "threshold_grid": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0
+    ],
+    "risk_target": 0.05,
+    "risk_alpha": 0.005,
+    "minimum_null_families": 104,
+    "threshold_rule": "SMALLEST_TAU_WITH_EXACT_CP_UCB_AT_MOST_TARGET",
+    "no_eligible_threshold": "ALWAYS_FALLBACK",
+    "sensitivity_binding_threshold": null
+  },
+  "truth_strata": {
+    "g0": 0.01,
+    "g1": 0.05,
+    "null": "ORACLE_HEADROOM_LE_G0",
+    "ambiguous": "G0_LT_ORACLE_HEADROOM_LT_G1",
+    "positive": "ORACLE_HEADROOM_GE_G1"
+  },
+  "locked_evaluation": {
+    "risk_claim_alpha": 0.005,
+    "paired_value_claim_alpha": 0.025,
+    "requires_positive_value_lower_bound": true,
+    "sensitivity_estimation_only": true,
+    "one_time_run": true
+  },
+  "governance": {
+    "development_runs_permitted": 1,
+    "calibration_runs_permitted": 1,
+    "locked_evaluation_runs_permitted_before_hte04_freeze": 0,
+    "panel_changes_after_freeze": false,
+    "threshold_grid_changes_after_freeze": false,
+    "outcome_value_access_during_design": false
+  }
+}
+

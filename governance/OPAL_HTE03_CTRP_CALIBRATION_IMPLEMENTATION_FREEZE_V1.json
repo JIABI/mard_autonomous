@@ -1,0 +1,23 @@
+{
+  "auc_source_corrigendum_freeze_sha256": "fe9c7fd74a2da88bb91868f48854ba3518f6fce2f7ce97eefa4482cb3d635353",
+  "calibration_outcomes_accessed": false,
+  "calibration_runs_permitted": 1,
+  "created_utc": "2026-07-27T01:29:23Z",
+  "development_bundle_sha256": "881efe3906e5b0a06672f16efac98d26b5f8b189c78b06e1b09f112d4d9a177b",
+  "development_freeze_sha256": "1f13f1b60d3f1cbcdaa0c6e2880642610bd5898ca3bf8163d25f600338ff7261",
+  "hte04_runs_permitted": 0,
+  "implementation_files": {
+    "protocol/OPAL_HTE03_CTRP_CALIBRATION_IMPLEMENTATION_PROTOCOL_V1.md": "19436293c37fd943069263be1f63c95551009faafccd2dc4e59caf5fae2cd6f6",
+    "run_opal_hte03_ctrp_calibration.sh": "3980beefadb80c09c5001129d390b41ab10bde1ae287685f8708a01c9ebffd6e",
+    "src/opal/hte03_ctrp_calibration/__init__.py": "4ac073a6d4b8f1ed801360989806096c7587ee0970a18aff124a8128bef77551",
+    "src/opal/hte03_ctrp_calibration/calibration.py": "ebf0a3f38c35e7b1b8079175a82f79f7498b3c53323e24ce1e4ff6de5b9aaeac",
+    "src/opal/hte03_ctrp_calibration/run_calibration.py": "656000cfaf9e2169f0f96da76c4450f132a9fb0aa8f0a045d1fa052a0bc5235e",
+    "src/opal/hte03_ctrp_calibration/validate_calibration.py": "9d5066a4e7c0a317d8aafb4d23586898b3764570dd6f298cb08e802b35ee1167",
+    "tests/test_hte03_ctrp_calibration.py": "3ca2924455af8a83bad97ebb7e2c9c763cef2a0794197a5770c0e9a6d2dcfb3e"
+  },
+  "implementation_tree_sha256": "1f8bae13f75a9d6ea979319c4009b799fd0a57f2a4cc9c5ebe1d051806d6d2d4",
+  "locked_evaluation_outcomes_accessed": false,
+  "protocol_sha256": "19436293c37fd943069263be1f63c95551009faafccd2dc4e59caf5fae2cd6f6",
+  "schema": "OPAL_HTE03_CTRP_CALIBRATION_IMPLEMENTATION_FREEZE_V1",
+  "status": "CALIBRATION_IMPLEMENTATION_FROZEN_BEFORE_OUTCOME_ACCESS"
+}

@@ -1,0 +1,92 @@
+{
+  "actual_formal_calibration_run": false,
+  "actual_independent_validation_run": false,
+  "author_signed": false,
+  "base_conditions": {
+    "audit_only_pass": true,
+    "d6_behavior_tests_ge_30": true,
+    "e2e_calibration_executed": true,
+    "e2e_validation_executed": true,
+    "forward_path_tests_pass": true,
+    "full_regression_pass": true,
+    "no_formal_calibration_output": true,
+    "no_formal_commitment_registry": true,
+    "no_formal_freeze_or_seal": true,
+    "no_formal_validation_output": true,
+    "runtime_hash_gate_tests_pass": true,
+    "scorer_equivalence": true,
+    "smoke_validator_pass": true,
+    "v1_v2_cannot_authorize": true,
+    "zero_history_drift": true
+  },
+  "bound_file_sha256": {
+    "config/opal_frontier_g3_d6_calibration_v1.json": "bef9ec339594b1944511ae1803200a50ef55be61dee98ffe9979d48b9ae7604d",
+    "config/opal_frontier_g3_d6_corrigendum_v1_frozen.json": "d3cd9fd6e78cc78db2c40291decb0936b3d8dd0b0393d44cb06d617ec24a1481",
+    "config/opal_frontier_g3_d6_independent_validation_v1.json": "75d7543f7ad162692861fcfd89d52a2e5aa117822e34acb93c92649f8801309a",
+    "design/frontier_d6/corrigendum_v1/d6c_common.py": "3ae915e2a68c12feb2625cefbc6c38e6420311d5bfcb443bc83dd062df1424d9",
+    "run_opal_frontier_g3_d6.sh": "4a513d3f4cdc4f933a1b28dac0a072b787f883c1b6a1b9ef93e97d5fee4a0d61",
+    "src/opal/frontier_d6_common.py": "2495762e02749d1e8a88e9a25037a96f3bf71c8bf78d4d1896e8e46f661779d3",
+    "src/opal/frontier_d6_gate.py": "7a232b17218b83e30babc4d2fb580949af9495b27132c1271f1e0b57cc98a285",
+    "src/opal/generate_frontier_d6.py": "f867d9400ba95c8621d0aa23014b028033f29bdedceb23fd11d2eb7a7a6ce49b",
+    "src/opal/reduce_frontier_d6.py": "39473da1b877a8a9f483220d5ae74f0924aa16a942b3da2341f4f4e81a8e8d58",
+    "src/opal/validate_frontier_d6.py": "cd319d18794acae64bda5a04d46dbf40de4a5e629a9ca51cf6ebfc296608faaa",
+    "tests/test_frontier_d6_formal_execution_v2.py": "e35927e82cf63268a008f32fa8e060529fca691d9e87a84c6fd206c9fb472bb4",
+    "tests/test_frontier_d6_runtime_hash_gate_v3.py": "6342e53a31ba18c77c893e00c0702ec84bff4aa89e6c57eb55e6bfe91f91e6c5"
+  },
+  "calibration_config_sha256": "bef9ec339594b1944511ae1803200a50ef55be61dee98ffe9979d48b9ae7604d",
+  "calibration_run_permitted": false,
+  "code_tree_sha256": "e4d36373cc723160b273ca51c01ec3f3c23f5b89e8bd227240bfd62cd5d09386",
+  "created_utc": "2026-07-25T18:28:26Z",
+  "experiment_run_permitted": false,
+  "frozen_config_sha256": "d3cd9fd6e78cc78db2c40291decb0936b3d8dd0b0393d44cb06d617ec24a1481",
+  "frozen_scorer_sha256": "3ae915e2a68c12feb2625cefbc6c38e6420311d5bfcb443bc83dd062df1424d9",
+  "implementation_permitted": true,
+  "independent_validation_permitted": false,
+  "next_step": "author runs the external SECRET seed ceremony; this task created no seed and ran no formal calibration/validation",
+  "not_ready_reasons": [],
+  "readiness_marker": "READY_FOR_D6_SECRET_SEED_CEREMONY",
+  "runtime_hash_gate_enforced_at_calibration_start": true,
+  "runtime_hash_gate_enforced_at_validation_start": true,
+  "runtime_hash_gate_enforced_before_calibration_publish": true,
+  "runtime_hash_gate_enforced_before_validation_publish": true,
+  "runtime_hash_gate_test_evidence": {
+    "path": "<repository>/governance/OPAL_FRONTIER_G3_D6_RUNTIME_HASH_GATE_TEST_EVIDENCE_V3.json",
+    "sha256": "d2efa74e0733128863cbafcdfad557a9cac6eac420684fc1b1e6c85a6409ee47"
+  },
+  "schema": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V3",
+  "status": "D6_RUNTIME_HASH_GATE_V3_FIXED_VERIFIED",
+  "supersedes": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V2 (via ..._V2_SUPERSESSION)",
+  "test_evidence": {
+    "d6_behavior_tests_passed": 35,
+    "end_to_end": {
+      "calibration_banks": 128000,
+      "calibration_fixtures": 640,
+      "calibration_lock_status": "CALIBRATION_LOCK_PASSED",
+      "calibration_published": true,
+      "calibration_ran": true,
+      "calibration_validator": "D6_FORMAL_VALIDATION_PASS",
+      "validation_banks": 180000,
+      "validation_fixtures": 900,
+      "validation_primary_status": "SUPPORTED",
+      "validation_published": true,
+      "validation_ran": true,
+      "validation_validator": "D6_FORMAL_VALIDATION_PASS"
+    },
+    "forward_path_tests": {
+      "failed": 0,
+      "file": "tests/test_frontier_d6_formal_execution_v2.py",
+      "passed": 27
+    },
+    "full_regression_tests_passed": 863,
+    "runtime_hash_gate_tests": {
+      "failed": 0,
+      "file": "tests/test_frontier_d6_runtime_hash_gate_v3.py",
+      "passed": 21
+    }
+  },
+  "v2_supersession": {
+    "path": "<repository>/governance/OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V2_SUPERSESSION.json",
+    "sha256": "ad85f0086728b2872a85649c9514a815572831da207b090bb3c05b97e8ac26a2"
+  },
+  "validation_config_sha256": "75d7543f7ad162692861fcfd89d52a2e5aa117822e34acb93c92649f8801309a"
+}

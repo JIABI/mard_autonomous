@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-07-25T04:56:26Z",
+  "design_task_creates_final_validation_seed": false,
+  "exposure_location": "design/frontier_d6/continuous_population.py:_VALIDATION_MASTER_SEED_PLAINTEXT",
+  "future_run_gate_requirement": "the final validation seed (secret) and its commitment must be supplied by the user or an independent seed ceremony at the future run gate; it is NOT created in this design task.",
+  "new_validation_seed_not_yet_created": true,
+  "no_hardware_blinding_claimed": true,
+  "old_commitment_sha256": "d69701ee6fe9d199f96e9e3853e840a17a8e20a038424f3f133d23212302c551",
+  "old_commitment_valid": false,
+  "old_validation_seed_status": "EXPOSED_IN_SOURCE_INVALIDATED",
+  "schema": "OPAL_FRONTIER_G3_D6_VALIDATION_SEED_REVOCATION_V1"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "OPAL_FRONTIER_G3_D5_DEVELOPMENT_CONFIG_V3",
+  "study_id": "OPAL_FRONTIER_G3_D5",
+  "run_role": "DEVELOPMENT",
+  "phase": "development",
+  "output_dir": "outputs/opal_frontier_g3_d5_development_v3",
+  "fixture_assignment": "governance/OPAL_FRONTIER_G3_D5_FIXTURE_ASSIGNMENT_V3.json",
+  "estimand": "MECHANISM_GRID_REGIME_GENERALIZATION",
+  "baseline_reservation_K": 1,
+  "scientific_evidence_eligible": false,
+  "claims_evaluated": true,
+  "confirmatory": false,
+  "author_signed": false,
+  "new_experiment_started": false,
+  "overwrite_ok": false,
+  "F_null_cal": 24, "F_null_val": 24, "F_pos_cal": 24, "F_pos_val": 24,
+  "M_cal": 1, "M_val": 2, "banks_per_campaign": 200,
+  "campaigns_per_outer_study": 144, "banks_per_outer_study": 28800,
+  "requires_gate": "OPAL_FRONTIER_G3_D5_IMPLEMENTATION_V3_READINESS.json",
+  "note": "formal development; only runs after the implementation readiness gate passes and never in the implementation task"
+}

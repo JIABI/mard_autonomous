@@ -1,0 +1,27 @@
+{
+  "active_count": 0,
+  "assignment_output_files": {
+    "raw/locked_policy_assignment_preoutcome.csv": "bab531963a5526ecd6eec9cf6356b185c031855874f605b3c171d10708d59222",
+    "reports/assignment_summary.json": "03c15c98cd8f7f25ecb649f2d5030c2d291648b852294c5bcf3a088c3db6aa6d",
+    "reports/manifest.json": "4cfb69cf5478133970f926a87bbbb54e654963a78a7ed0884cbfbd2922b85fc7",
+    "reports/preoutcome_assignment_seal.json": "593a0f47041730c8888180349d855f8a55f1088967515abcbeec5c339dc3ef63",
+    "reports/validation_report.json": "1d2e8e15459a6314ffc37d1c9ece78a1c7465de66b2f3abbdcaa80c58eaa9090"
+  },
+  "assignment_output_tree_sha256": "6b5d36a492a95dec2da37ad3f574b28ac042c0e67bb451a67f532b9c707d6c53",
+  "assignment_sha256": "bab531963a5526ecd6eec9cf6356b185c031855874f605b3c171d10708d59222",
+  "calibrated_bundle_sha256": "e21f27a08586fcdf634a3aa2dfb4025a0abb97116054c803c98e798961b4b3b0",
+  "calibration_freeze_sha256": "714fc1277e3bdaae298d69c99e27171ee503b34ff4ba20888e73fa319d57ac10",
+  "created_utc": "2026-07-27T01:44:50Z",
+  "fallback_count": 254,
+  "implementation_readiness_sha256": "373a8a314aadafad4823549d06f6135db852fc12bfa06e49eab916dbb240e9e4",
+  "implementation_tree_sha256": "60b94cbf238a1c8b39fc5af195728b763efa120776fdc42394ba9747ab173549",
+  "independent_evaluation_runs_consumed": 0,
+  "independent_evaluation_runs_permitted": 1,
+  "locked_evaluation_outcomes_accessed": false,
+  "n_locked_families": 254,
+  "next_authorized_step": "run the one-time HTE04 locked measured-outcome evaluation",
+  "normalized_auc_source_sha256": "00e6b8645cd75fe7a62a742fbfda04ae22fcfbb56b0f0fad3d7fb802f15303bc",
+  "schema": "OPAL_HTE04_CTRP_ASSIGNMENT_FREEZE_V1",
+  "selected_tau": 0.5,
+  "status": "FROZEN_HTE04_ASSIGNMENTS_BEFORE_LOCKED_OUTCOME_ACCESS"
+}

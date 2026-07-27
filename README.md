@@ -1,208 +1,139 @@
-# MRAD R1--R4 reproducibility package
+# OPAL
 
-This repository contains runnable code for all four Results subsections of **“Recoverable innovation qualifies repeated adaptation in mobile-ridge experimental design.”** It provides two deliberately separate workflows:
+## Certifying adaptive experimentation from decision-time information
 
-1. **Published-analysis reproduction** rebuilds summaries, figures and tables from the immutable numbered source ledgers.
-2. **Scientific v5.2 reconstruction** generates new source ledgers from an explicit three-coordinate, three-decision simulator and executes R1--R4 end to end.
+OPAL is a decision-theoretic and statistical framework for deciding whether
+adaptive experimental capacity is supported by the information available when
+the deployment decision must be made.
 
-The historical v5 source-ledger generator was not included with the supplied paper. The v5.2 simulator is therefore not presented as a recovered historical generator, and published headline numbers are never used as generator inputs. See `AUDIT_CODE_TO_PAPER.md` before interpreting a newly generated run.
+The framework separates five questions that are often conflated:
 
-## 中文快速开始
+1. **Opportunity:** would different experimental units benefit from different
+   capacity decisions if their relevant state were known?
+2. **Certifiability:** can decision-time observations identify that
+   heterogeneity with controlled error?
+3. **Action:** can a learned policy improve on a frozen comparator after probe,
+   latency and execution costs?
+4. **Fallback:** when the evidence is insufficient, can the method return to a
+   prespecified fixed action with an auditable safety guarantee?
+5. **Adoption:** is any operational improvement large enough to amortize shared
+   development and training costs?
 
-```bash
-# 1. 安装（只需一次）
-./scripts/bootstrap.sh
+This repository contains the complete code used for the manuscript
+**“Certifying adaptive experimentation from decision-time information”**. It
+includes simulators, exact finite-population calculations, constrained-risk
+calibration, policy evaluation, measured-outcome archive adapters, protocols,
+validators, tests and phase-specific runners.
 
-# 2. 快速检查完整流程（小样本，不是论文最终结果）
-./scripts/run_smoke.sh
+## Scientific scope
 
-# 3. 跑新的、完整的 v5.2 四部分实验
-./scripts/reproduce_paper.sh --mode paper_v5_2_complete
-```
+OPAL is a certification framework, not a claim that a complex adaptive policy
+must outperform a fixed policy. The reported analyses include:
 
-分别运行四个 subsection：
+- a retrospective capacity-selector risk–return frontier;
+- an exact finite-campaign certification boundary;
+- held-out simulator false-activation control;
+- physical-archive score/action/fallback constructibility;
+- a prospectively partitioned offline exact-outcome evaluation on measured
+  Cancer Therapeutics Response Portal responses.
 
-```bash
-./scripts/run_r1.sh --run-dir runs/r1
-./scripts/run_r2.sh --run-dir runs/r2
-./scripts/run_r3.sh --run-dir runs/r3
-./scripts/run_r4.sh --run-dir runs/r4
-```
-
-这些脚本会自动补齐当前 subsection 的前置步骤，并且只写入指定的 `runs/<run_id>/`；不会覆盖原始 CSV。
-
-如果目标是**精确重做当前论文的数据分析和作图**，应使用已有的冻结 files 1--12，而不是声称重新生成它们：
-
-```bash
-./scripts/reproduce_frozen_analysis.sh \
-  /path/to/paper/output/statistics \
-  /path/to/final/data_corrections \
-  runs/frozen_analysis
-```
-
-第二个目录必须包含最终修正的：
-
-- `file12_manifest_v51.csv`
-- `file13_promoted.csv`
-- `file18_promoted.csv`
-
-## Install
-
-Python 3.11 is the registered runtime.
-
-```bash
-./scripts/bootstrap.sh
-source .venv/bin/activate
-```
-
-Equivalent manual install:
-
-```bash
-python3.11 -m venv .venv
-.venv/bin/pip install -e '.[dev]'
-```
-
-A Conda definition is also supplied:
-
-```bash
-conda env create -f environment.yml
-conda activate mrad-paper-v5
-```
-
-CPU/fp64 is the reproducibility baseline. The paper-facing pipeline does not require a GPU or PyTorch. The older retained modules may require dependencies from the optional `legacy` extra.
-
-## The four experiments
-
-| Subsection | Scientific question | Main executable | Source/summary files |
-|---|---|---|---|
-| R1 | Does later history change the action-relevant projection? | `experiments/r1_recoverability/run.py` | 4, 5, 6 → 13 |
-| R2 | Does recoverable innovation remain positive under uncertainty and pass qualification? | `experiments/r2_qualification/run.py` | 1, 2, 7, 8 → 14, 15, 19 |
-| R3 | Does gated MRAD improve policy value and satisfy the transport audit? | `experiments/r3_policy_transport/run.py` | 3, 9, 10 → 16, 17 |
-| R4 | Does conditional value survive population routing and prospective shift? | `experiments/r4_population_drift/run.py` | 3, frozen calibration, 11 → 18 |
-
-### R1: recoverable innovation
-
-- Creates a genuine three-coordinate, three-decision environment.
-- Fits one-look and adaptive multi-output ridge projections on two disjoint bank folds.
-- Evaluates both fits on registered fold 3.
-- Writes the long projection ledger and a curvature Hessian derived from the instrument forward Jacobian.
-- Computes naive, cross-fit and held-out-risk estimators without clipping negative cross-fit values or confidence bounds.
-
-### R2: certificate and qualification
-
-- Scans `alpha = 0.005, 0.01, 0.025, 0.05, 0.1, 0.2`.
-- Implements `psi=max(D-2*sqrt(D)*w-eta, 0)` and checks alpha monotonicity.
-- Generates the constructed coverage event by explicit rejection conditioning; `covered` is recomputed from the accepted draw.
-- Runs canonical refinement and checks both `J_refined >= J_base` and `J_refined-J_base >= S` pathwise.
-- Implements Stage A/B/C and the documented `Agresti_Min_v1` paired interval.
-
-### R3: policy and transport
-
-All nine policies have separate implementations and declared information sets. A policy-access audit is written to `reports/policy_information_access.csv`. Paired comparisons use common latent episodes and outcome uniforms. Deployment modes (`full`, `ridge_frozen`, `clock_only`) are separate seed-matched executions. The identity-scale calibration explicitly uses `V=J`, `g(J)=J`, `g'=1`.
-
-### R4: coverage and drift
-
-Confirmatory `c`, `D_cond` and `D_route` are written to an immutable calibration artifact before the future runner starts. The future runner reads that artifact but does not refit or reweight it. The optional `run_drift_grid.py` writes to a separate exploratory directory and never enters the registered one-shift paper result.
-
-## Full commands
-
-```bash
-# Fast wiring check; reduced counts are labelled smoke.
-./scripts/run_smoke.sh
-
-# New scientifically specified generator, complete 3-time decision ledger.
-./scripts/reproduce_paper.sh \
-  --mode paper_v5_2_complete \
-  --run-dir runs/paper_v5_2
-
-# Historical public schemas and 1,000-row time-1 decision export.
-# Strict reconciliation fails closed if generated values differ.
-./scripts/reproduce_paper.sh \
-  --mode frozen_v5_compat \
-  --run-dir runs/frozen_compat \
-  --reference reference/frozen_v5_1
-```
-
-Direct Python form:
-
-```bash
-python -m mrad.paper_v5.cli \
-  --config configs/paper_v5.yaml \
-  --mode paper_v5_2_complete \
-  --through r4 \
-  --run-dir runs/paper_v5_2
-```
-
-Use `--skip-figures` when generating ledgers only.
-
-## Output layout
-
-Every run is isolated:
-
-```text
-runs/<run_id>/
-  statistics/   numbered files 1--19
-  figures/      4 main, 5 Extended Data, 6 Supplementary vector PDFs
-  tables/       machine-readable CSV, LaTeX fragments, claims.json
-  logs/
-  manifest/     coverage provenance, frozen calibration, hashes, run metadata
-  reports/      access audit, number checks, reconciliation
-```
-
-The original paper data are read-only references. No command writes to a supplied source directory unless the user explicitly runs a validated promotion workflow.
-
-## Published analysis from frozen ledgers
-
-The published package supports analysis reproduction even though it does not support historical data-generation reproduction.
-
-`reproduce_frozen_analysis.sh` performs these steps:
-
-1. copies files 1--11 and final corrected files 12/13/18 into a run-local reference;
-2. records the ordered schema and row counts;
-3. regenerates files 13--19 from files 1--11 and auditable metadata;
-4. compares generated summaries against the final reference and refuses promotion on any mismatch;
-5. regenerates all vector figures, tables and the claims map.
-
-The source ledgers are never edited in place.
-
-## Configuration and determinism
-
-All scientific parameters live in `configs/paper_v5.yaml`, including cohort composition, instrument Jacobians, class dynamics, fold training, confidence radii, gate thresholds, policy budgets, transport calibration and future shift. Hierarchical seeds are SHA-256-derived from semantic paths, so loop order and parallel execution do not change an existing random stream.
-
-Do not add published effects to the YAML. Published values are isolated in `paper/published_claims_v5_1.json` for regression checking only.
-
-## Validation
-
-```bash
-pytest
-
-python analysis_code/check_manuscript_numbers.py \
-  --statistics runs/frozen_analysis/statistics \
-  --report runs/frozen_analysis/reports/manuscript_numbers.json
-```
-
-For a new v5.2 scientific run, add `--allow-versioned-differences`; the checker then writes `proposed_claims_patch.json` rather than pretending the old prose still matches.
-
-## Important limitations
-
-- The 19 supplied CSVs are author-generated simulation ledgers, not measurements from a physical instrument.
-- Exact historical generation of files 1--11 is impossible from the supplied materials because the v5 generator and its registered environment were absent.
-- `paper_v5_2_complete` is a transparent replacement experiment. Its numerical results must be reported as v5.2 results and may require manuscript changes.
-- `frozen_v5_compat` describes schema/export compatibility, not guaranteed numerical identity.
-- Constructed certificate coverage is a theorem-domain event, not an empirical confidence-sequence calibration study.
-- The privileged policy is non-deployable and is kept separate from deployable comparisons.
+The physical-archive analysis does not establish causal physical-policy value.
+The CTRP analysis is an offline assay-capacity abstraction, not an online
+treatment recommendation, clinical validation or prospective facility
+deployment.
 
 ## Repository map
 
-```text
-mrad/paper_v5/                  paper-facing scientific implementation
-experiments/r1_.../run.py       four Results-subsection entry points
-analysis_code/                  reductions, tables, claims and reconciliation
-plot_code/revised_figures.py    final evidence-first vector figures
-configs/paper_v5.yaml           complete registered configuration
-scripts/                        installation and one-command runners
-tests/                          invariant and statistical unit tests
-mrad/*.py                       retained earlier code, excluded from R1--R4 imports
+| Path | Contents |
+|---|---|
+| `src/opal/` | OPAL models, inference, simulators, reducers and validators |
+| `src/publicdata/` | Public physical-archive inspection utilities |
+| `config/` | Frozen, development, smoke and template configurations |
+| `protocol/` | Study protocols and prespecified claim boundaries |
+| `governance/` | Design freezes, readiness records and corrective provenance |
+| `design/` | Exact calculations, power analyses and design certificates |
+| `analysis/` | Read-only diagnostic and estimand audits |
+| `tests/` | Source-only and evidence-bound test suites |
+| `scripts/` | Release, audit and validation helpers |
+| `run_*.sh` | Phase-specific workflow entry points |
+
+Generated outputs, raw third-party datasets, private seeds, credentials,
+non-evidentiary smoke products and abandoned Remote Lab preparation materials
+are intentionally excluded.
+
+## Installation
+
+The reported CPU environment used Python 3.11.5.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
 ```
 
-For the design decisions and the historical mismatch, read `AUDIT_CODE_TO_PAPER.md`, `V5_2_CORRECTIONS.md` and `COMPLETION_REPORT.md`.
+`requirements.txt` contains the pinned scientific dependencies used by the
+reported analyses. `requirements_lock.txt` also records the Python runtime.
+
+## Source-only verification
+
+The public source checkout can be tested without downloading the evidence
+record:
+
+```bash
+./scripts/test_public_source.sh
+```
+
+This exercises the core simulator, cost contracts, inference, governance,
+generation/reduction integration and outcome-blind exact-evaluation components.
+
+Some tests intentionally replay frozen outputs or verify byte-level historical
+immutability. Those tests require the companion evidence record to be
+reconstructed at the paths documented in `EVIDENCE_RECONSTRUCTION.md`. A
+missing evidence directory is therefore not a scientific test failure.
+
+## Evidence and data
+
+The GitHub repository contains code only. The companion Zenodo deposits are:
+
+- **OPAL: software and reproducible analysis code**
+- **OPAL: evidence package and source data**
+
+The evidence record contains frozen result ledgers, exact certificates,
+validation reports, figure-source tables and a result-to-source map. Raw CTRP
+and Causal Chambers distributions are not redistributed. Their public source
+locations, pinned versions and checksums are documented in
+`DATA_AVAILABILITY.md`.
+
+Formal evidence is immutable. Reproduction runs must write to a new output
+directory and must not overwrite a deposited validation or locked-evaluation
+record.
+
+## Principal workflow entry points
+
+| Analysis | Entry point |
+|---|---|
+| Selector frontier and corrected execution audit | `design/frontier_reanalysis/run_stage1_frontier.sh` |
+| Finite-campaign certification | `run_opal_s2_d4.sh` |
+| Held-out risk-control validation | `run_opal_frontier_g3_d6.sh` |
+| Physical-archive constructibility | `run_opal_study4p.sh` |
+| CTRP metadata and design | `run_opal_hte03_ctrp.sh`, `run_opal_hte03_ctrp_design.sh` |
+| CTRP development and calibration | `run_opal_hte03_ctrp_development.sh`, `run_opal_hte03_ctrp_calibration.sh` |
+| Locked CTRP exact-outcome evaluation | `run_opal_hte04_ctrp.sh` |
+
+Each formal runner is fail-closed and may require a frozen configuration,
+source snapshot, seed commitment or predecessor seal. Read its corresponding
+protocol before execution.
+
+## Citation
+
+Please cite the accompanying manuscript and the Zenodo software and evidence
+records. A machine-readable citation template is provided in `CITATION.cff`;
+reserved DOI placeholders must be completed before the public GitHub release.
+
+## Licence
+
+No open-source licence has been assigned automatically. The authors must select
+and add a licence before making this repository public. Until then, the absence
+of a licence means that reuse permission has not been granted.
+

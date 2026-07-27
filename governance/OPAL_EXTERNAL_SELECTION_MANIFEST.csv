@@ -1,0 +1,2 @@
+salt,generated_utc,candidates,selected,frozen_families,family_count,bank_count,power_requirements_satisfied,note
+OPAL-G3-PUBLIC-DATA-20260720-v1,2026-07-20T05:09:18.257592+00:00,64,0,[],0,0,False,eligible pool empty: no external benchmark/task passed fail-closed provenance/compatibility

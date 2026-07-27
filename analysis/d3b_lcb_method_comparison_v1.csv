@@ -1,0 +1,9 @@
+method,target_estimand,assumptions,small_sample_validity,zero_variance_handling,supports_cohort_safety,needs_new_development_data,is_new_method_or_protocol
+current normal LCB  mean - 1.645*s/sqrt(q),E3 (i.i.d. superpopulation),i.i.d. banks; normal approximation; s^2 estimable,poor at q=4..8,SE=0 -> LCB=point estimate (degenerate),no,no,no (status quo)
+finite-population corrected interval,E1 (fixed 16-bank fleet mean),SRSWOR from N=16; variance (1-q/N)S^2/q,better; still normal-approx,still degenerate unless bounded,partial (fleet mean only),no,yes
+remaining-cohort prediction bound,E2 (deployment complement mean),SRSWOR; variance S^2(1/q + 1/(N-q)),moderate,requires a variance floor or bounded support,yes (this is the decision-relevant target),no,yes
+exact hypergeometric / permutation bound,E1 or E2,bounded or discrete per-bank values; exact combinatorics,exact,"exact, no degeneracy",yes,no,yes
+bounded empirical-Bernstein,E2 or E3,known bounded range of per-bank gain,valid non-asymptotically,range term keeps the bound non-degenerate,yes,no,yes
+conformal / distribution-free risk control,risk of the routing decision,exchangeability of calibration and deployment cells,finite-sample valid,not variance-based,yes (marginal risk control),calibration set,yes
+sequential pilot with alpha spending,E2,valid sequential boundary; q grows adaptively,valid by construction,boundary-based,yes,yes (adaptive pilots),yes
+cost-aware stopping,E2 + pilot cost,explicit cost model and stopping rule,depends on the base bound,inherits the base bound,yes,yes,yes

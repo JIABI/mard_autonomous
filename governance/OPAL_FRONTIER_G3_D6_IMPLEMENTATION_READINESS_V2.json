@@ -1,0 +1,78 @@
+{
+  "actual_formal_calibration_run": false,
+  "actual_independent_validation_run": false,
+  "author_signed": false,
+  "bound_file_sha256": {
+    "config/opal_frontier_g3_d6_calibration_v1.json": "bef9ec339594b1944511ae1803200a50ef55be61dee98ffe9979d48b9ae7604d",
+    "config/opal_frontier_g3_d6_corrigendum_v1_frozen.json": "d3cd9fd6e78cc78db2c40291decb0936b3d8dd0b0393d44cb06d617ec24a1481",
+    "config/opal_frontier_g3_d6_independent_validation_v1.json": "75d7543f7ad162692861fcfd89d52a2e5aa117822e34acb93c92649f8801309a",
+    "governance/OPAL_FRONTIER_G3_D6_DESIGN_CERTIFICATION_V1_STATUS.json": "be2d528efbb3c5ed4e642a0e07fba159d0dabe25fb5a11212fff4b18b0bd11ec",
+    "protocol/OPAL_FRONTIER_G3_D6_PREREGISTRATION_CORRIGENDUM_V1.md": "7eb9543f7900869acdd1a514a9a452df2f52daa9810ed8f761ad61d2c2b35fb7",
+    "run_opal_frontier_g3_d6.sh": "4a513d3f4cdc4f933a1b28dac0a072b787f883c1b6a1b9ef93e97d5fee4a0d61",
+    "src/opal/frontier_d6_common.py": "2495762e02749d1e8a88e9a25037a96f3bf71c8bf78d4d1896e8e46f661779d3",
+    "src/opal/frontier_d6_gate.py": "16bd5ddaeb05a76190b6233c1b96dc8ac863a403f74a131ee6f2c2abc1214344",
+    "src/opal/generate_frontier_d6.py": "f867d9400ba95c8621d0aa23014b028033f29bdedceb23fd11d2eb7a7a6ce49b",
+    "src/opal/reduce_frontier_d6.py": "39473da1b877a8a9f483220d5ae74f0924aa16a942b3da2341f4f4e81a8e8d58",
+    "src/opal/validate_frontier_d6.py": "cd319d18794acae64bda5a04d46dbf40de4a5e629a9ca51cf6ebfc296608faaa",
+    "tests/test_frontier_d6_formal_execution_v2.py": "9e5256103a7954c6ab111e9a002e2e20b7e18ec1e52ab6ef11236573452f2f91",
+    "tests/test_frontier_d6_implementation_v1.py": "c55385675fcbc85eef5ad16541e2f319c7f81b274debd81a4cb3366d40f908bc"
+  },
+  "calibration_run_permitted": false,
+  "code_tree_sha256": "8bef6535faac9c2cfd6868e106c5f75ea04cd752add3bc537f191ab39f9f08f0",
+  "conditions": {
+    "audit_only_pass": true,
+    "d6_behavior_tests_ge_30": true,
+    "e2e_calibration_executed": true,
+    "e2e_validation_executed": true,
+    "forward_path_tests_present_and_pass": true,
+    "full_regression_pass": true,
+    "implementation_gate_pass": true,
+    "no_formal_calibration_output": true,
+    "no_formal_commitment_registry": true,
+    "no_formal_validation_output": true,
+    "run_gate_refuses_validation_without_calibration": true,
+    "run_gate_refuses_without_commitment": true,
+    "scorer_equivalence": true,
+    "smoke_validator_pass": true,
+    "zero_history_drift": true
+  },
+  "created_utc": "2026-07-25T17:28:04Z",
+  "experiment_run_permitted": false,
+  "formal_positive_path_tested": true,
+  "implementation_permitted": true,
+  "independent_validation_permitted": false,
+  "next_step": "author runs the external SECRET seed ceremony (register commitments, calibration, then independent validation); this task created no seed and ran no formal calibration/validation",
+  "not_ready_reasons": [],
+  "readiness_marker": "READY_FOR_D6_SECRET_SEED_CEREMONY",
+  "schema": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V2",
+  "scorer_equivalence": {
+    "equivalent": true,
+    "max_abs_diff": 0.0
+  },
+  "smoke_passed": true,
+  "status": "D6_FORMAL_EXECUTION_PATH_V2_FIXED_VERIFIED",
+  "supersedes": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V1 (via ..._SUPERSESSION)",
+  "test_evidence": {
+    "d6_behavior_tests_passed": 35,
+    "end_to_end": {
+      "calibration_banks": 128000,
+      "calibration_fixtures": 640,
+      "calibration_lock_status": "CALIBRATION_LOCK_PASSED",
+      "calibration_published": true,
+      "calibration_ran": true,
+      "calibration_validator": "D6_FORMAL_VALIDATION_PASS",
+      "validation_banks": 180000,
+      "validation_fixtures": 900,
+      "validation_primary_status": "SUPPORTED",
+      "validation_published": true,
+      "validation_ran": true,
+      "validation_validator": "D6_FORMAL_VALIDATION_PASS"
+    },
+    "forward_path_tests": {
+      "failed": 0,
+      "file": "tests/test_frontier_d6_formal_execution_v2.py",
+      "passed": 27
+    },
+    "full_regression_tests_passed": 842
+  }
+}

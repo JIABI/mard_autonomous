@@ -1,0 +1,21 @@
+{
+  "calibration_freeze_sha256": "e02cb1e6e3f9d24c531e96af1ccab1ba738b10d4fe75d6bca13870bfbe3eea9a",
+  "code_tree_sha256": "e4d36373cc723160b273ca51c01ec3f3c23f5b89e8bd227240bfd62cd5d09386",
+  "created_utc": "2026-07-25T18:38:08Z",
+  "frozen_scorer_sha256": "3ae915e2a68c12feb2625cefbc6c38e6420311d5bfcb443bc83dd062df1424d9",
+  "frozen_tau": 0.01808060981095313,
+  "null_val_n": 400,
+  "null_val_ucb": 0.013158453946896936,
+  "primary_claim_status": "SUPPORTED",
+  "rerun_permitted": false,
+  "runtime_readiness_v3_sha256": "65840ba1577a04188cac0b479b6d21eac62453c033f25a1707183c14ef01c363",
+  "schema": "OPAL_FRONTIER_G3_D6_INDEPENDENT_VALIDATION_SEAL_V1",
+  "sensitivity_point": 0.684,
+  "sensitivity_role": "ESTIMATION_ONLY",
+  "single_run_completed": true,
+  "tau_hash": "9f8e2468808e8dbdb7f29039647586aeebb09d571e1c4c2d4eada71a51c293f1",
+  "validation_commitment_sha256": "653d3ecd42c63104b724477a4c27fcc4776c6ebf0d3dd15fca4e8826831f75a9",
+  "validation_config_sha256": "28bf78d000f84be2cff83a9d8932860006d066e9e662eeea05437ed91b1c4b10",
+  "validation_output_run_seal_sha256": "d50193ba0bf974b4460d1ff6a372d7c6472959b5ca6da0c5f1572f16c91e98d8",
+  "validator_status": "D6_FORMAL_VALIDATION_PASS"
+}

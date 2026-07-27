@@ -1,0 +1,20 @@
+{
+  "author_signed": false,
+  "chosen_design": {
+    "F_cal": 24,
+    "F_val": 24,
+    "M_cal": 1,
+    "M_val": 2,
+    "N": 200
+  },
+  "config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+  "confirmatory": false,
+  "freeze_manifest_sha256": "431be6e3ede3282cd14af7df3e8d96844e447c72e863a5acd6fe40f4f4bc4a9d",
+  "new_experiment_started": false,
+  "next_allowed_action": "implement the frozen experiment generator/reducer under license/protocol locks",
+  "power_status": "STAGE2_V3_POWER_CERTIFIED",
+  "schema": "OPAL_FRONTIER_G3_D5_STAGE2_V3_READINESS_V1",
+  "status": "READY_TO_IMPLEMENT_OPAL_FRONTIER_G3_D5_V3",
+  "v2_audit_status": "STAGE2_V2_POWER_OUTER_MONTE_CARLO_AUDIT_FAILED_NOT_READY_TO_IMPLEMENT",
+  "validation_status": "STAGE2_V3_DESIGN_VALIDATION_PASS"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "D3_CORRECTIVE_V2_IMPLEMENTATION_MANIFEST_V1",
+  "written_utc": "2026-07-23T15:53:29.444600+00:00",
+  "authorization": "D3_CORRECTIVE_IMPLEMENTATION_RERUN_V1 (v2 implementation fixes)",
+  "fixes": [
+    "observable feature key now (survey_vote, signal_context, freq_bucket) -> no AXIS-T pooling",
+    "true cell-level cross-fitting with OOF + separate final model",
+    "PC1/AXIS-T pre-evaluation feasibility diagnostic consuming GX + Omega + uncertainty",
+    "explicit run_state machine; --resume never crashes on pre-freeze failure",
+    "K0/Safe-K leakage-free; paired CRN / streaming / shard-resume retained"
+  ],
+  "v1_calibration_failure_preserved": "governance/D3_CORRECTIVE_V1_CALIBRATION_FAILURE_MANIFEST.json",
+  "corrective_v2_code_hashes": {
+    "src/opal/generate_d3_corrective_v2.py": "b33f90abda5a4a27ab265e6f07ca838b2cdf0971e9038657e97a9415961a52ce",
+    "src/opal/reduce_d3_corrective_v2.py": "a1ffe74d3b1467021c00a442012164c854a708f8760e8d1862d7d4ebb30f0a1c",
+    "src/opal/validate_d3_corrective_v2.py": "ed9c6fb74106023fd8f85f141b96c8f1d8afe072e37c2c772f84a01270626149",
+    "src/opal/d3_policy_v2.py": "f4bd956b4487311ae8631292ecde23eb9d36302db432754175349af2e5b8ff0b",
+    "src/opal/d3_pc1.py": "dba5b624ba2157facb850b587ef6b1d8539b2a69fb81042aeb1a2ca0f0a3d5fe",
+    "src/opal/d3_runstate.py": "0c9ac38773f4d08a9ab27c404abd136e4d9bb9fcc3f7e5e0103370500e1f9afe",
+    "src/opal/d3_features.py": "0f3c81f7872ef07a90a4a6db5c05a49a512b6196a69527a2756c9e100dfc3602",
+    "src/opal/d3_folds.py": "451d71bf6833e5c8f7389ef916a588e63732e9876a55138bd1a13ae608799ff8",
+    "src/opal/d3_crn.py": "f58668b6741a6b24e9b2b1be93bba3b29178dc3e12c1462da72aa0c55ad0ae03",
+    "src/opal/d3_inference.py": "92fbfd7c0a4cf971ed2939ba16ea59a9a0686b150aa1a80e3f5f309752864fed",
+    "src/opal/d3_sample_size.py": "3da1600cf67833bd95c3747053282bbc920ab5e2347f857754cad1bf08618574",
+    "src/opal/d3_v1_failure.py": "470e1ac3f051a93e8297b08c4ec9841b9e6c51d80e6ee30ba28a9537a897b134",
+    "src/opal/d3_corrective_v2_gate.py": "80e0d3259d7b5acc8b4ded2aa8379c9acef31bea50918c371f6fdb3d98531281",
+    "src/opal/d3_environment.py": "d2150d66c3a61ba31e6407692e7510d20ec27fb1ccb5dffb357c9db17b20163b",
+    "src/opal/d3_cost.py": "4662501794f17c69cc4d161b13c8b20101429d25663e7bab80efc6ccc9de27a8",
+    "src/opal/d3_diagnostic.py": "42632af761fd3b83392328207103b7ccec7af9eedc9cfaae03f16d838ac19a29",
+    "src/opal/d3_safe_k.py": "a30d3566d183a694c527fb2c9e00b5e43cdc04e7e807fcd9cfa6857d64dbc43c",
+    "src/opal/d3_safe_probe.py": "4eb87fd2028cd53a9da38585d82afa3f1f538c8cf8fb7e4ad1069ab1e84c0db8",
+    "run_opal_s_g3_d3.sh": "777f673e6c04fc294a60de8876f0e257e2705d940ae3df9cf94f009ac1449d19",
+    "tests/test_opal_s_g3_d3_corrective_v2.py": "2f7e72a9564976de4f35061e9e2fc92d6cefa4dbc9b3e0d406b7838328a935ea",
+    "config/opal_s_g3_d3_corrective_v2.json": "8782790c845eceb24ec3ad92abf537d08a55aaa1846214eba85cbf9be01a85c0",
+    "config/opal_s_g3_d3_corrective_v2_smoke.json": "cc5460ae1e59bc970c87dc4cd9e97c2d7125eecb17f65da3404dbaeeefe33df6"
+  },
+  "frozen_reference_hashes": {
+    "d2_freeze": "854adc14bf9665c6a9793ae4854b2703288dbe3983faa2ac3f6cdfc28148d95f",
+    "d3_design_freeze": "5e938954b0751e0693471e7a217482cfc4978f19fcaeadba6a9aec0f9950ed3a",
+    "invalid_run_manifest": "00f2fe1b437958703f24d0f9d58a95ede6d3020c39a99263eec3213d920dcb43",
+    "v1_calibration_failure_manifest": "fe6b17a46f00b41a932de6df9ebb3dd842c2aaa79ffdb9863ad7035edd138881",
+    "sample_size_contract": "578d2112cd689b1e5aee58e17c100c5684d2333babf60e9c4c6b5d52a4b5b762",
+    "power_v3": "3ea3746c4be2d1daa79ab86732e462ddb807b24acac17835447e77f1a72fd7c6"
+  },
+  "smoke_implementation_validation": {
+    "status": "PASS",
+    "pc1_status": "D3_PC1_AXIS_T_FEASIBILITY_CONFLICT",
+    "pc1_feasible": false
+  }
+}
