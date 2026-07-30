@@ -1,0 +1,192 @@
+{
+  "schema": "OPAL_HTE05_CTRP_RETROSPECTIVE_POLICY_V2_CONFIG_V1",
+  "evidence_status": "RETROSPECTIVE_AFTER_HTE04_OUTCOME_OPENING_NOT_AN_INDEPENDENT_LOCK",
+  "purpose": "Tune an observable-only action-value policy and authorization gate by nested family-level cross-fitting while retaining the pre-outcome v1 compound rankings and without modifying or rerunning HTE04.",
+  "inputs": {
+    "observables": "reports/opal_hte03_ctrp_design_v1/05_family_observables.csv",
+    "family_registry": "reports/opal_hte03_ctrp_auc_source_corrigendum_v1/02_corrected_family_registry.csv",
+    "panel_registry": "reports/opal_hte03_ctrp_design_v1/02_compound_panel_registry.csv",
+    "development_rankings": "outputs/opal_hte03_ctrp_development_v1/raw/capacity_value_targets.csv",
+    "calibration_rankings": "outputs/opal_hte03_ctrp_calibration_v1/raw/calibration_policy_assignment_preoutcome.csv",
+    "hte04_rankings": "outputs/opal_hte04_ctrp_assignment_v1/raw/locked_policy_assignment_preoutcome.csv",
+    "frozen_v1_response_ranker_bundle": "outputs/opal_hte03_ctrp_development_v1/raw/frozen_development_policy_bundle.json",
+    "development_outcomes": "outputs/opal_hte03_ctrp_development_v1/raw/development_response_outcomes.csv",
+    "calibration_outcomes": "outputs/opal_hte03_ctrp_calibration_v1/raw/calibration_response_outcomes.csv",
+    "hte04_outcomes": "outputs/opal_hte04_ctrp_independent_evaluation_v1/raw/locked_response_outcomes.csv"
+  },
+  "family": {
+    "key": "family_id",
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "fold_strata_observables": [
+      "ccle_primary_site",
+      "growth_mode"
+    ],
+    "outer_namespace": "OPAL_HTE05_CTRP_POLICY_V2_OUTER_V1",
+    "inner_namespace": "OPAL_HTE05_CTRP_POLICY_V2_INNER_V1"
+  },
+  "actions": {
+    "order": [
+      "K1",
+      "K2",
+      "K4"
+    ],
+    "slots": {
+      "K1": 1,
+      "K2": 2,
+      "K4": 4
+    },
+    "fixed_comparator": "K2",
+    "compound_ranking": "RETAIN_PREOUTCOME_V1_RANKING_FOR_EACH_FAMILY",
+    "lambda": 0.01,
+    "value_formula": "MAX_EFFICACY_IN_PREDICTED_TOP_K_MINUS_LAMBDA_TIMES_K_MINUS_1"
+  },
+  "truth_strata": {
+    "g0": 0.01,
+    "g1": 0.05,
+    "floating_tolerance": 1e-12,
+    "null": "ORACLE_HEADROOM_LE_G0",
+    "ambiguous": "G0_LT_ORACLE_HEADROOM_LT_G1",
+    "positive": "ORACLE_HEADROOM_GE_G1"
+  },
+  "feature_sets": {
+    "CORE_ALL": {
+      "categorical": [
+        "ccle_primary_site",
+        "ccle_primary_hist",
+        "ccle_hist_subtype_1",
+        "growth_mode",
+        "culture_media"
+      ],
+      "numeric": [
+        "log1p_median_cells_per_well",
+        "log1p_median_baseline_signal",
+        "ccle_primary_site__missing",
+        "ccle_primary_hist__missing",
+        "ccle_hist_subtype_1__missing",
+        "growth_mode__missing",
+        "culture_media__missing",
+        "cells_per_well__missing",
+        "baseline_signal__missing"
+      ]
+    },
+    "COARSE": {
+      "categorical": [
+        "ccle_primary_site",
+        "ccle_primary_hist",
+        "growth_mode",
+        "culture_media"
+      ],
+      "numeric": [
+        "log1p_median_cells_per_well",
+        "log1p_median_baseline_signal",
+        "ccle_primary_site__missing",
+        "ccle_primary_hist__missing",
+        "growth_mode__missing",
+        "culture_media__missing",
+        "cells_per_well__missing",
+        "baseline_signal__missing"
+      ]
+    },
+    "SITE_GROWTH": {
+      "categorical": [
+        "ccle_primary_site",
+        "growth_mode"
+      ],
+      "numeric": [
+        "log1p_median_cells_per_well",
+        "log1p_median_baseline_signal",
+        "ccle_primary_site__missing",
+        "growth_mode__missing",
+        "cells_per_well__missing",
+        "baseline_signal__missing"
+      ]
+    }
+  },
+  "model_grid": {
+    "role": "ACTION_VALUE_MODEL_ONLY_V1_RESPONSE_RANKER_HELD_FIXED",
+    "ridge": {
+      "alpha": [
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0
+      ]
+    },
+    "extra_trees": {
+      "n_estimators": 128,
+      "min_samples_leaf": [
+        5,
+        15
+      ],
+      "max_features": 0.7
+    },
+    "random_forest": {
+      "n_estimators": 128,
+      "min_samples_leaf": [
+        5,
+        15
+      ],
+      "max_features": 0.7
+    }
+  },
+  "gate": {
+    "score": "PREDICTED_VALUE_OF_CANDIDATE_MINUS_PREDICTED_VALUE_OF_K2",
+    "operator": "STRICTLY_GREATER_THAN",
+    "threshold_grid": [
+      0.0,
+      0.001,
+      0.0025,
+      0.005,
+      0.0075,
+      0.01,
+      0.015,
+      0.02,
+      0.03,
+      0.05,
+      0.075,
+      0.1
+    ]
+  },
+  "development_selection": {
+    "risk_target": 0.05,
+    "risk_alpha": 0.005,
+    "minimum_null_families": 104,
+    "minimum_activation_coverage": 0.01,
+    "minimum_positive_sensitivity_point": 0.25,
+    "require_positive_mean_executed_gain": true,
+    "selection_score": "MEAN_EXECUTED_GAIN_MINUS_ONE_STANDARD_ERROR",
+    "fallback_if_no_jointly_eligible_policy": "ALWAYS_K2",
+    "complexity_preference": [
+      "ridge",
+      "extra_trees",
+      "random_forest"
+    ]
+  },
+  "reporting": {
+    "risk_alpha": 0.005,
+    "paired_value_alpha": 0.025,
+    "sensitivity_interval_alpha": 0.05,
+    "comparators": [
+      "always-K2",
+      "always-K4",
+      "ENB tau=0",
+      "simple margin tau=0.01",
+      "risk-only calibrated gate",
+      "OPAL-v2 joint development gate"
+    ],
+    "confirmatory_claim_permitted": false
+  },
+  "runtime": {
+    "random_seed": 2026072905,
+    "required_sklearn_version": "1.8.0",
+    "parallel_jobs": -1
+  },
+  "governance": {
+    "old_hte04_runner_permitted": false,
+    "old_hte04_output_mutation_permitted": false,
+    "new_independent_lock_claim_permitted": false,
+    "all_outputs_must_be_versioned": true
+  }
+}

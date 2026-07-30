@@ -1,0 +1,11 @@
+{
+  "status": "REPLACE_WITH_FROZEN_FAILURE_TAXONOMY",
+  "intention_to_authorize_retention": true,
+  "categories": [
+    "ACQUISITION_FAILURE",
+    "PREPROCESSING_FAILURE",
+    "MISSING_PLANNED_REPLICATE",
+    "UNREADABLE_FILE",
+    "OTHER_REGISTERED_FAILURE"
+  ]
+}

@@ -7,8 +7,10 @@ figure-source tables and the result-to-source map are deposited separately as:
 
 > **OPAL: evidence package and source data**
 
-Insert the reserved Zenodo DOI here before public release:
-`https://doi.org/TO_BE_ASSIGNED`.
+Zenodo DOI: <https://doi.org/10.5281/zenodo.21314713>.
+
+Reproducible analysis code is available at
+<https://github.com/JIABI/mard_autonomous>.
 
 ## Cancer Therapeutics Response Portal
 
@@ -23,6 +25,19 @@ The repository does not redistribute the raw CTRP archive. The evidence record
 contains frozen partitions, pre-outcome assignments, derived measured-value
 ledgers, source manifests and locked evaluation tables.
 
+## cpg0012 Cell Painting
+
+- Resource: Cell Painting Gallery
+- Dataset: `cpg0012-wawer-bioactivecompoundprofiling`
+- Profile object:
+  `broad/workspace/gigascience_profiles/CDRP.tar.gz`
+- Gallery: <https://github.com/broadinstitute/cellpainting-gallery>
+
+The repository does not redistribute the raw cpg0012 profile archive. The
+evidence record contains author-generated partitions, the frozen target gate
+and model manifest, 11,265 sealed pre-outcome assignments, derived final
+outcomes, a common-contract comparator table and a read-only 46-check audit.
+
 ## Causal Chambers
 
 - Repository: <https://github.com/juangamella/causal-chamber>
@@ -36,5 +51,5 @@ compatibility manifests, proxy mappings, replay audits and session summaries.
 ## Redistribution boundary
 
 No credential, patient-level record, private facility trace, Remote Lab
-observation or third-party raw archive is included in this source repository.
-
+observation or third-party raw CTRP, cpg0012 or Causal Chambers archive is
+included in this source repository.

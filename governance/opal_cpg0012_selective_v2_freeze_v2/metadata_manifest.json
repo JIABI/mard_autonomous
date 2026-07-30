@@ -1,0 +1,15 @@
+{
+  "concentration_clip": [
+    -10.0,
+    10.0
+  ],
+  "concentration_mad_scale": 0.010897231139745056,
+  "concentration_median": 5.0,
+  "metadata_hash_features": 128,
+  "structure_hash_features": 512,
+  "structure_ngram_range": [
+    2,
+    5
+  ],
+  "tuning_unit_order_sha256": "9ca2bfa0ed4a9e1946734159258f62774e5b88aaf642f51aa44e3d86f1195f26"
+}

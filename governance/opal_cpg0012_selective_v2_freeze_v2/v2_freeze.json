@@ -1,0 +1,32 @@
+{
+  "certification_profiles_accessed": false,
+  "created_utc": "2026-07-29T11:00:55Z",
+  "evidence_status": "contract amended after opened tuning; certification and final outcomes not accessed",
+  "final_outcome_profiles_accessed": false,
+  "hashes": {
+    "config_v2": "bdd435483c4e9b95b14bd1a72842fd457f5eb5788aa50eee24127b82d021e4f7",
+    "extraction_manifest": "e120e8a5d3ad91db2f74c0cd5f0a35e46dc792c3d1aa5bfb2e8783bfd42975da",
+    "metadata_manifest": "4ace639565a9ad1f0f3ce3d2e7a6ec32bcd1fcc3f56be384dc4a43a5ff1529b5",
+    "model_bundle": "b6ff8720b6b201a180ef6bbbd5630cd23ea45ed26a8f4b21aebd5442b7cccf77",
+    "pipeline_v2": "611f9b955d11c3f645f51fe5621797958ee5fbfeba5f9ba2c855d937849188cf",
+    "preprofile_freeze_v1": "40ddcff95a52c6fa7c2f3f80b7c0e0aa29e21789031d51da1daf409b5b70f6c0",
+    "protocol_v2": "f863d022aea8e70874bf90bb77ef31563fdf414c054ce57c38a17da35675263a",
+    "tuning_eligibility_metrics": "cac6c8af19d349a84805f12f5c008d57054556996a63f77cea29d4d8626cc133",
+    "unit_partitions": "d7be1d84fbfb78d2cbaeaeffa551791eca9e0968e28e86671999864a2de8f7f7",
+    "v1_config": "bf3c248fb326d8ba7fcb544cae18c754f9bfecd80a1680043294d451119a55c1",
+    "v1_tuning_freeze": "aa2ee0b172d2906eaf71f9b08bff46644f98e87d3ff087e0b15a9c5a881dd892",
+    "v2_development_result": "682c4335d72f6ec15121a643d394a585bca0c2f930c19b11889d19b68841bc2b",
+    "v2_oof": "580a6c6ce12b63a39451daa98a47aa66d6645928215246eaa0f548c07f03b5a3"
+  },
+  "schema": "OPAL_CPG0012_SELECTIVE_V2_FREEZE",
+  "selected_rule": {
+    "model_id": "MULTI_EXTRA_LEAF2",
+    "ood_percentile_max": 1.0,
+    "predicted_gain_min": 0.040337900720157936,
+    "predicted_null_probability_max": 0.310552278641995,
+    "predicted_positive_probability_min": -1.02,
+    "source": "opened TARGET_TUNING OOF development"
+  },
+  "status": "V2_FROZEN_BEFORE_CERTIFICATION",
+  "tuning_primary_contract_met": true
+}

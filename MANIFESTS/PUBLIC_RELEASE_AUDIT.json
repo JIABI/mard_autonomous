@@ -1,10 +1,11 @@
 {
   "schema": "OPAL_GITHUB_PUBLIC_RELEASE_AUDIT_V1",
-  "created_date": "2026-07-27",
+  "created_date": "2026-07-30",
+  "release_version": "1.1.0",
   "status": "READY_AFTER_AUTHOR_LICENSE_AND_DOI_COMPLETION",
   "local_folder_name": "github_code",
   "paper_title": "Certifying adaptive experimentation from decision-time information",
-  "base_zenodo_software_archive": {
+  "prior_zenodo_software_archive_lineage": {
     "filename": "01_opal_source_code_v1.tar.gz",
     "sha256": "d7d172d4b9886d437f715afe22cd0e952ba73c9f5f90313d0abfb2f27268180c"
   },
@@ -16,18 +17,18 @@
     "unused_remote_lab_preparation_included": false
   },
   "file_inventory_before_this_audit_record": {
-    "files": 686,
-    "python_modules_under_src": 136,
-    "test_modules": 43,
-    "shell_entry_points": 57,
-    "approximate_size": "7.1 MB"
+    "files": 843,
+    "python_modules_under_src": 154,
+    "test_modules": 47,
+    "shell_entry_points": 61,
+    "approximate_size": "8.7 MB"
   },
   "verification": {
     "public_source_tests": "PASS",
-    "tests_passed": 201,
+    "tests_passed": 218,
     "tests_skipped": 2,
     "tests_deselected_as_evidence_bound": 2,
-    "targeted_exercise_regression_tests": "14 PASS",
+    "cpg0012_targeted_tests": "17 PASS",
     "json_parse_audit": "PASS",
     "python_syntax_audit": "PASS",
     "shell_syntax_audit": "PASS",
@@ -36,7 +37,7 @@
   },
   "author_actions_remaining": [
     "select and add a software licence",
-    "replace Zenodo DOI placeholders",
+    "add the final software-record Zenodo DOI",
     "add final GitHub repository URL and manuscript identifier to CITATION.cff",
     "confirm ORCIDs and funding metadata"
   ]

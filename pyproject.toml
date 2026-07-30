@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opal-adaptive-experiment-certification"
-version = "1.0.0"
+version = "1.1.0"
 description = "Certifying adaptive experimentation from decision-time information"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,7 +16,11 @@ dependencies = [
   "numpy==1.26.4",
   "pandas==2.3.3",
   "scipy==1.17.1",
-  "matplotlib==3.10.9"
+  "matplotlib==3.10.9",
+  "joblib==1.5.3",
+  "scikit-learn==1.8.0",
+  "cryptography==41.0.3",
+  "Pillow==12.2.0"
 ]
 
 [project.optional-dependencies]
@@ -26,4 +30,3 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
-

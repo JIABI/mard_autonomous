@@ -1,0 +1,82 @@
+{
+  "schema": "OPAL_CPG0012_V5_AMENDED_FINAL_TEST",
+  "evidence_label": "single-held-out amended final test; rule selected after pooled TARGET_TUNING plus TARGET_CERTIFICATION development; FINAL_LOCK outcomes not accessed before rule and assignments were sealed",
+  "development_release_status": "V4_NO_RULE_ELIGIBLE",
+  "endpoint": {
+    "representation": "registered v1 256-feature morphology endpoint",
+    "normalized_cost": 0.02,
+    "null_gain_upper_inclusive": 0.0,
+    "positive_gain_lower_inclusive": 0.005,
+    "gain_bounds": [
+      -1.02,
+      0.98
+    ],
+    "change_from_v1_forbidden": true
+  },
+  "predictor": {
+    "frozen_model_bundle": "governance/opal_cpg0012_selective_v2_freeze_v2/frozen_model_bundle.joblib",
+    "fit_partition": "TARGET_TUNING only",
+    "model_family": "frozen MULTI_EXTRA_LEAF2",
+    "decision_time_observables_only": true,
+    "refit_before_final_forbidden": true
+  },
+  "selected_rule": {
+    "source": "v4 closest pooled-development candidate passing every contract component except development false-discovery UCB",
+    "model_id": "MULTI_EXTRA_LEAF2",
+    "predicted_null_probability_max": 0.395,
+    "predicted_positive_probability_min": 0.6333333333333333,
+    "predicted_gain_min": 0.053625,
+    "ood_percentile_max": 1.0
+  },
+  "primary_contract": {
+    "inference": "fixed-sequence one-sided 95 percent",
+    "alpha": 0.05,
+    "false_activation_ucb_max": 0.075,
+    "false_discovery_ucb_max": 0.35,
+    "positive_sensitivity_lcb_min": 0.05,
+    "executed_value_lcb_min_strict": 0.0,
+    "executed_value_lcb_method": "compound-level BCa bootstrap",
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 2026081913,
+    "minimum_activation_count": 100,
+    "minimum_activation_coverage": 0.05,
+    "maximum_missing_fraction": 0.05,
+    "testing_order": [
+      "false_activation_ucb",
+      "false_discovery_ucb",
+      "executed_value_bca_lcb",
+      "positive_sensitivity_lcb",
+      "activation_count_and_coverage",
+      "missing_fraction"
+    ]
+  },
+  "secondary_stress_test": {
+    "source": "unchanged v1 strict targets",
+    "false_activation_ucb_max": 0.05,
+    "false_discovery_ucb_max": 0.25,
+    "positive_sensitivity_lcb_min": 0.25,
+    "executed_value_empirical_bernstein_lcb_min": 0.005,
+    "false_activation_confidence": 0.995,
+    "false_discovery_confidence": 0.99,
+    "positive_sensitivity_confidence": 0.99,
+    "executed_value_confidence": 0.975
+  },
+  "comparators": {
+    "simple_uncertainty_ood_max": 0.85,
+    "expected_net_benefit_min": 0.0,
+    "methods": [
+      "always_fallback",
+      "forced_activation",
+      "simple_uncertainty_gate",
+      "expected_net_benefit",
+      "risk_only_gate",
+      "opal_v5_final_test"
+    ]
+  },
+  "release_rule": {
+    "development_contract_failure_retained": true,
+    "final_preoutcome_assignments_must_meet_nontriviality": true,
+    "final_outcome_opening_is_one_shot": true,
+    "no_post_final_tuning_or_rule_substitution": true
+  }
+}

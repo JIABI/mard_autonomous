@@ -1,0 +1,11 @@
+{
+  "schema": "OPAL_V3_MODEL_FEATURE_SPEC_V1",
+  "all_features_available_before_decision": true,
+  "feature_snapshot_id": "REPLACE_WITH_FEATURE_SNAPSHOT_ID",
+  "numeric_features": [
+    "REPLACE_WITH_DECISION_TIME_NUMERIC_FEATURE"
+  ],
+  "categorical_features": [
+    "REPLACE_WITH_DECISION_TIME_CATEGORICAL_FEATURE"
+  ]
+}

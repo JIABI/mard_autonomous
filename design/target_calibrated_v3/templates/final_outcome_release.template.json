@@ -1,0 +1,13 @@
+{
+  "schema": "OPAL_V3_FINAL_OUTCOME_RELEASE_V1",
+  "target_id": "REPLACE_WITH_TARGET_ID",
+  "one_shot_release": true,
+  "stage_c_assignment_seal_sha256": "REPLACE_WITH_64_HEX_CHARACTERS",
+  "broker_attestation": "Every sealed final assignment has exactly one canonical outcome-status row; no final outcome was released before the bound Stage-C seal.",
+  "files": {
+    "final_outcomes": {
+      "path": "final_outcomes.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    }
+  }
+}

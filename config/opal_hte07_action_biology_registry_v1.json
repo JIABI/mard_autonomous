@@ -1,0 +1,104 @@
+{
+  "schema": "OPAL_HTE07_CTRP_ACTION_BIOLOGY_REGISTRY_V1",
+  "freeze_status": "FROZEN_BEFORE_HTE07_OUTCOME_MODEL_FIT",
+  "evidence_status": "ADAPTIVE_RETROSPECTIVE_AFTER_INSPECTION_OF_HTE06_NOT_AN_INDEPENDENT_LOCK",
+  "purpose": "Outcome-independent, action-specific biology for the four compounds in the frozen CTRP panel. Genes and pathways are fixed from the panel mechanisms, official product documentation and named DepMap 24Q4 gene-set columns; no CTRP efficacy value was used to select a gene or pathway.",
+  "panel_source": "reports/opal_hte03_ctrp_design_v1/02_compound_panel_registry.csv",
+  "molecular_release": {
+    "name": "DepMap Public 24Q4",
+    "doi": "10.25452/figshare.plus.27993248.v1",
+    "source_manifest": "external_data/hte/HTE06_DEPMAP24Q4_CCLE/reports/source_manifest.json",
+    "gene_set_matrix": "external_data/hte/HTE06_DEPMAP24Q4_CCLE/raw/OmicsExpressionGeneSetEnrichment.csv",
+    "gene_set_matrix_bytes": 966264910,
+    "gene_set_matrix_md5": "c23d7d4a0166f36b78c8dbb20c8908f6",
+    "gene_set_matrix_sha256": "6fbaaff44f7a5320d5c3ee420d6e1fe0a28b0a2362d0b58c435c0d8f216f77ae",
+    "gene_set_score_definition": "DepMap-provided ssGSEA scores computed from z-scores of log2(TPM+1), used as decision-time baseline covariates."
+  },
+  "selection_rules": {
+    "outcome_use": "FORBIDDEN",
+    "drug_identity": "EXACT_FROZEN_MASTER_CPD_ID",
+    "direct_target_features": "All prespecified target genes are retained; no univariate outcome filtering.",
+    "pathway_features": "All exact named columns below are retained; no outcome-based pathway search.",
+    "rank_alignment": "Per-family compound ranks come only from the pre-outcome v1 ranking registry.",
+    "missingness": "Preserved as NA in the derived table and handled within each training fold."
+  },
+  "compounds": [
+    {
+      "master_cpd_id": "26956",
+      "compound_name": "paclitaxel",
+      "axis": "MICROTUBULE",
+      "mechanism": "Promotes microtubule assembly from tubulin dimers, stabilizes microtubules and inhibits depolymerization.",
+      "direct_target_genes": [
+        "TUBA1A",
+        "TUBA1B",
+        "TUBA1C",
+        "TUBB",
+        "TUBB3"
+      ],
+      "pathways": [
+        "HALLMARK_MITOTIC_SPINDLE",
+        "HALLMARK_G2M_CHECKPOINT",
+        "GO_MICROTUBULE_POLYMERIZATION_OR_DEPOLYMERIZATION"
+      ],
+      "mechanism_source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/020262s051lbl.pdf",
+      "registry_note": "The original frozen panel registry leaves a single protein target blank; the tubulin subunit set operationalizes the label-level tubulin-dimer mechanism without using CTRP outcomes."
+    },
+    {
+      "master_cpd_id": "36599",
+      "compound_name": "doxorubicin",
+      "axis": "TOPOISOMERASE",
+      "mechanism": "Interacts with topoisomerase II and forms DNA-cleavable complexes.",
+      "direct_target_genes": [
+        "TOP2A"
+      ],
+      "pathways": [
+        "HALLMARK_DNA_REPAIR",
+        "HALLMARK_P53_PATHWAY",
+        "HALLMARK_APOPTOSIS",
+        "HALLMARK_G2M_CHECKPOINT"
+      ],
+      "mechanism_source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/062921s022lbl.pdf",
+      "registry_note": "TOP2A is the target recorded in the frozen panel registry."
+    },
+    {
+      "master_cpd_id": "411737",
+      "compound_name": "bortezomib",
+      "axis": "PROTEASOME",
+      "mechanism": "Reversible inhibitor of the chymotrypsin-like activity of the 26S proteasome.",
+      "direct_target_genes": [
+        "PSMB1",
+        "PSMB2",
+        "PSMB5",
+        "PSMD1",
+        "PSMD2"
+      ],
+      "pathways": [
+        "KEGG_PROTEASOME",
+        "HALLMARK_UNFOLDED_PROTEIN_RESPONSE",
+        "HALLMARK_PROTEIN_SECRETION"
+      ],
+      "mechanism_source": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/205004s003lbl.pdf",
+      "registry_note": "The five genes are exactly those recorded in the frozen panel registry."
+    },
+    {
+      "master_cpd_id": "56554",
+      "compound_name": "vorinostat",
+      "axis": "HDAC",
+      "mechanism": "Inhibits HDAC1, HDAC2, HDAC3 and HDAC6, with HDAC8 retained from the frozen panel registry.",
+      "direct_target_genes": [
+        "HDAC1",
+        "HDAC2",
+        "HDAC3",
+        "HDAC6",
+        "HDAC8"
+      ],
+      "pathways": [
+        "BIOCARTA_HDAC_PATHWAY",
+        "PID_HDAC_CLASSI_PATHWAY",
+        "GO_HISTONE_DEACETYLATION"
+      ],
+      "mechanism_source": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021991s000_Zolinza_ClinPharmR.pdf",
+      "registry_note": "The five genes are exactly those recorded in the frozen panel registry; the FDA review independently names HDAC1/2/3 and HDAC6."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "OPAL_V3_FINAL_SCORE_MANIFEST_V1",
+  "target_id": "REPLACE_WITH_TARGET_ID",
+  "produced_before_final_outcome_release": true,
+  "final_outcome_storage_inaccessible": true,
+  "broker_attestation": "The final score inputs contain decision-time observables only and were produced before final outcome release.",
+  "files": {
+    "scores": {
+      "path": "final_scores.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "model_bundle": {
+      "path": "frozen_model_bundle.bin",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "observable_snapshot": {
+      "path": "final_observable_snapshot.bin",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "scoring_seal": {
+      "path": "target_scoring_seal.json",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    }
+  }
+}

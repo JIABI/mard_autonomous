@@ -1,0 +1,25 @@
+{
+  "schema": "OPAL_V3_OUTCOME_INDEPENDENT_ASSAY_MANIFEST_V1",
+  "manifest_kind": "PLANNED_ASSAY_DESIGN",
+  "target_id": "REPLACE_WITH_TARGET_ID",
+  "release_id": "REPLACE_WITH_RELEASE_ID",
+  "created_by_independent_broker": true,
+  "independent_broker_attestation": "The listed files were generated only from the pre-response planned-assay design and decision-time feature registry.",
+  "outcome_columns_physically_absent": true,
+  "outcome_storage_inaccessible_to_stage_a": true,
+  "source_design_manifest_sha256": "REPLACE_WITH_64_HEX_CHARACTERS",
+  "files": {
+    "units": {
+      "path": "units.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "actions": {
+      "path": "actions.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "planned_assays": {
+      "path": "planned_assays.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    }
+  }
+}

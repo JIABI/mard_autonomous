@@ -35,7 +35,10 @@ must outperform a fixed policy. The reported analyses include:
 - held-out simulator false-activation control;
 - physical-archive score/action/fallback constructibility;
 - a prospectively partitioned offline exact-outcome evaluation on measured
-  Cancer Therapeutics Response Portal responses.
+  Cancer Therapeutics Response Portal responses;
+- a target-calibrated, single-held-out final evaluation on 11,265 compounds
+  from the cpg0012 Cell Painting archive, including the frozen assignment
+  seal, common-contract comparator battery and read-only 46-check audit.
 
 The physical-archive analysis does not establish causal physical-policy value.
 The CTRP analysis is an offline assay-capacity abstraction, not an online
@@ -55,6 +58,7 @@ deployment.
 | `analysis/` | Read-only diagnostic and estimand audits |
 | `tests/` | Source-only and evidence-bound test suites |
 | `scripts/` | Release, audit and validation helpers |
+| `manuscript/figure_code/` | Programs used to generate the deposited manuscript figures |
 | `run_*.sh` | Phase-specific workflow entry points |
 
 Generated outputs, raw third-party datasets, private seeds, credentials,
@@ -70,10 +74,12 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
+export PYTHONPATH="$PWD/src"
 ```
 
-`requirements.txt` contains the pinned scientific dependencies used by the
-reported analyses. `requirements_lock.txt` also records the Python runtime.
+`requirements.txt` contains the pinned scientific, model and encryption
+dependencies used by the reported analyses. `requirements_lock.txt` also
+records the Python runtime.
 
 ## Source-only verification
 
@@ -120,10 +126,14 @@ record.
 | CTRP metadata and design | `run_opal_hte03_ctrp.sh`, `run_opal_hte03_ctrp_design.sh` |
 | CTRP development and calibration | `run_opal_hte03_ctrp_development.sh`, `run_opal_hte03_ctrp_calibration.sh` |
 | Locked CTRP exact-outcome evaluation | `run_opal_hte04_ctrp.sh` |
+| cpg0012 target-calibrated development and final test | `analysis/develop_cpg0012_v4_second_adjustment.py`, `analysis/cpg0012_v5_final_test.py` |
+| cpg0012 read-only final audit | `analysis/audit_cpg0012_v5_final_test.py` |
 
 Each formal runner is fail-closed and may require a frozen configuration,
-source snapshot, seed commitment or predecessor seal. Read its corresponding
-protocol before execution.
+source snapshot, model bundle, seed commitment or predecessor seal. Read its
+corresponding protocol before execution. The cpg0012 model bundle, sealed
+assignments and final result-bearing tables are evidence rather than source
+code and are supplied in the companion Zenodo evidence package.
 
 ## Citation
 
@@ -136,4 +146,3 @@ reserved DOI placeholders must be completed before the public GitHub release.
 No open-source licence has been assigned automatically. The authors must select
 and add a licence before making this repository public. Until then, the absence
 of a licence means that reuse permission has not been granted.
-

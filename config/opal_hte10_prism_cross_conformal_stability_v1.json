@@ -1,0 +1,41 @@
+{
+  "experiment_id": "OPAL_HTE10_PRISM_CROSS_CONFORMAL_STABILITY_V1",
+  "status": "post-outcome repeated nested cross-conformal development; not a sealed external validation",
+  "seed": 2026072910,
+  "stability_repeats": 5,
+  "decision": {
+    "fallback_action": "K2",
+    "authorized_action": "K4",
+    "null_headroom_upper": 0.01,
+    "positive_headroom_lower": 0.05
+  },
+  "cross_fitting": {
+    "outer_folds": 5,
+    "calibration_folds": 4
+  },
+  "model": {
+    "model_id": "OMICS_LEAF5",
+    "feature_set": "OMICS",
+    "min_samples_leaf": 5,
+    "n_estimators": 300,
+    "max_features": "sqrt"
+  },
+  "gate": {
+    "gain_lower_quantile": 0.1,
+    "gain_scale_floor": 0.01,
+    "gain_score_scale": 0.05,
+    "ood_neighbours": 10,
+    "ood_pca_components": 20,
+    "conformal_null_p_maximum": 0.05,
+    "gain_quantile_minimum": 0.0,
+    "ood_percentile_maximum": 0.9,
+    "aggregation": "intersection across calibration folds"
+  },
+  "risk_contract": {
+    "false_activation_target": 0.05,
+    "false_activation_confidence": 0.995,
+    "executed_value_confidence": 0.975,
+    "minimum_positive_sensitivity": 0.25,
+    "minimum_activation_coverage": 0.01
+  }
+}

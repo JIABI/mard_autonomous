@@ -1,0 +1,31 @@
+{
+  "status": "DEVELOPMENT_SCENARIO_NOT_A_PREREGISTERED_TARGET_ASSUMPTION",
+  "null_prevalence_lower": 0.4,
+  "positive_prevalence_lower": 0.3,
+  "activation_coverage_lower": 0.25,
+  "anticipated_false_activation_rate_upper": 0.01,
+  "anticipated_false_discovery_proportion_upper": 0.1,
+  "anticipated_positive_sensitivity_lower": 0.4,
+  "anticipated_executed_mean_gain_lower": 0.048,
+  "executed_gain_sd_upper": 0.14,
+  "power_executed_value_lcb_design_target": 0.0075,
+  "missing_probability_upper": 0.01,
+  "rates_and_values_follow_registered_worst_case_missingness_recoding": true,
+  "provenance": "Development-only scenario informed by opened CTRP, PRISM and GDSC2 diagnostics; no candidate-target outcome was used and the numerical rates are not empirical target estimates.",
+  "value_sensitivity_grid": {
+    "executed_mean_gain_lower": [
+      0.04,
+      0.048,
+      0.06
+    ],
+    "executed_gain_sd_upper": [
+      0.1,
+      0.14,
+      0.2
+    ]
+  },
+  "joint_assurance": 0.8,
+  "stage_a_split_assurance": 0.95,
+  "minimum_total_units": 100,
+  "maximum_total_units": 5000
+}

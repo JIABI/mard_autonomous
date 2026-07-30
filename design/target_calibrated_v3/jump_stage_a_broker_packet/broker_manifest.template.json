@@ -1,0 +1,73 @@
+{
+  "schema": "OPAL_V3_OUTCOME_INDEPENDENT_ASSAY_MANIFEST_V1",
+  "adapter_schema": "OPAL_V3_JUMP_STAGE_A_BROKER_MANIFEST_V1",
+  "manifest_kind": "PLANNED_ASSAY_DESIGN",
+  "target_id": "JUMP_CPG0016_ADAPTIVE_MICROSCOPY",
+  "release_id": "REPLACE_WITH_BROKER_RELEASE_ID",
+  "broker_name": "REPLACE_WITH_INDEPENDENT_BROKER",
+  "access_control_owner": "REPLACE_WITH_ACCESS_CONTROL_OWNER",
+  "broker_independence_basis": "REPLACE_WITH_DOCUMENTED_INDEPENDENCE_BASIS",
+  "created_by_independent_broker": true,
+  "independent_broker_attestation": "REPLACE_WITH_SIGNED_DESIGN_ONLY_RELEASE_ATTESTATION",
+  "author_nonaccess_attestation": "REPLACE_WITH_SIGNED_AUTHOR_NONACCESS_ATTESTATION",
+  "access_log_id": "REPLACE_WITH_IMMUTABLE_ACCESS_LOG_ID",
+  "outcome_columns_physically_absent": true,
+  "outcome_storage_inaccessible_to_stage_a": true,
+  "source_design_manifest_predates_imaging_or_response_measurement": true,
+  "metadata_release_uses_post_assay_survival_or_qc": false,
+  "development_overlap_audit_uses_design_fields_only": true,
+  "scaffold_split_frozen": true,
+  "source_design_manifest_sha256": "REPLACE_WITH_64_HEX_CHARACTERS",
+  "files": {
+    "units": {
+      "path": "units.template.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "actions": {
+      "path": "actions.template.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "planned_assays": {
+      "path": "planned_assays.template.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    }
+  },
+  "binding_records": {
+    "source_design_manifest": {
+      "path": "source_design_manifest.template.json",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "adapter_freeze": {
+      "path": "adapter_freeze.template.json",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "author_nonaccess_attestation": {
+      "path": "author_nonaccess_attestation.template.md",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "broker_independence_attestation": {
+      "path": "broker_independence_attestation.template.md",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "access_log_snapshot": {
+      "path": "access_log_snapshot.template.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "native_cost_evidence": {
+      "path": "native_cost_evidence.template.csv",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "preprocessing_bundle_manifest": {
+      "path": "preprocessing_bundle_manifest.template.json",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "external_gallery_manifest": {
+      "path": "external_gallery_manifest.template.json",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    },
+    "failure_taxonomy": {
+      "path": "failure_taxonomy.template.json",
+      "sha256": "REPLACE_WITH_64_HEX_CHARACTERS"
+    }
+  }
+}
