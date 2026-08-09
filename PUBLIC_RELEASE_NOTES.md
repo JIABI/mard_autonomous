@@ -10,7 +10,10 @@ authorization on cpg0012:
 3. frozen configurations, protocol amendments and outcome-access guards;
 4. the independent read-only final-result auditor and associated tests;
 5. the current manuscript plotting programs, including the revised Main
-   Figure 6 common-contract comparison.
+   Figure 6 common-contract comparison;
+6. source-record-first reconstruction of Main Fig. 3 and Extended Data
+   Fig. 7, including the exact finite-population boundary, frozen CTRP
+   structures, complete corrected-AUC matrix and measured-response exemplar.
 
 The result-bearing model bundle, sealed assignments, final outcomes and audit
 record are intentionally kept in the companion Zenodo evidence record. Raw

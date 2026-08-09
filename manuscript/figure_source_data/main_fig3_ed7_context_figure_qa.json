@@ -1,0 +1,68 @@
+{
+  "schema": "OPAL_MAIN_FIG3_ED7_CONTEXT_QA_V2",
+  "date": "2026-08-09",
+  "status": "PASS",
+  "visual_contract": {
+    "width_mm": 182.88,
+    "minimum_parent_font_pt": 7.4,
+    "minimum_pdf_text_run_pt": 5.18,
+    "pdf_text_runs_below_5pt": 0,
+    "panel_label_pt": 14.5,
+    "palette": "OPAL NMI teal/navy/gold/vermillion with marker redundancy",
+    "grayscale_preview": "PASS",
+    "clipping_or_overlap": "NONE_AT_FINAL_SIZE"
+  },
+  "main_figure_3": {
+    "pdf_size_pt": [518.4, 259.2],
+    "compiled_page": 6,
+    "photo_role": "contemporary apparatus context only; not hardware or validation data from this study",
+    "photo_source": "Pivin et al., ACS Synthetic Biology 2026, Fig. 6; DOI 10.1021/acssynbio.5c00733; CC BY 4.0",
+    "photo_crop_px": [170, 0, 480, 374],
+    "photo_color_adjustment": "saturation x0.92; contrast x1.04",
+    "photo_sha256": "0b9a79e65c9453e83c98cdfef7f39f5d40ad07e5cc92bf17491611a6ddf04d73",
+    "pdf_sha256": "c6df49ac30584ec58bdd76bb2140dfec25f624127c9430e93e973570178a1389",
+    "svg_sha256": "4c7e7e536be5bf5081861066aa9f41cf36841e0b7de7a817be12c10f1c5d232b",
+    "png_sha256": "632b0946ae9e79d67e620a4fec63393fe31dd7fe71532d30298a9cbd88270571",
+    "grayscale_png_sha256": "9a51c409306fbdd02ce77bd0fa123fd21cc7b7b5964e4d379c421030f766c197"
+  },
+  "extended_data_figure_7": {
+    "pdf_size_pt": [518.4, 590.4],
+    "compiled_page": 31,
+    "locked_positive_matrix_shape": [7, 4],
+    "matrix_cells": 28,
+    "matrix_missing_cells": 0,
+    "normalized_auc_range": [0.47606, 1.40590],
+    "dose_response_exemplar": "NCIH1563/family155421/experiment793",
+    "exemplar_oracle_headroom": 0.19019,
+    "measured_points": 64,
+    "points_per_compound": 16,
+    "qc_type": 0,
+    "auc_matrix_sha256": "7416ee3057a165c37b7051ea8bfff2cdf98b98250c03c92238810e01f77ad933",
+    "dose_response_sha256": "c94371c938d130a201bb70c7ba3affc81384784e28f550987b019773ebbad555",
+    "pdf_sha256": "e1255d7de6179a48713ebe8fbf360088c32920942615cb015ec236633491ffd6",
+    "svg_sha256": "ad31bc860a6cc62ae20a877e4d136b4a57634fd8ed907239861fa3e6de6d81e0",
+    "png_sha256": "932cf39276095624c6e51a23f6824559118652b690d63d296465944aea42c266",
+    "grayscale_png_sha256": "d57c4f7907fb297dff07201229f0257738eedc53fdee4be3eff1e26624a90452"
+  },
+  "manuscript_compile": {
+    "main_pages": 41,
+    "si_pages": 58,
+    "float_too_large_warnings": 0,
+    "undefined_citations_or_references": 0,
+    "main_pdf_sha256": "8878069cb5c5d27fed74beebb87ca5f01bba7323461cca73cd528ec42904d5ca",
+    "si_pdf_sha256": "c6dc1ce64dd6ddd1ae7b1ab6ae215e3b5b972ef3e8942bf462d68035e34b171b"
+  },
+  "validators": {
+    "source_validator": "PASS: 16 PASS, 4 accepted WARN, 0 FAIL",
+    "main_fig3_pdf_text": "PASS: 89 runs; minimum 5.18 pt; 0 below 5 pt",
+    "extended_data_fig7_pdf_text": "PASS: 154 runs; minimum 5.18 pt; 0 below 5 pt",
+    "auc_and_point_assertions": "PASS: 28 AUC cells and 64 measured points"
+  },
+  "accepted_validator_notes": {
+    "png_role": "450-dpi review preview; PDF and SVG are the submission formats for these mixed vector figures",
+    "tiff": "not required because the canonical mixed figures are PDF/SVG",
+    "rng": "fixed-seed display-only y-jitter in panel e; no value, statistic or ordering is altered",
+    "log_inputs": "dose concentrations are asserted positive by the deposited table contract; the phase-map alpha grid is fixed and positive",
+    "type3_fonts": 0
+  }
+}

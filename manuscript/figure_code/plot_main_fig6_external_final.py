@@ -178,7 +178,7 @@ def draw() -> None:
     axb.set_xlim(-0.015, 0.525)
     axb.set_ylim(-0.45, 2.45)
     axb.set_xlabel("observable-only score")
-    axb.set_title("CTRP scores miss opportunity", loc="left", fontweight="bold")
+    axb.set_title("Source policy misses opportunity", loc="left", fontweight="bold")
 
     # c | cpg0012 final rates: display every point and its one-sided bound.
     rate_rows = contract[contract["metric"].ne("Executed value")].copy()
@@ -228,11 +228,11 @@ def draw() -> None:
         fontweight="bold",
         bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.2, "alpha": 0.88},
     )
-    value = contract.loc[contract["metric"].eq("Executed value")].iloc[0]
     axc.text(
         0.01,
         0.025,
-        f"executed-value BCa LCB {value['one_sided_bound']:.6f} > 0",
+        "archive mean $1.948\\times10^{-3}$\n"
+        "bootstrap BCa endpoint $1.229\\times10^{-3}>0$",
         transform=axc.transAxes,
         ha="left",
         va="bottom",
@@ -245,7 +245,7 @@ def draw() -> None:
         loc="upper right",
         handletextpad=0.45,
     )
-    axc.set_title("cpg0012 final: six of seven checks", loc="left", fontweight="bold")
+    axc.set_title("Target recovery; certificate withheld", loc="left", fontweight="bold")
 
     # d | Every comparator appears as one raw method-level point.
     label_offsets = {
@@ -320,7 +320,7 @@ def draw() -> None:
     axd.set_ylim(-4, 108)
     axd.set_xlabel("false-activation 95% UCB (%) — log scale")
     axd.set_ylabel("activation coverage (%)")
-    axd.set_title("Common-contract risk–coverage", loc="left", fontweight="bold")
+    axd.set_title("Opal alone activates below the limit", loc="left", fontweight="bold")
 
     for ax in [axa, axb, axc, axd]:
         ax.spines["top"].set_visible(False)

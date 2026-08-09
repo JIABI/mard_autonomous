@@ -1,7 +1,7 @@
 {
   "schema": "OPAL_STUDY4P_EXECUTION_ORDER_AUDIT_V1",
-  "created_utc": "2026-07-27T18:42:11Z",
-  "transcript_source_path": "<repository>/governance/evidence/STUDY4P_EXECUTION_TRANSCRIPT_20260726.txt",
+  "created_utc": "2026-08-09T01:24:38Z",
+  "transcript_source_path": "governance/evidence/STUDY4P_EXECUTION_TRANSCRIPT_20260726.txt",
   "transcript_source_sha256": "47fdc1692e44b9200ab05ee4118417d2a4a9f16ee2cf865469e50978f0005ddb",
   "transcript_copied_sha256": "47fdc1692e44b9200ab05ee4118417d2a4a9f16ee2cf865469e50978f0005ddb",
   "transcript_copy_byte_identical": true,

@@ -1,0 +1,509 @@
+family_id,truth_stratum_evaluation_only,value,metric
+10,NULL,0.01,Full-state oracle headroom
+100,NULL,0.0,Full-state oracle headroom
+1000,NULL,0.01,Full-state oracle headroom
+1009,NULL,0.01,Full-state oracle headroom
+101,NULL,0.01,Full-state oracle headroom
+1013,NULL,0.0,Full-state oracle headroom
+102,NULL,0.01,Full-state oracle headroom
+1024,NULL,0.01,Full-state oracle headroom
+1026,NULL,0.01,Full-state oracle headroom
+1034,NULL,0.01,Full-state oracle headroom
+1035,NULL,0.0,Full-state oracle headroom
+1036,NULL,0.01,Full-state oracle headroom
+1038,NULL,0.01,Full-state oracle headroom
+1045,NULL,0.01,Full-state oracle headroom
+1047,NULL,0.01,Full-state oracle headroom
+1048,NULL,0.0060099999999999,Full-state oracle headroom
+1059,NULL,0.01,Full-state oracle headroom
+1063,NULL,0.01,Full-state oracle headroom
+1073,NULL,0.01,Full-state oracle headroom
+1081,NULL,0.01,Full-state oracle headroom
+1082,NULL,0.01,Full-state oracle headroom
+1084,NULL,0.01,Full-state oracle headroom
+1085,NULL,0.01,Full-state oracle headroom
+1091,NULL,0.01,Full-state oracle headroom
+1092,NULL,0.01,Full-state oracle headroom
+1093,NULL,0.01,Full-state oracle headroom
+1100,NULL,0.01,Full-state oracle headroom
+1107,NULL,0.01,Full-state oracle headroom
+1118,NULL,0.01,Full-state oracle headroom
+1119,NULL,0.01,Full-state oracle headroom
+112,NULL,0.0,Full-state oracle headroom
+1120,NULL,0.01,Full-state oracle headroom
+1125,NULL,0.01,Full-state oracle headroom
+1126,NULL,0.01,Full-state oracle headroom
+1130,NULL,0.01,Full-state oracle headroom
+1137,NULL,0.0,Full-state oracle headroom
+114,NULL,0.0,Full-state oracle headroom
+1140,NULL,0.0,Full-state oracle headroom
+1144,NULL,0.0,Full-state oracle headroom
+1145,NULL,0.01,Full-state oracle headroom
+1149,NULL,0.0,Full-state oracle headroom
+1158,NULL,0.0002,Full-state oracle headroom
+1160,NULL,0.01,Full-state oracle headroom
+1162,NULL,0.0,Full-state oracle headroom
+1172,NULL,0.01,Full-state oracle headroom
+1178,NULL,0.0,Full-state oracle headroom
+1180,NULL,0.0,Full-state oracle headroom
+1184,NULL,0.01,Full-state oracle headroom
+1185,NULL,0.01,Full-state oracle headroom
+1189,NULL,0.0,Full-state oracle headroom
+119,NULL,0.01,Full-state oracle headroom
+1193,NULL,0.0,Full-state oracle headroom
+121,AMBIGUOUS,0.0111899999999999,Full-state oracle headroom
+1210,NULL,0.01,Full-state oracle headroom
+1212,NULL,0.01,Full-state oracle headroom
+1223,NULL,0.01,Full-state oracle headroom
+1226,NULL,0.01,Full-state oracle headroom
+1231,NULL,0.0,Full-state oracle headroom
+1232,NULL,0.01,Full-state oracle headroom
+1233,NULL,0.01,Full-state oracle headroom
+1244,NULL,0.01,Full-state oracle headroom
+1245,NULL,0.01,Full-state oracle headroom
+1253,NULL,0.01,Full-state oracle headroom
+1271,NULL,0.01,Full-state oracle headroom
+1274,NULL,0.0,Full-state oracle headroom
+1277,NULL,0.01,Full-state oracle headroom
+127988,NULL,0.01,Full-state oracle headroom
+127991,NULL,0.0,Full-state oracle headroom
+128006,NULL,0.01,Full-state oracle headroom
+1282,NULL,0.01,Full-state oracle headroom
+1285,POSITIVE,0.2720599999999999,Full-state oracle headroom
+129,NULL,0.01,Full-state oracle headroom
+131,NULL,0.01,Full-state oracle headroom
+134841,NULL,0.01,Full-state oracle headroom
+147,NULL,0.01,Full-state oracle headroom
+155339,NULL,0.01,Full-state oracle headroom
+155352,NULL,0.01,Full-state oracle headroom
+155390,NULL,0.01,Full-state oracle headroom
+155395,NULL,0.01,Full-state oracle headroom
+155399,NULL,0.01,Full-state oracle headroom
+155421,POSITIVE,0.1901899999999999,Full-state oracle headroom
+155441,NULL,0.0,Full-state oracle headroom
+155451,NULL,0.01,Full-state oracle headroom
+155463,NULL,0.01,Full-state oracle headroom
+155491,NULL,0.01,Full-state oracle headroom
+155498,NULL,0.01,Full-state oracle headroom
+155502,NULL,0.01,Full-state oracle headroom
+155510,AMBIGUOUS,0.0384099999999999,Full-state oracle headroom
+155513,NULL,0.01,Full-state oracle headroom
+158,NULL,0.0,Full-state oracle headroom
+16,NULL,0.01,Full-state oracle headroom
+172,NULL,0.01,Full-state oracle headroom
+185,NULL,0.01,Full-state oracle headroom
+19,NULL,0.01,Full-state oracle headroom
+202,NULL,0.01,Full-state oracle headroom
+203,NULL,0.0,Full-state oracle headroom
+208,NULL,0.01,Full-state oracle headroom
+21,NULL,0.01,Full-state oracle headroom
+211,NULL,0.01,Full-state oracle headroom
+219,NULL,0.01,Full-state oracle headroom
+22,NULL,0.01,Full-state oracle headroom
+225,NULL,0.0,Full-state oracle headroom
+228,NULL,0.0,Full-state oracle headroom
+23,NULL,0.01,Full-state oracle headroom
+230,NULL,0.01,Full-state oracle headroom
+237,NULL,0.01,Full-state oracle headroom
+240,NULL,0.0,Full-state oracle headroom
+242,NULL,0.01,Full-state oracle headroom
+243,NULL,0.01,Full-state oracle headroom
+244,NULL,0.0,Full-state oracle headroom
+246,NULL,0.01,Full-state oracle headroom
+248,NULL,0.01,Full-state oracle headroom
+253,NULL,0.0,Full-state oracle headroom
+255,NULL,0.01,Full-state oracle headroom
+26,NULL,0.01,Full-state oracle headroom
+263,NULL,0.01,Full-state oracle headroom
+264,NULL,0.01,Full-state oracle headroom
+269,NULL,0.01,Full-state oracle headroom
+27,NULL,0.01,Full-state oracle headroom
+271,NULL,0.0,Full-state oracle headroom
+280,NULL,0.01,Full-state oracle headroom
+282,NULL,0.0,Full-state oracle headroom
+30,NULL,0.01,Full-state oracle headroom
+302,NULL,0.0,Full-state oracle headroom
+309,NULL,0.01,Full-state oracle headroom
+324,NULL,0.01,Full-state oracle headroom
+331,NULL,0.01,Full-state oracle headroom
+332,NULL,0.0,Full-state oracle headroom
+337,NULL,0.01,Full-state oracle headroom
+34,NULL,0.0,Full-state oracle headroom
+343,NULL,0.01,Full-state oracle headroom
+345,NULL,0.01,Full-state oracle headroom
+348,NULL,0.01,Full-state oracle headroom
+35,NULL,0.0,Full-state oracle headroom
+351,NULL,0.0,Full-state oracle headroom
+352,NULL,0.01,Full-state oracle headroom
+353,NULL,0.01,Full-state oracle headroom
+358,NULL,0.01,Full-state oracle headroom
+363,NULL,0.01,Full-state oracle headroom
+364,NULL,0.01,Full-state oracle headroom
+374,NULL,0.01,Full-state oracle headroom
+384,NULL,0.01,Full-state oracle headroom
+386,NULL,0.0,Full-state oracle headroom
+395,NULL,0.01,Full-state oracle headroom
+400,NULL,0.01,Full-state oracle headroom
+414,NULL,0.01,Full-state oracle headroom
+43,NULL,0.01,Full-state oracle headroom
+44,NULL,0.01,Full-state oracle headroom
+440,NULL,0.01,Full-state oracle headroom
+441,NULL,0.01,Full-state oracle headroom
+445,NULL,0.01,Full-state oracle headroom
+446,NULL,0.01,Full-state oracle headroom
+451,NULL,0.01,Full-state oracle headroom
+452,NULL,0.01,Full-state oracle headroom
+48,POSITIVE,0.0595099999999999,Full-state oracle headroom
+480,NULL,0.01,Full-state oracle headroom
+487,NULL,0.01,Full-state oracle headroom
+489,NULL,0.0012499999999999,Full-state oracle headroom
+50,NULL,0.01,Full-state oracle headroom
+501,NULL,0.01,Full-state oracle headroom
+502,NULL,0.00321,Full-state oracle headroom
+504,AMBIGUOUS,0.0288399999999999,Full-state oracle headroom
+510,NULL,0.01,Full-state oracle headroom
+515,NULL,0.01,Full-state oracle headroom
+517,POSITIVE,0.4940199999999999,Full-state oracle headroom
+518,NULL,0.01,Full-state oracle headroom
+52,NULL,0.01,Full-state oracle headroom
+525,NULL,0.01,Full-state oracle headroom
+526,NULL,0.01,Full-state oracle headroom
+528,NULL,0.01,Full-state oracle headroom
+53,POSITIVE,0.05888,Full-state oracle headroom
+536,NULL,0.0,Full-state oracle headroom
+540,NULL,0.01,Full-state oracle headroom
+546,NULL,0.0,Full-state oracle headroom
+550,NULL,0.0,Full-state oracle headroom
+553,NULL,0.0,Full-state oracle headroom
+555,NULL,0.0,Full-state oracle headroom
+561,NULL,0.0,Full-state oracle headroom
+57,NULL,0.00195,Full-state oracle headroom
+577,NULL,0.01,Full-state oracle headroom
+578,NULL,0.0,Full-state oracle headroom
+580,NULL,0.01,Full-state oracle headroom
+582,NULL,0.01,Full-state oracle headroom
+586,NULL,0.01,Full-state oracle headroom
+59,NULL,0.0,Full-state oracle headroom
+590,NULL,0.01,Full-state oracle headroom
+598,NULL,0.01,Full-state oracle headroom
+601,NULL,0.01,Full-state oracle headroom
+602,NULL,0.0,Full-state oracle headroom
+604,NULL,0.01,Full-state oracle headroom
+622,NULL,0.01,Full-state oracle headroom
+624,NULL,0.01,Full-state oracle headroom
+630,NULL,0.01,Full-state oracle headroom
+632,NULL,0.01,Full-state oracle headroom
+634,NULL,0.01,Full-state oracle headroom
+635,NULL,0.01,Full-state oracle headroom
+638,NULL,0.01,Full-state oracle headroom
+639,NULL,0.01,Full-state oracle headroom
+643,POSITIVE,0.2908199999999999,Full-state oracle headroom
+651,POSITIVE,0.0724499999999999,Full-state oracle headroom
+657,NULL,0.01,Full-state oracle headroom
+66,NULL,0.01,Full-state oracle headroom
+661,NULL,0.01,Full-state oracle headroom
+662,NULL,0.01,Full-state oracle headroom
+666,NULL,0.01,Full-state oracle headroom
+67,NULL,0.01,Full-state oracle headroom
+671,NULL,0.0,Full-state oracle headroom
+673,NULL,0.01,Full-state oracle headroom
+677,NULL,0.0099500000000001,Full-state oracle headroom
+680,NULL,0.0,Full-state oracle headroom
+683,NULL,0.01,Full-state oracle headroom
+684,NULL,0.01,Full-state oracle headroom
+69,NULL,0.01,Full-state oracle headroom
+692,NULL,0.0,Full-state oracle headroom
+698,NULL,0.0,Full-state oracle headroom
+70,NULL,0.01,Full-state oracle headroom
+703,NULL,0.01,Full-state oracle headroom
+704,NULL,0.0,Full-state oracle headroom
+706,NULL,0.01,Full-state oracle headroom
+71,NULL,0.0,Full-state oracle headroom
+710,NULL,0.0,Full-state oracle headroom
+718,NULL,0.0,Full-state oracle headroom
+723,NULL,0.01,Full-state oracle headroom
+851,NULL,0.0,Full-state oracle headroom
+877,NULL,0.01,Full-state oracle headroom
+878,NULL,0.0,Full-state oracle headroom
+884,NULL,0.01,Full-state oracle headroom
+885,NULL,0.0,Full-state oracle headroom
+890,NULL,0.01,Full-state oracle headroom
+896,NULL,0.01,Full-state oracle headroom
+90,NULL,0.01,Full-state oracle headroom
+901,NULL,0.0,Full-state oracle headroom
+902,NULL,0.01,Full-state oracle headroom
+906,NULL,0.01,Full-state oracle headroom
+908,NULL,0.01,Full-state oracle headroom
+912,NULL,0.01,Full-state oracle headroom
+916,NULL,0.01,Full-state oracle headroom
+918,NULL,0.01,Full-state oracle headroom
+925,NULL,0.01,Full-state oracle headroom
+927,NULL,0.01,Full-state oracle headroom
+942,NULL,0.01,Full-state oracle headroom
+946,NULL,0.01,Full-state oracle headroom
+950,NULL,0.01,Full-state oracle headroom
+954,NULL,0.01,Full-state oracle headroom
+955,NULL,0.01,Full-state oracle headroom
+960,NULL,0.01,Full-state oracle headroom
+961,NULL,0.01,Full-state oracle headroom
+965,NULL,0.01,Full-state oracle headroom
+97,NULL,0.0,Full-state oracle headroom
+976,NULL,0.01,Full-state oracle headroom
+979,NULL,0.01,Full-state oracle headroom
+99,NULL,0.01,Full-state oracle headroom
+991,NULL,0.01,Full-state oracle headroom
+992,NULL,0.0,Full-state oracle headroom
+10,NULL,0.0,Executed gain vs fixed K2
+100,NULL,0.0,Executed gain vs fixed K2
+1000,NULL,0.0,Executed gain vs fixed K2
+1009,NULL,0.0,Executed gain vs fixed K2
+101,NULL,0.0,Executed gain vs fixed K2
+1013,NULL,0.0,Executed gain vs fixed K2
+102,NULL,0.0,Executed gain vs fixed K2
+1024,NULL,0.0,Executed gain vs fixed K2
+1026,NULL,0.0,Executed gain vs fixed K2
+1034,NULL,0.0,Executed gain vs fixed K2
+1035,NULL,0.0,Executed gain vs fixed K2
+1036,NULL,0.0,Executed gain vs fixed K2
+1038,NULL,0.0,Executed gain vs fixed K2
+1045,NULL,0.0,Executed gain vs fixed K2
+1047,NULL,0.0,Executed gain vs fixed K2
+1048,NULL,0.0,Executed gain vs fixed K2
+1059,NULL,0.0,Executed gain vs fixed K2
+1063,NULL,0.0,Executed gain vs fixed K2
+1073,NULL,0.0,Executed gain vs fixed K2
+1081,NULL,0.0,Executed gain vs fixed K2
+1082,NULL,0.0,Executed gain vs fixed K2
+1084,NULL,0.0,Executed gain vs fixed K2
+1085,NULL,0.0,Executed gain vs fixed K2
+1091,NULL,0.0,Executed gain vs fixed K2
+1092,NULL,0.0,Executed gain vs fixed K2
+1093,NULL,0.0,Executed gain vs fixed K2
+1100,NULL,0.0,Executed gain vs fixed K2
+1107,NULL,0.0,Executed gain vs fixed K2
+1118,NULL,0.0,Executed gain vs fixed K2
+1119,NULL,0.0,Executed gain vs fixed K2
+112,NULL,0.0,Executed gain vs fixed K2
+1120,NULL,0.0,Executed gain vs fixed K2
+1125,NULL,0.0,Executed gain vs fixed K2
+1126,NULL,0.0,Executed gain vs fixed K2
+1130,NULL,0.0,Executed gain vs fixed K2
+1137,NULL,0.0,Executed gain vs fixed K2
+114,NULL,0.0,Executed gain vs fixed K2
+1140,NULL,0.0,Executed gain vs fixed K2
+1144,NULL,0.0,Executed gain vs fixed K2
+1145,NULL,0.0,Executed gain vs fixed K2
+1149,NULL,0.0,Executed gain vs fixed K2
+1158,NULL,0.0,Executed gain vs fixed K2
+1160,NULL,0.0,Executed gain vs fixed K2
+1162,NULL,0.0,Executed gain vs fixed K2
+1172,NULL,0.0,Executed gain vs fixed K2
+1178,NULL,0.0,Executed gain vs fixed K2
+1180,NULL,0.0,Executed gain vs fixed K2
+1184,NULL,0.0,Executed gain vs fixed K2
+1185,NULL,0.0,Executed gain vs fixed K2
+1189,NULL,0.0,Executed gain vs fixed K2
+119,NULL,0.0,Executed gain vs fixed K2
+1193,NULL,0.0,Executed gain vs fixed K2
+121,AMBIGUOUS,0.0,Executed gain vs fixed K2
+1210,NULL,0.0,Executed gain vs fixed K2
+1212,NULL,0.0,Executed gain vs fixed K2
+1223,NULL,0.0,Executed gain vs fixed K2
+1226,NULL,0.0,Executed gain vs fixed K2
+1231,NULL,0.0,Executed gain vs fixed K2
+1232,NULL,0.0,Executed gain vs fixed K2
+1233,NULL,0.0,Executed gain vs fixed K2
+1244,NULL,0.0,Executed gain vs fixed K2
+1245,NULL,0.0,Executed gain vs fixed K2
+1253,NULL,0.0,Executed gain vs fixed K2
+1271,NULL,0.0,Executed gain vs fixed K2
+1274,NULL,0.0,Executed gain vs fixed K2
+1277,NULL,0.0,Executed gain vs fixed K2
+127988,NULL,0.0,Executed gain vs fixed K2
+127991,NULL,0.0,Executed gain vs fixed K2
+128006,NULL,0.0,Executed gain vs fixed K2
+1282,NULL,0.0,Executed gain vs fixed K2
+1285,POSITIVE,0.0,Executed gain vs fixed K2
+129,NULL,0.0,Executed gain vs fixed K2
+131,NULL,0.0,Executed gain vs fixed K2
+134841,NULL,0.0,Executed gain vs fixed K2
+147,NULL,0.0,Executed gain vs fixed K2
+155339,NULL,0.0,Executed gain vs fixed K2
+155352,NULL,0.0,Executed gain vs fixed K2
+155390,NULL,0.0,Executed gain vs fixed K2
+155395,NULL,0.0,Executed gain vs fixed K2
+155399,NULL,0.0,Executed gain vs fixed K2
+155421,POSITIVE,0.0,Executed gain vs fixed K2
+155441,NULL,0.0,Executed gain vs fixed K2
+155451,NULL,0.0,Executed gain vs fixed K2
+155463,NULL,0.0,Executed gain vs fixed K2
+155491,NULL,0.0,Executed gain vs fixed K2
+155498,NULL,0.0,Executed gain vs fixed K2
+155502,NULL,0.0,Executed gain vs fixed K2
+155510,AMBIGUOUS,0.0,Executed gain vs fixed K2
+155513,NULL,0.0,Executed gain vs fixed K2
+158,NULL,0.0,Executed gain vs fixed K2
+16,NULL,0.0,Executed gain vs fixed K2
+172,NULL,0.0,Executed gain vs fixed K2
+185,NULL,0.0,Executed gain vs fixed K2
+19,NULL,0.0,Executed gain vs fixed K2
+202,NULL,0.0,Executed gain vs fixed K2
+203,NULL,0.0,Executed gain vs fixed K2
+208,NULL,0.0,Executed gain vs fixed K2
+21,NULL,0.0,Executed gain vs fixed K2
+211,NULL,0.0,Executed gain vs fixed K2
+219,NULL,0.0,Executed gain vs fixed K2
+22,NULL,0.0,Executed gain vs fixed K2
+225,NULL,0.0,Executed gain vs fixed K2
+228,NULL,0.0,Executed gain vs fixed K2
+23,NULL,0.0,Executed gain vs fixed K2
+230,NULL,0.0,Executed gain vs fixed K2
+237,NULL,0.0,Executed gain vs fixed K2
+240,NULL,0.0,Executed gain vs fixed K2
+242,NULL,0.0,Executed gain vs fixed K2
+243,NULL,0.0,Executed gain vs fixed K2
+244,NULL,0.0,Executed gain vs fixed K2
+246,NULL,0.0,Executed gain vs fixed K2
+248,NULL,0.0,Executed gain vs fixed K2
+253,NULL,0.0,Executed gain vs fixed K2
+255,NULL,0.0,Executed gain vs fixed K2
+26,NULL,0.0,Executed gain vs fixed K2
+263,NULL,0.0,Executed gain vs fixed K2
+264,NULL,0.0,Executed gain vs fixed K2
+269,NULL,0.0,Executed gain vs fixed K2
+27,NULL,0.0,Executed gain vs fixed K2
+271,NULL,0.0,Executed gain vs fixed K2
+280,NULL,0.0,Executed gain vs fixed K2
+282,NULL,0.0,Executed gain vs fixed K2
+30,NULL,0.0,Executed gain vs fixed K2
+302,NULL,0.0,Executed gain vs fixed K2
+309,NULL,0.0,Executed gain vs fixed K2
+324,NULL,0.0,Executed gain vs fixed K2
+331,NULL,0.0,Executed gain vs fixed K2
+332,NULL,0.0,Executed gain vs fixed K2
+337,NULL,0.0,Executed gain vs fixed K2
+34,NULL,0.0,Executed gain vs fixed K2
+343,NULL,0.0,Executed gain vs fixed K2
+345,NULL,0.0,Executed gain vs fixed K2
+348,NULL,0.0,Executed gain vs fixed K2
+35,NULL,0.0,Executed gain vs fixed K2
+351,NULL,0.0,Executed gain vs fixed K2
+352,NULL,0.0,Executed gain vs fixed K2
+353,NULL,0.0,Executed gain vs fixed K2
+358,NULL,0.0,Executed gain vs fixed K2
+363,NULL,0.0,Executed gain vs fixed K2
+364,NULL,0.0,Executed gain vs fixed K2
+374,NULL,0.0,Executed gain vs fixed K2
+384,NULL,0.0,Executed gain vs fixed K2
+386,NULL,0.0,Executed gain vs fixed K2
+395,NULL,0.0,Executed gain vs fixed K2
+400,NULL,0.0,Executed gain vs fixed K2
+414,NULL,0.0,Executed gain vs fixed K2
+43,NULL,0.0,Executed gain vs fixed K2
+44,NULL,0.0,Executed gain vs fixed K2
+440,NULL,0.0,Executed gain vs fixed K2
+441,NULL,0.0,Executed gain vs fixed K2
+445,NULL,0.0,Executed gain vs fixed K2
+446,NULL,0.0,Executed gain vs fixed K2
+451,NULL,0.0,Executed gain vs fixed K2
+452,NULL,0.0,Executed gain vs fixed K2
+48,POSITIVE,0.0,Executed gain vs fixed K2
+480,NULL,0.0,Executed gain vs fixed K2
+487,NULL,0.0,Executed gain vs fixed K2
+489,NULL,0.0,Executed gain vs fixed K2
+50,NULL,0.0,Executed gain vs fixed K2
+501,NULL,0.0,Executed gain vs fixed K2
+502,NULL,0.0,Executed gain vs fixed K2
+504,AMBIGUOUS,0.0,Executed gain vs fixed K2
+510,NULL,0.0,Executed gain vs fixed K2
+515,NULL,0.0,Executed gain vs fixed K2
+517,POSITIVE,0.0,Executed gain vs fixed K2
+518,NULL,0.0,Executed gain vs fixed K2
+52,NULL,0.0,Executed gain vs fixed K2
+525,NULL,0.0,Executed gain vs fixed K2
+526,NULL,0.0,Executed gain vs fixed K2
+528,NULL,0.0,Executed gain vs fixed K2
+53,POSITIVE,0.0,Executed gain vs fixed K2
+536,NULL,0.0,Executed gain vs fixed K2
+540,NULL,0.0,Executed gain vs fixed K2
+546,NULL,0.0,Executed gain vs fixed K2
+550,NULL,0.0,Executed gain vs fixed K2
+553,NULL,0.0,Executed gain vs fixed K2
+555,NULL,0.0,Executed gain vs fixed K2
+561,NULL,0.0,Executed gain vs fixed K2
+57,NULL,0.0,Executed gain vs fixed K2
+577,NULL,0.0,Executed gain vs fixed K2
+578,NULL,0.0,Executed gain vs fixed K2
+580,NULL,0.0,Executed gain vs fixed K2
+582,NULL,0.0,Executed gain vs fixed K2
+586,NULL,0.0,Executed gain vs fixed K2
+59,NULL,0.0,Executed gain vs fixed K2
+590,NULL,0.0,Executed gain vs fixed K2
+598,NULL,0.0,Executed gain vs fixed K2
+601,NULL,0.0,Executed gain vs fixed K2
+602,NULL,0.0,Executed gain vs fixed K2
+604,NULL,0.0,Executed gain vs fixed K2
+622,NULL,0.0,Executed gain vs fixed K2
+624,NULL,0.0,Executed gain vs fixed K2
+630,NULL,0.0,Executed gain vs fixed K2
+632,NULL,0.0,Executed gain vs fixed K2
+634,NULL,0.0,Executed gain vs fixed K2
+635,NULL,0.0,Executed gain vs fixed K2
+638,NULL,0.0,Executed gain vs fixed K2
+639,NULL,0.0,Executed gain vs fixed K2
+643,POSITIVE,0.0,Executed gain vs fixed K2
+651,POSITIVE,0.0,Executed gain vs fixed K2
+657,NULL,0.0,Executed gain vs fixed K2
+66,NULL,0.0,Executed gain vs fixed K2
+661,NULL,0.0,Executed gain vs fixed K2
+662,NULL,0.0,Executed gain vs fixed K2
+666,NULL,0.0,Executed gain vs fixed K2
+67,NULL,0.0,Executed gain vs fixed K2
+671,NULL,0.0,Executed gain vs fixed K2
+673,NULL,0.0,Executed gain vs fixed K2
+677,NULL,0.0,Executed gain vs fixed K2
+680,NULL,0.0,Executed gain vs fixed K2
+683,NULL,0.0,Executed gain vs fixed K2
+684,NULL,0.0,Executed gain vs fixed K2
+69,NULL,0.0,Executed gain vs fixed K2
+692,NULL,0.0,Executed gain vs fixed K2
+698,NULL,0.0,Executed gain vs fixed K2
+70,NULL,0.0,Executed gain vs fixed K2
+703,NULL,0.0,Executed gain vs fixed K2
+704,NULL,0.0,Executed gain vs fixed K2
+706,NULL,0.0,Executed gain vs fixed K2
+71,NULL,0.0,Executed gain vs fixed K2
+710,NULL,0.0,Executed gain vs fixed K2
+718,NULL,0.0,Executed gain vs fixed K2
+723,NULL,0.0,Executed gain vs fixed K2
+851,NULL,0.0,Executed gain vs fixed K2
+877,NULL,0.0,Executed gain vs fixed K2
+878,NULL,0.0,Executed gain vs fixed K2
+884,NULL,0.0,Executed gain vs fixed K2
+885,NULL,0.0,Executed gain vs fixed K2
+890,NULL,0.0,Executed gain vs fixed K2
+896,NULL,0.0,Executed gain vs fixed K2
+90,NULL,0.0,Executed gain vs fixed K2
+901,NULL,0.0,Executed gain vs fixed K2
+902,NULL,0.0,Executed gain vs fixed K2
+906,NULL,0.0,Executed gain vs fixed K2
+908,NULL,0.0,Executed gain vs fixed K2
+912,NULL,0.0,Executed gain vs fixed K2
+916,NULL,0.0,Executed gain vs fixed K2
+918,NULL,0.0,Executed gain vs fixed K2
+925,NULL,0.0,Executed gain vs fixed K2
+927,NULL,0.0,Executed gain vs fixed K2
+942,NULL,0.0,Executed gain vs fixed K2
+946,NULL,0.0,Executed gain vs fixed K2
+950,NULL,0.0,Executed gain vs fixed K2
+954,NULL,0.0,Executed gain vs fixed K2
+955,NULL,0.0,Executed gain vs fixed K2
+960,NULL,0.0,Executed gain vs fixed K2
+961,NULL,0.0,Executed gain vs fixed K2
+965,NULL,0.0,Executed gain vs fixed K2
+97,NULL,0.0,Executed gain vs fixed K2
+976,NULL,0.0,Executed gain vs fixed K2
+979,NULL,0.0,Executed gain vs fixed K2
+99,NULL,0.0,Executed gain vs fixed K2
+991,NULL,0.0,Executed gain vs fixed K2
+992,NULL,0.0,Executed gain vs fixed K2

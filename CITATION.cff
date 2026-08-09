@@ -6,17 +6,19 @@ authors:
   - family-names: "Bi"
     given-names: "Jia"
     affiliation: "Science and Technology Facilities Council, Rutherford Appleton Laboratory"
+  - family-names: "Pinilla"
+    given-names: "Samuel"
+    affiliation: "Diamond Light Source"
   - family-names: "Zhu"
     given-names: "Chenyang"
     affiliation: "University of Southampton"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-07-30"
 repository-code: "https://github.com/JIABI/mard_autonomous"
-repository-artifact: "https://doi.org/10.5281/zenodo.21314713"
+repository-artifact: "https://doi.org/10.5281/zenodo.21694517"
 abstract: >-
   Software, configurations, protocols, validators and tests accompanying the
-  manuscript "Certifying adaptive experimentation from decision-time
-  information".
+  manuscript "Learning when to authorize adaptive experimentation".
 keywords:
   - adaptive experimentation
   - autonomous laboratories

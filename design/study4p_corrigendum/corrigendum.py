@@ -41,13 +41,12 @@ EVID = ROOT / "governance" / "evidence"
 META = ROOT / "external_data" / "ds03" / "causal-chamber-metadata"
 PKG = ROOT / "external_data" / "ds03" / "causal-chamber-package"
 
-TRANSCRIPT_SRC = Path(
-    os.environ.get(
-        "OPAL_STUDY4P_TRANSCRIPT",
-        str(EVID / "STUDY4P_EXECUTION_TRANSCRIPT_20260726.txt"),
-    )
-)
 TRANSCRIPT_DST = EVID / "STUDY4P_EXECUTION_TRANSCRIPT_20260726.txt"
+# By default, replay the transcript deposited with the public source tree. A
+# custodian may point to another verified copy without editing the source.
+TRANSCRIPT_SRC = Path(
+    os.environ.get("OPAL_STUDY4P_TRANSCRIPT", str(TRANSCRIPT_DST))
+)
 EXEC_ORDER_AUDIT = EVID / "STUDY4P_EXECUTION_ORDER_AUDIT_V1.json"
 
 IMPL_CORRIGENDUM = ROOT / "protocol" / "OPAL_STUDY4P_IMPLEMENTATION_CORRIGENDUM_V1.md"
@@ -180,8 +179,13 @@ def copy_transcript() -> dict:
     source_sha = sha_bytes(src_bytes)
     TRANSCRIPT_DST.write_bytes(src_bytes)                       # verbatim copy
     copied_sha = sha_file(TRANSCRIPT_DST)
+    source_label = (
+        str(TRANSCRIPT_DST.relative_to(ROOT))
+        if TRANSCRIPT_SRC.resolve() == TRANSCRIPT_DST.resolve()
+        else "<OPAL_STUDY4P_TRANSCRIPT>"
+    )
     return {
-        "source_path": str(TRANSCRIPT_SRC),
+        "source_path": source_label,
         "source_sha256": source_sha,
         "copied_sha256": copied_sha,
         "copy_byte_identical": source_sha == copied_sha,

@@ -7,7 +7,7 @@ figure-source tables and the result-to-source map are deposited separately as:
 
 > **OPAL: evidence package and source data**
 
-Zenodo DOI: <https://doi.org/10.5281/zenodo.21314713>.
+Zenodo DOI: <https://doi.org/10.5281/zenodo.21694517>.
 
 Reproducible analysis code is available at
 <https://github.com/JIABI/mard_autonomous>.

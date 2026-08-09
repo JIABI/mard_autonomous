@@ -1,0 +1,5 @@
+master_cpd_id,cpd_name,cpd_smiles,broad_cpd_id,display_order,metadata_sha256
+26956,paclitaxel,CC(=O)O[C@@H]1C2=C(C)[C@H](C[C@@](O)([C@@H](OC(=O)c3ccccc3)C3[C@@]4(CO[C@@H]4C[C@H](O)[C@@]3(C)C1=O)OC(C)=O)C2(C)C)OC(=O)[C@H](O)[C@@H](NC(=O)c1ccccc1)c1ccccc1,BRD-A28746609,0,c81c01949d3d1d79c8dfd5afbd4faa0f1f10db388074b38d2d6740184ef30bda
+36599,doxorubicin,COc1cccc2C(=O)c3c(O)c4C[C@](O)(C[C@H](O[C@H]5C[C@H](N)[C@H](O)[C@H](C)O5)c4c(O)c3C(=O)c12)C(=O)CO,BRD-K92093830,1,c81c01949d3d1d79c8dfd5afbd4faa0f1f10db388074b38d2d6740184ef30bda
+411737,bortezomib,CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O,BRD-K88510285,2,c81c01949d3d1d79c8dfd5afbd4faa0f1f10db388074b38d2d6740184ef30bda
+56554,vorinostat,ONC(=O)CCCCCCC(=O)Nc1ccccc1,BRD-K81418486,3,c81c01949d3d1d79c8dfd5afbd4faa0f1f10db388074b38d2d6740184ef30bda

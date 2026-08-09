@@ -1,0 +1,4 @@
+endpoint,n,events,point,lower,upper,interval,binding
+NULL false activation,244,0,0.0,0.0,0.021480354742711424,one-sided 99.5% exact upper bound,True
+All-family activation,254,0,0.0,0.0,0.0144181952442443,two-sided 95% exact interval,False
+POSITIVE sensitivity,7,0,0.0,0.0,0.4096163972250034,two-sided 95% exact interval,False

@@ -1,0 +1,5 @@
+metric,point_estimate,one_sided_bound,criterion,direction,status,numerator,denominator
+False activation,0.04626094767572423,0.05177610588584915,0.075,upper,pass,206,4453
+False discovery,0.346218487394958,0.37966015430992994,0.35,upper,not_met,206,595
+Positive sensitivity,0.05876951331496786,0.05405366134043641,0.05,lower,pass,384,6534
+Executed value,0.0019481901985066693,0.0012286124772420536,0.0,lower,pass,,

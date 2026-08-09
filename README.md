@@ -1,6 +1,6 @@
 # OPAL
 
-## Certifying adaptive experimentation from decision-time information
+## Learning when to authorize adaptive experimentation
 
 OPAL is a decision-theoretic and statistical framework for deciding whether
 adaptive experimental capacity is supported by the information available when
@@ -20,7 +20,7 @@ The framework separates five questions that are often conflated:
    development and training costs?
 
 This repository contains the complete code used for the manuscript
-**“Certifying adaptive experimentation from decision-time information”**. It
+**“Learning when to authorize adaptive experimentation”**. It
 includes simulators, exact finite-population calculations, constrained-risk
 calibration, policy evaluation, measured-outcome archive adapters, protocols,
 validators, tests and phase-specific runners.
@@ -80,6 +80,11 @@ export PYTHONPATH="$PWD/src"
 `requirements.txt` contains the pinned scientific, model and encryption
 dependencies used by the reported analyses. `requirements_lock.txt` also
 records the Python runtime.
+
+The optional manuscript-figure environment additionally requires RDKit. To
+rebuild the deposited chemical-structure panels, install the pinned figure
+dependency with `python -m pip install -e ".[figures]"` or
+`python -m pip install -r requirements-figures.txt`.
 
 ## Source-only verification
 

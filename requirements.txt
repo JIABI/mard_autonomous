@@ -7,3 +7,5 @@ joblib==1.5.3
 scikit-learn==1.8.0
 cryptography==41.0.3
 Pillow==12.2.0
+requests==2.32.3
+tifffile==2025.6.11

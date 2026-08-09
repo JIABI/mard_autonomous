@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opal-adaptive-experiment-certification"
-version = "1.1.0"
-description = "Certifying adaptive experimentation from decision-time information"
+version = "1.2.0"
+description = "Learning when to authorize adaptive experimentation"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
   {name = "Jia Bi"},
+  {name = "Samuel Pinilla"},
   {name = "Chenyang Zhu"}
 ]
 dependencies = [
@@ -20,12 +21,17 @@ dependencies = [
   "joblib==1.5.3",
   "scikit-learn==1.8.0",
   "cryptography==41.0.3",
-  "Pillow==12.2.0"
+  "Pillow==12.2.0",
+  "requests==2.32.3",
+  "tifffile==2025.6.11"
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8,<10"
+]
+figures = [
+  "rdkit==2026.3.5"
 ]
 
 [tool.setuptools.packages.find]
