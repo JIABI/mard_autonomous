@@ -1,0 +1,36 @@
+{
+  "calibration_outcomes_accessed": false,
+  "config_sha256": "0b357eebe439f962e47c2370f6b7895384f2714f33be2a496013b6464b86f57f",
+  "corrected_partition_counts": {
+    "CALIBRATION": 244,
+    "DEVELOPMENT": 125,
+    "LOCKED_EVALUATION": 254
+  },
+  "created_utc": "2026-07-27T01:09:00Z",
+  "design_freeze_sha256": "891b33f69ea8525da6349c0213d982a5f1c0ebc68383c76736260de00075457f",
+  "failed_attempt_consumed_development_run": false,
+  "locked_evaluation_outcomes_accessed": false,
+  "normalized_auc_source_sha256": "00e6b8645cd75fe7a62a742fbfda04ae22fcfbb56b0f0fad3d7fb802f15303bc",
+  "protocol_sha256": "4cbb5c4196f3111d43dcf7633d74c881fe01770b1099534bf17553fe7cd4610e",
+  "reference_code_sha256": "5d03669e667b209270852a63e05b3d451311c5202beb16a0dfe79907382093cd",
+  "reference_commit": "c86e648b266696742a7679361eb2f2f95fcb2ef4",
+  "replacement_development_runs_permitted": 1,
+  "report_hashes": {
+    "01_auc_source_mapping_summary.json": "9e2c58c39cf82da2c477a7e54aa7659bb438c5715aec8269e12b90f3b5e7ce69",
+    "02_corrected_family_registry.csv": "846bc5e6155c7e108d12edbef95a68f861505b2e1d6582526651bc927de56dd2",
+    "03_excluded_families.csv": "6c5e650e02d073fb06048a93bb1dd62344c656360e813217eba301f22790c9e3",
+    "04_corrected_power.json": "25d58c5f19f739d5dd7ee101abf05498e532ab73c615e366aec2ecb36af7659b",
+    "05_outcome_access_attestation.json": "bd030567bc386364b2f407c8acb33d7ded9e897ca09cafe97bc988eeb2cf7ce6",
+    "06_failed_development_incident.json": "e92f83cb0e93814a4377c90631211d3d9b9845a58b17d5ad8506f03e44c81aa0"
+  },
+  "report_tree_sha256": "fe2d42be4577e9c3287bf8846df0f25a3a0dff3b3fe49a9daa4fc402f38f4545",
+  "schema": "OPAL_HTE03_CTRP_AUC_SOURCE_CORRIGENDUM_FREEZE_V1",
+  "scientific_parameters_changed": false,
+  "script_sha256": "09bc560b364ce961bd7e595f10adfaf33e4c55cbf32883ae1e2bbaae5e18238f",
+  "status": "CORRECTIVE_SOURCE_MAPPING_FROZEN_BEFORE_REPLACEMENT_DEVELOPMENT",
+  "supersedes": [
+    "OPAL_HTE03_CTRP_IMPLEMENTATION_FREEZE_V1",
+    "OPAL_HTE03_CTRP_IMPLEMENTATION_READINESS_V1"
+  ],
+  "test_sha256": "760add50552f85bf0fa7d1cf25ee1a905059f6b41a22aef98ee9e8a786fdf890"
+}

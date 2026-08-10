@@ -1,0 +1,125 @@
+{
+  "all_pass": true,
+  "fixtures": [
+    {
+      "fixture": "valid_frozen_load_succeeds",
+      "expected": "LOAD_OK",
+      "observed": "LOADED",
+      "pass": true
+    },
+    {
+      "fixture": "coordinate_model_mutation_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(REFUSED: coordinate_model hash mismatch (got 601a09e62da4 != recorded fc668e0b7d)",
+      "pass": true
+    },
+    {
+      "fixture": "moe_model_mutation_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(REFUSED: moe_model hash mismatch (got 77a93dfbd1bd != recorded 4b846f40147e); mo)",
+      "pass": true
+    },
+    {
+      "fixture": "parent_manifest_fit_phase_mutation_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(REFUSED: parent model_fit_phase=internal_validation (must be development))",
+      "pass": true
+    },
+    {
+      "fixture": "training_ledger_mutation_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(REFUSED: development training-cost ledger changed since manifest)",
+      "pass": true
+    },
+    {
+      "fixture": "iv_bank_leakage_into_training_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(REFUSED: 1 current-phase bank(s) present in development training set (leakage))",
+      "pass": true
+    },
+    {
+      "fixture": "missing_dev_artifacts_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(REFUSED: internal_validation requires frozen development artifact /tmp/OPAL_NONE)",
+      "pass": true
+    },
+    {
+      "fixture": "placeholder_field_refuses_freeze_even_with_correct_ack",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "pass": true
+    },
+    {
+      "fixture": "inherited_margin_status_refuses_freeze",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "pass": true
+    },
+    {
+      "fixture": "iv_freeze_refused_without_completed_development",
+      "expected": "REFUSED",
+      "observed": "REFUSED(['development freeze manifest missing', 'development generation manifest missing (dev not run)', 'development reducer integrity not PASS'])",
+      "pass": true
+    },
+    {
+      "fixture": "confirmatory_freeze_refused_without_completed_iv",
+      "expected": "REFUSED",
+      "observed": "REFUSED(['(dev/IV) development freeze manifest missing', '(dev/IV) development generation manifest missing (dev not run)', '(dev/IV) development reducer integrity not PASS'])",
+      "pass": true
+    },
+    {
+      "fixture": "clean_bundle_verifies",
+      "expected": "PASS",
+      "observed": "PASS",
+      "pass": true
+    },
+    {
+      "fixture": "environment_drift_refused",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "pass": true
+    },
+    {
+      "fixture": "run_opal_g3_d2_development.sh_mutation_invalidates_bundle",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "pass": true
+    },
+    {
+      "fixture": "final_pre_run_audit.sh_mutation_invalidates_bundle",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "pass": true
+    },
+    {
+      "fixture": "preflight_opal_g3_d2_development.sh_mutation_invalidates_bundle",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "pass": true
+    },
+    {
+      "fixture": "pointwise_sig_without_simultaneous_is_not_support",
+      "expected": "INCONCLUSIVE",
+      "observed": "INCONCLUSIVE",
+      "pass": true
+    },
+    {
+      "fixture": "censored_boundary_not_labelled_crossing",
+      "expected": "None+censoring",
+      "observed": "None,no_crossing_same_sign_supported",
+      "pass": true
+    },
+    {
+      "fixture": "iv_dev_seed_overlap_refused",
+      "expected": "REFUSED",
+      "observed": "REFUSED(['IV seed overlaps development seed'])",
+      "pass": true
+    },
+    {
+      "fixture": "reduce_refuses_phase_config_mismatch",
+      "expected": "REFUSED",
+      "observed": "REFUSED",
+      "pass": true
+    }
+  ]
+}

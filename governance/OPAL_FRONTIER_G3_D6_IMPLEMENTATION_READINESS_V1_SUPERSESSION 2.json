@@ -1,0 +1,12 @@
+{
+  "V1_may_not_authorize_formal_run": true,
+  "authoritative_readiness_now": "governance/OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V2.json",
+  "created_utc": "2026-07-25T17:28:04Z",
+  "detail": "V1 was published while calibration()/independent_validation() were stubs returning ran=False; V1 only proved refusal gates, not that a valid secret seed truly executes generate->reduce->validate->freeze/seal.",
+  "old_readiness_deleted": false,
+  "reason": "FORMAL_POSITIVE_EXECUTION_PATH_WAS_STUB_ONLY",
+  "schema": "OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V1_SUPERSESSION",
+  "superseded_readiness": "governance/OPAL_FRONTIER_G3_D6_IMPLEMENTATION_READINESS_V1.json",
+  "superseded_readiness_sha256": "fdd4dcf3d4ae33019d9a981be751b46b88f01848b944c652ced237cded8ad8e4",
+  "superseded_status_was": "D6_IMPLEMENTATION_V1_FIXED_VERIFIED"
+}

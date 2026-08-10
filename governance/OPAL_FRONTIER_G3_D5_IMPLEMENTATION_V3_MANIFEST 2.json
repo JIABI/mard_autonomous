@@ -1,0 +1,36 @@
+{
+  "binding_hashes": {
+    "contract_audit_sha256": "b4f2130acac3fe4f837d566712012dc4e6aed6cb05f9196d28df674c1d3a53f8",
+    "fixture_assignment_sha256": "d930c79fc5f73bf843ff89cf3f25f423f38e1203568a137948f8a000834f2b2c",
+    "frozen_config_sha256": "8a525158112c37f2eeb122d9394089cc892d13badede05c3c3840d0da3ee4ce5",
+    "implementation_code_hash": "99aeb3faa3e9e22e409d5cb345c5e69cd0ce7f6064e9a8f6d7a56f15e27fa73c",
+    "protocol_sha256": "1dbdac08206c3a39213fd2dc39e17f19d125a7f2bfdc56ea017d5b534f930777",
+    "runner_sha256": "05bcbe85aa475dabf08d0d0aff9e2c5fb018adeb150cdcae155151d8c787d73e",
+    "seed_registry_sha256": "0bb46a43d66414ae6cce076bd40e0426ddef83d62aca404f8da3f0c91cc1f7ca",
+    "smoke_manifest_sha256": "64b658f8884a91596818a9a10773090ab110d18c517e8d3e193feae9b36f0fbb",
+    "smoke_validation_sha256": "a4dba73767c52b193387eec186a666042a742d9c09a26987cae396877f5be571",
+    "stage2_v3_readiness_sha256": "846690f832cf1e2db968ca4d6e64f6a27ae1f37edd6aa7e71bcbc0935658fc6c",
+    "test_evidence_sha256": "1724995282fdc7e6396293e44bb0775877bddc9170e0fb9c53bc484470d082e8"
+  },
+  "code_files": {
+    "audit_frontier_d5_contract.py": "1cbf7b76dfcf9f9cb0d55ff3d1788dbefa7480b84257f93b16b0c40ea3af6bd9",
+    "freeze_frontier_d5_fixtures.py": "e1b8e3e9ce44ecc1bf702902d2c1cb96af3e7edbd88f39351d7d76a2b11a7a74",
+    "frontier_d5_common.py": "235d52df27661635e1c7d8d3452a6194cfc004cca752ca87863480cd3f8ccd9e",
+    "frontier_d5_gate.py": "4737b600cac3b855308c503e63b03ca042874e2247b1e63e3a90a80b525a3517",
+    "generate_frontier_d5.py": "89d69b9b76558d2589c65b09a9b598cdf4de4b50238f684ef53564124ae5db42",
+    "reduce_frontier_d5.py": "1ae0bf067ff9a5060599050b9304af08cf093b5936d8ebb2f3f9292b25b729bd",
+    "validate_frontier_d5.py": "b28ae8109b682dc35e4d848efea3c35eb730690d74668efdc998af39d519290b"
+  },
+  "code_tree_hash": "99aeb3faa3e9e22e409d5cb345c5e69cd0ce7f6064e9a8f6d7a56f15e27fa73c",
+  "configs": {
+    "opal_frontier_g3_d5_development_v3.json": "83facf93afb4103b63e6e2dcd64b12da0c40db6ef1c83aa8824ee75d108b3521",
+    "opal_frontier_g3_d5_lock_validation_v3.json": "cdc7d6f8350ea2e68ab07303d8988cb3c66dbd98ceef0b46c87d0108ef60364b",
+    "opal_frontier_g3_d5_smoke_v3.json": "bb5d326ed712590ada11133cb077f5cb582990ccaa7ba5d012be4df63c25bda6"
+  },
+  "governance": {
+    "OPAL_FRONTIER_G3_D5_FIXTURE_ASSIGNMENT_V3.json": "d930c79fc5f73bf843ff89cf3f25f423f38e1203568a137948f8a000834f2b2c",
+    "OPAL_FRONTIER_G3_D5_IMPLEMENTATION_CONTRACT_AUDIT.json": "b4f2130acac3fe4f837d566712012dc4e6aed6cb05f9196d28df674c1d3a53f8",
+    "OPAL_FRONTIER_G3_D5_SEED_REGISTRY_V3.json": "0bb46a43d66414ae6cce076bd40e0426ddef83d62aca404f8da3f0c91cc1f7ca"
+  },
+  "schema": "OPAL_FRONTIER_G3_D5_IMPLEMENTATION_V3_MANIFEST"
+}

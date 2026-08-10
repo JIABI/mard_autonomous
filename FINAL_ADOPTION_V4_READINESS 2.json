@@ -1,0 +1,88 @@
+{
+  "status": "READY_TO_RUN_ADOPTION_V4_DEVELOPMENT_HREF1000",
+  "development_permitted": true,
+  "gates": {
+    "ledger_all_fixed_verified": true,
+    "d1_immutability_37_37": true,
+    "protected_history_unchanged": true,
+    "smoke_validator_pass": true,
+    "reanalysis_development_pass": true,
+    "test_evidence_pass_and_bound": true
+  },
+  "gate_detail": {
+    "ledger": {
+      "items": {
+        "B3_soft_experts": "FIXED_VERIFIED",
+        "B4_probe_remainder": "FIXED_VERIFIED",
+        "B5_real_factorial": "FIXED_VERIFIED",
+        "B6_bootstrap_plan": "FIXED_VERIFIED",
+        "B7_independent_hstar": "FIXED_VERIFIED",
+        "B9_validator_tests_reanalysis": "FIXED_VERIFIED"
+      },
+      "prior": {
+        "B1": "FIXED_VERIFIED",
+        "B2": "FIXED_VERIFIED",
+        "B4_action_changed": "FIXED_VERIFIED",
+        "B8": "FIXED_VERIFIED"
+      },
+      "items_ok": true,
+      "prior_ok": true,
+      "no_open_partial_fixed": true
+    },
+    "d1": {
+      "unchanged": 37,
+      "changed": 0,
+      "missing": 0
+    },
+    "protected_history_changed": [],
+    "smoke_validator_status": "PASS",
+    "reanalysis": {
+      "status": "PASS",
+      "run_role": "DEVELOPMENT_REANALYSIS_NOT_CONFIRMATORY",
+      "source_is_full_development": true,
+      "smoke_semantics": false,
+      "development_reanalysis_source_ok": true
+    },
+    "test_evidence": {
+      "all_passed": true,
+      "total_tests": 225,
+      "recorded_code_tree_hash": "a41ae89c1bc3b1d4f6d086e2637016ce4db14fa775dcd174502ce637dbc5e293",
+      "current_code_tree_hash": "a41ae89c1bc3b1d4f6d086e2637016ce4db14fa775dcd174502ce637dbc5e293",
+      "code_tree_matches": true,
+      "suites": [
+        "test_adoption_v4",
+        "test_costaligned_v2",
+        "test_costaligned_v3",
+        "test_final_gate",
+        "test_opal"
+      ],
+      "required_present": true
+    },
+    "recorded_paths": {
+      "smoke": "outputs/opal_g3_d2_adoption_v4_smoke_HREF1000_r2",
+      "reanalysis": "outputs/opal_g3_d2_v3_corrected_multiplicity_reanalysis_FROM_DEVELOPMENT_H100000_r2",
+      "test_evidence": "reports/adoption_v4_test_gate.json"
+    }
+  },
+  "readiness_bound_to_code_hashes": {
+    "src/opal/k_selector_v4.py": "5ba19f32e86d115442b01ba0667c6d78ce449e4a8e91e71cb3b582dce81611e4",
+    "src/opal/soft_experts_v4.py": "228408c6cfdeaf08b15c710d0a00b3ef7c369d59a9aec626b4e739068c88e305",
+    "src/opal/inference_d2.py": "d5646ccc3bd7eb2b4b74448274469eeb06944e6a7c3694548456d5a59077c85f",
+    "src/opal/generate_d2.py": "00639ff327ed32dcc198d74dbf98f5321fb46e5b83db9e45f2fcec850c2aa6e9",
+    "src/opal/reduce_d2.py": "aae930fe716602de6fdd8533c24883b341ae073a90181e7d02f192433bc2d8da",
+    "src/opal/validate_d2.py": "fbafcd61f81ae7dc22d2cf7bd866971fab7a0331b01d4f37e5e6033e25c5f09e",
+    "src/opal/cost_contract.py": "9b345fb9df2c399b941c5e02ca61cb135df9802a572c79cc9d8cf7bb29bd4806",
+    "run_opal_g3_d2_adoption_v4.sh": "d010fee9bb921fcfc4e988422cd3b7809853ade3a1fcf070143de4134227de21",
+    "config/opal_g3_d2_adoption_v4.json": "16713a639b18c19912fbb8126af085fe9bb93fac10ce8345be4828c8f8bc20ff",
+    "config/opal_g3_d2_adoption_v4_development.json": "a0836b9afff2fb9c56d82209c7a2c3741ff6ff3565766e659b66790f10b1c780",
+    "config/opal_g3_d2_adoption_v4_internal_validation.json": "61c984f09c9baff8bd4121af1390375e80bea2d6f6ffc416ddf85a2bf34d3267",
+    "governance/DEPLOYMENT_AMORTIZATION_CONTRACT_V2.json": "ff1e044a6b049d05bd1e87859763957b846610f700f120cce3fe38566a550669",
+    "governance/H_SCENARIO_REGISTRY_V1.csv": "a947c44a22f0fc881fb4690507ae930bc82032df37b44e90756f9b0d8c041b81",
+    "governance/ADOPTION_V4_B3_B9_COMPLETION_LEDGER.json": "184fd07f1c0dc9f967d0633c5914cf41765a9fa3d29003268db312e0c0cfcbee"
+  },
+  "code_tree_hash": "a41ae89c1bc3b1d4f6d086e2637016ce4db14fa775dcd174502ce637dbc5e293",
+  "evidentiary_status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+  "author_signed": false,
+  "generated_utc": "2026-07-22T21:09:50.176979+00:00",
+  "note": "All gates PASS. Marker is valid ONLY for the recorded code hashes; any pipeline / config / contract / ledger / test-evidence edit changes a hash and invalidates it."
+}

@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-07-25T05:13:32Z",
+  "derivation": "seed_int = int(SHA256('|'.join(namespace, *keys))[:16], 16); NO python hash()",
+  "determinism_probe": {
+    "D6C_DESIGN_POWER|x|1": 14197932673040819211,
+    "D6C_LIB_NULL|NULL_OPPORTUNITY|10000": 15514026054246916151
+  },
+  "deterministic_across_processes": true,
+  "namespaces": {
+    "D6C_CALIBRATION": {
+      "prefixes": [
+        "D6C_CALIBRATION"
+      ],
+      "readable_now": false,
+      "role": "read only by the future calibration runner (tuning->risk-lock)"
+    },
+    "D6C_DESIGN_POWER_SIMULATION": {
+      "prefixes": [
+        "D6C_DESIGN_POWER",
+        "D6C_LIB_NULL",
+        "D6C_LIB_POS",
+        "D6C_LIB_N",
+        "D6C_LIB_P",
+        "D6C_COL",
+        "D6C_COVERAGE",
+        "D6C_ADVERSE",
+        "D6C_ANALYTIC",
+        "D6C_INDEP_AUDIT",
+        "D6C_VERIFY"
+      ],
+      "readable_now": true,
+      "role": "design/power only"
+    },
+    "D6C_INDEPENDENT_VALIDATION": {
+      "new_seed_pending_run_gate": true,
+      "old_seed_status": "EXPOSED_IN_SOURCE_INVALIDATED (revoked)",
+      "plaintext_readable_now": false,
+      "prefixes": [
+        "D6C_INDEPENDENT_VALIDATION"
+      ],
+      "role": "the final validation secret + commitment are supplied by the user or an independent seed ceremony at the future run gate; design/power code must never read it",
+      "validation_master_seed_commitment_sha256": null
+    }
+  },
+  "no_hardware_blinding_claimed": true,
+  "no_plaintext_validation_seed_in_source": true,
+  "overlap": {
+    "bank_id_overlap": 0,
+    "campaign_id_overlap": 0,
+    "fixture_param_hash_overlap": 0,
+    "namespace_overlap": 0,
+    "partition_overlap": 0,
+    "seed_overlap": 0,
+    "validation_seed_read_by_design_power": false
+  },
+  "schema": "OPAL_FRONTIER_G3_D6_CORRIGENDUM_V1_SEED_REGISTRY"
+}

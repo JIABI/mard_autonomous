@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-07-27T01:44:43Z",
+  "failed": 0,
+  "implementation_tree_sha256": "60b94cbf238a1c8b39fc5af195728b763efa120776fdc42394ba9747ab173549",
+  "passed": 96,
+  "schema": "OPAL_HTE04_CTRP_TEST_EVIDENCE_V1",
+  "stdout_sha256": "83d11a890597a4a977effbf8143882b130c7802535d62da25023ae6bc70b25f9"
+}

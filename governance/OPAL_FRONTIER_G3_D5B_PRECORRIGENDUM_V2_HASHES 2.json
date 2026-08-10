@@ -1,0 +1,181 @@
+{
+ "code_tree_hash": "b8f75831474487b6148a2cdbfd812e0489dba93027ea3b381bd647fc17212213",
+ "files": {
+  "config/opal_frontier_g3_d5b.template.json": {
+   "mtime": 1784943895.0155833,
+   "row_count": null,
+   "sha256": "e3382f6418212fbe8e806d757ca47f8283433a1812302d5c7313addd6f44c908",
+   "size": 1897
+  },
+  "design/frontier_d5b/compute_d5b_power.py": {
+   "mtime": 1784943760.7248824,
+   "row_count": null,
+   "sha256": "44b75a235eed753f8f40731d7af7f3eed5099046631abdb51245b18d6fbffe32",
+   "size": 19118
+  },
+  "design/frontier_d5b/d5b_common.py": {
+   "mtime": 1784943144.0406535,
+   "row_count": null,
+   "sha256": "fb44e301c47c22bf2675f4a6a7b92a18eb050ac9815fa69ca268f0ff5b7f227c",
+   "size": 7936
+  },
+  "design/frontier_d5b/enumerate_unused_fixture_pool.py": {
+   "mtime": 1784943200.6425538,
+   "row_count": null,
+   "sha256": "61744c50e3a66909356fbd6d0d9f7b3d2e943eb73d41d98a04287fb16ae289cf",
+   "size": 7228
+  },
+  "design/frontier_d5b/freeze_d5b_design.py": {
+   "mtime": 1784943970.5412307,
+   "row_count": null,
+   "sha256": "2ba7113e707fc610f9349f309afb34190143b4e24272afcdf45f285ae331473b",
+   "size": 5391
+  },
+  "design/frontier_d5b/validate_d5b_design.py": {
+   "mtime": 1784943928.8991947,
+   "row_count": null,
+   "sha256": "a2d82eb92519710260f9b43a2788c11e311d7205274bb6add38b5f08a86fccf6",
+   "size": 5844
+  },
+  "governance/OPAL_FRONTIER_G3_D5B_BASELINE_HASHES.json": {
+   "mtime": 1784942549.8404047,
+   "row_count": null,
+   "sha256": "e42a5dacd5f99f8ea280ff090afa1434f6a2fa5e06925a3f374586edc179a515",
+   "size": 42005
+  },
+  "governance/OPAL_FRONTIER_G3_D5B_DESIGN_FREEZE_MANIFEST.json": {
+   "mtime": 1784943999.2023036,
+   "row_count": null,
+   "sha256": "b10a0e2e6c3c1ed1699ba173557e955054ee3802e42205f59cd1e940ff795bf9",
+   "size": 2699
+  },
+  "governance/OPAL_FRONTIER_G3_D5B_DESIGN_READINESS.json": {
+   "mtime": 1784943999.202697,
+   "row_count": null,
+   "sha256": "b2a1f7e73ec901a706b605a505cbd5e13c87c356c640fba0e16b8524a6f27291",
+   "size": 492
+  },
+  "governance/OPAL_FRONTIER_G3_D5B_FINAL_ADJUDICATION.json": {
+   "mtime": 1784943999.2029285,
+   "row_count": null,
+   "sha256": "a77a47c9e22048fa5f374bb60540efe4f2ef21ff2152aaff8b48114b959fd1ad",
+   "size": 1501
+  },
+  "governance/OPAL_FRONTIER_G3_D5B_MODEL_FREEZE.json": {
+   "mtime": 1784943208.406005,
+   "row_count": null,
+   "sha256": "dbc1e431a942187b7f1a60627ceeebfabcb8652b640245eb4019a4a0bb0bb8bf",
+   "size": 1369
+  },
+  "governance/OPAL_FRONTIER_G3_D5B_UNUSED_FIXTURE_POOL.json": {
+   "mtime": 1784943208.0483384,
+   "row_count": null,
+   "sha256": "a31a04e9e8c699b41e4e851a2429371c48628235132062b5c5636e305d7755fc",
+   "size": 36429
+  },
+  "protocol/OPAL_FRONTIER_G3_D5B_PREREGISTRATION.md": {
+   "mtime": 1784943870.4678621,
+   "row_count": null,
+   "sha256": "f0238155f132e8b7d1c2fe13eed0a876aa1776647dca058bc7d1f30fabedcd5d",
+   "size": 5230
+  },
+  "reports/opal_frontier_g3_d5b_design/01_unused_fixture_pool.csv": {
+   "mtime": 1784943791.583669,
+   "row_count": 2,
+   "sha256": "d727731eda919ab7561372b23a27fa6179d43967291025697832ad738be626fd",
+   "size": 129
+  },
+  "reports/opal_frontier_g3_d5b_design/02_inference_candidate_registry.csv": {
+   "mtime": 1784943791.5839148,
+   "row_count": 4,
+   "sha256": "8fc34c47b7f4ec851134119c1c2b6b78e1430f48b44e903e1e43853e4263e808",
+   "size": 439
+  },
+  "reports/opal_frontier_g3_d5b_design/03_inference_coverage_oc.csv": {
+   "mtime": 1784943792.5505242,
+   "row_count": 18,
+   "sha256": "d4e9aa52d5c22f4e430132fca8a9ba8ae0803cb92640ba272f31651646f607fd",
+   "size": 1152
+  },
+  "reports/opal_frontier_g3_d5b_design/04_candidate_design_grid.csv": {
+   "mtime": 1784943800.61384,
+   "row_count": 140,
+   "sha256": "6d8a910301ca526ecbfaf1188e19074a567a078d35cee221eaff1fe51296dffd",
+   "size": 3517
+  },
+  "reports/opal_frontier_g3_d5b_design/05_power_by_candidate.csv": {
+   "mtime": 1784943800.6144314,
+   "row_count": 140,
+   "sha256": "4eeb839c6d40b3659ce60c26ef35de84cf22fb4bea059d663ca30bc96a697243",
+   "size": 8713
+  },
+  "reports/opal_frontier_g3_d5b_design/06_pc1_joint_power.csv": {
+   "mtime": 1784943800.615209,
+   "row_count": 140,
+   "sha256": "4eeb839c6d40b3659ce60c26ef35de84cf22fb4bea059d663ca30bc96a697243",
+   "size": 8713
+  },
+  "reports/opal_frontier_g3_d5b_design/07_value_family_power.csv": {
+   "mtime": 1784943800.616368,
+   "row_count": 5,
+   "sha256": "d92b61a7effc8eb45af3c1b2ae6f6ca5e5879290cc5867753948c561d0ebc06d",
+   "size": 251
+  },
+  "reports/opal_frontier_g3_d5b_design/08_pc5_power.csv": {
+   "mtime": 1784943800.6165872,
+   "row_count": 1,
+   "sha256": "ff093e3f8beea1cf0efa6752431d479042aff14264d04a5cd8f5280782d99651",
+   "size": 84
+  },
+  "reports/opal_frontier_g3_d5b_design/09_compute_budget.csv": {
+   "mtime": 1784943801.0628462,
+   "row_count": 1,
+   "sha256": "b0ecabb11780f0cf8091ee793fcc1ff29598e3eaf115d7e36fbddfecceeb9f8c",
+   "size": 181
+  },
+  "reports/opal_frontier_g3_d5b_design/10_selected_design.csv": {
+   "mtime": 1784943801.0630646,
+   "row_count": 1,
+   "sha256": "b90e8734beec256ddbdd4d414300e403cee5d95e3356f9d31f0759c12b9092b8",
+   "size": 124
+  },
+  "reports/opal_frontier_g3_d5b_design/11_alpha_registry.csv": {
+   "mtime": 1784943801.0636044,
+   "row_count": 5,
+   "sha256": "a58ac100aec492a4fdc80ab50cf203ac630066a0521833c57ce764aca61c7743",
+   "size": 117
+  },
+  "reports/opal_frontier_g3_d5b_design/12_fixture_reservation.csv": {
+   "mtime": 1784943801.063717,
+   "row_count": 1,
+   "sha256": "8525ea90c4fda4ad777ae8e5cae5c3d11a05e306c19febe1ce870b663ad1a059",
+   "size": 148
+  },
+  "reports/opal_frontier_g3_d5b_design/13_design_integrity_checks.csv": {
+   "mtime": 1784943801.0638404,
+   "row_count": 7,
+   "sha256": "d1263fda1b2d1a8c236694facad257343ae8b788ab13feee91334e792bec0341",
+   "size": 257
+  },
+  "reports/opal_frontier_g3_d5b_design/D5B_DESIGN_REPORT.md": {
+   "mtime": 1784943801.065469,
+   "row_count": null,
+   "sha256": "4ff76d7da229408ee4a1f7fcb4e92da95978e0f6efe43128104acb1ec0629f2b",
+   "size": 2721
+  },
+  "reports/opal_frontier_g3_d5b_design/D5B_DESIGN_RESULT.json": {
+   "mtime": 1784943801.0646784,
+   "row_count": null,
+   "sha256": "33f4103710bf6e8c3865109507fb81a3bc9332f6d54c3e63d41f576b69c12624",
+   "size": 918
+  },
+  "reports/opal_frontier_g3_d5b_design/d5b_design_validation.json": {
+   "mtime": 1784943936.047845,
+   "row_count": null,
+   "sha256": "7c089545a05bcadcd2a339f0613c9508caedf509ec76c444cb096534850d40be",
+   "size": 1182
+  }
+ },
+ "recorded_utc": "2026-07-25T02:10:06Z",
+ "schema": "OPAL_FRONTIER_G3_D5B_PRECORRIGENDUM_V2_HASHES"
+}

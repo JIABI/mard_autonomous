@@ -1,0 +1,25 @@
+item,status,detail
+d2_grid_drives_generator,DONE,45 cells consumed by opal.generate_d2 via make_d2_banks; coords change outcome distributions
+commitment_consumed_in_production,DONE,generate_d2 calls commitment_ledger + reservation_can_use; 4 modes appear in policy_assignment_ledger
+probes_consumed_in_production,DONE,generate_d2 calls registered_probes/observe/posterior_update; post-probe posterior feeds opal_choose_K
+dead_config_field_guard,DONE,opal.d2_integration_check fails closed if d2_commitment_modes/d2_probe_contract disconnected or probe_menu leaks
+normalized_event_design,DONE,counterfactual outcomes simulated once; assignment ledger + join; no per-arm binary duplication
+reconstruction_audit,DONE,reduce_d2 proves value table reconstructs from raw join (max abs err < 1e-9)
+sample_unit_renamed,DONE,operative field episodes_per_bank_seed (episodes_per_cell kept as recorded migration alias)
+ood_stratum,DONE,90 OOD (smoke 3) excluded from training/primary; frozen-model predicted; separate stratum in reduce_d2
+true_propensities,DONE,constrained allocator Monte-Carlo propensities; no fabricated 1/3 (validated)
+deterministic_seeds,DONE,sha256 stable_seed everywhere; no python hash() in reduce_d2 bootstrap
+config_driven_margins,DONE,d2_inference block holds alpha/delta_s/min_regret/power; reducer requires them (no embedded constants)
+chunked_validation,DONE,validate_d2 streams counterfactual file; bounded by key set; no pandas full-file read
+power_report_numerical,DONE,OPAL_D2_POWER_AND_FEASIBILITY_REPORT.md (worst-case Bernoulli; cell-level descriptive / pooled primary)
+compute_plan_corrected,DONE,exact normalized formulas (1.87M cf rows + 499k ledger); measured smoke 1.0s/36.9MB
+d2_smoke_passes,DONE,non-evidentiary 48-bank smoke integrity PASS; NOT_EVALUATED_SMOKE
+tests_pass,DONE,84 tests incl 28-item D2 integration + dead-config guard + reducer audit
+runner_fail_closed,DONE,run_opal_g3_d2_development.sh refuses unless AUTHOR_FROZEN_D2; OPAL_WORKERS>1 refused (no sharding)
+finding_probes_inert,PENDING_AUTHOR,smoke EVOI<=0.008 << probe cost 0.12 -> probes never bought; author accepts descriptive layer or re-registers cheaper probe
+finding_modes_collapse,PENDING_AUTHOR,executor uses all reserved K -> {reversible,soft,strong} coincide; only hard differs; author decides if idle/spot scenario needed
+author_freeze_sample_sizes,PENDING_AUTHOR,confirm 16 banks/cell + 96 episodes_per_bank_seed + seeds 0-3/4-7
+author_freeze_margins,PENDING_AUTHOR,confirm d2_inference margins then set margin_status=AUTHOR_CONFIRMED
+causal_chambers_C4_C6,PENDING_DATA_DOWNLOAD,schema C1-C3 pass for 20 tasks; C4-C6 need measurement download
+olympus_children,DONE_OPTIONAL,0 provenance-verified families -> OPTIONAL_DESCRIPTIVE (OPAL_D2_EXTERNAL_LAYER_STATUS.md)
+protocol_status_frozen,PENDING_AUTHOR,run freeze_opal_g3_d2.sh with author/date/ack -> AUTHOR_FROZEN_D2 + rehash bundle

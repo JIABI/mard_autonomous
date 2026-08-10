@@ -1,0 +1,76 @@
+{
+  "experiment_id": "OPAL_V3_JUMP_NATIVE_STAGE_A_ONLY_CANDIDATE",
+  "status": "BROKER_PACKET_CANDIDATE_NOT_A_SELECTED_TARGET_NOT_A_CONFIRMATORY_LOCK",
+  "created_utc": "2026-07-29T00:00:00Z",
+  "jump_adapter": {
+    "target_id": "JUMP_CPG0016_ADAPTIVE_MICROSCOPY",
+    "independent_unit": "CANONICAL_CHEMICAL_PERTURBATION",
+    "inference_cluster": "CANONICAL_CHEMICAL_PERTURBATION",
+    "target_split_group": "DEVELOPMENT_FROZEN_SCAFFOLD_CLUSTER",
+    "permitted_actions": [
+      "K2",
+      "K4"
+    ],
+    "stage_a_only": true,
+    "stage_b_requires_new_target_specific_frozen_config": true
+  },
+  "schema_lock": {
+    "manifest_schema": "OPAL_V3_OUTCOME_INDEPENDENT_ASSAY_MANIFEST_V1",
+    "required_manifest_kind": "PLANNED_ASSAY_DESIGN",
+    "require_independent_broker_attestation": true,
+    "require_outcome_columns_physically_absent": true,
+    "require_outcome_storage_inaccessible_to_stage_a": true,
+    "require_one_unit_per_inference_cluster": true,
+    "desired_panel_size": 2,
+    "minimum_panel_size": 2,
+    "minimum_feature_complete_units_provisional": 3000,
+    "forbidden_column_tokens": [
+      "auc",
+      "ic50",
+      "ec50",
+      "response",
+      "viability",
+      "outcome",
+      "headroom",
+      "gain",
+      "truth",
+      "null",
+      "positive",
+      "ambiguous",
+      "curve_fit",
+      "fit_success",
+      "zscore",
+      "z_score",
+      "morphology",
+      "cell_count",
+      "image_qc",
+      "profile_availability",
+      "replicate_correlation",
+      "retrieval",
+      "phenotypic_activity",
+      "post_assay",
+      "observed_availability"
+    ]
+  },
+  "target_split": {
+    "salt": "OPAL_V3_JUMP_SCAFFOLD_SPLIT_20260729_V1",
+    "group_column": "split_group_id",
+    "partitions": [
+      {
+        "name": "TARGET_TUNING",
+        "fraction": 0.1,
+        "minimum_feature_complete_units": 150
+      },
+      {
+        "name": "TARGET_CERTIFICATION",
+        "fraction": 0.45,
+        "minimum_feature_complete_units": 1253
+      },
+      {
+        "name": "FINAL_LOCK",
+        "fraction": 0.45,
+        "minimum_feature_complete_units": 1253
+      }
+    ]
+  }
+}

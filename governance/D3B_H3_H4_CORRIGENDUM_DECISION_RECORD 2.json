@@ -1,0 +1,61 @@
+{
+  "schema": "D3B_H3_H4_CORRIGENDUM_DECISION_RECORD_V1",
+  "created_utc": "2026-07-23T21:24:43.089237+00:00",
+  "authorization": "D3B_H3_H4_IMPLEMENTATION_AND_POWER_CORRIGENDUM_V1",
+  "author_approval_status": "AUTHOR_APPROVED_NOT_SIGNED",
+  "author_signed": false,
+  "decisions": [
+    {
+      "id": "H3-1",
+      "decision": "abstention_min (H3) added to diagnostic threshold eligibility; calibrator signature calibrate(scored,S_min,Sp_min,abstention_min,...)",
+      "basis": "H3 is a frozen primary endpoint; a threshold guaranteeing only H1/H2 cannot yield a compliant H3 result"
+    },
+    {
+      "id": "H3-2",
+      "decision": "deterministic tie-break: max(H1+H2+H3) -> narrowest band -> smallest tau_high -> largest tau_low; all tie-breaks recorded",
+      "basis": "minimal mechanical extension of the existing rule; reproducible"
+    },
+    {
+      "id": "H3-3",
+      "decision": "threshold computed from calibration cells only; evaluation outcomes never read",
+      "basis": "no evaluation leakage; mutation tests enforce invariance"
+    },
+    {
+      "id": "H4-1",
+      "decision": "evaluation allocation top-up +269 LATENT_NULL and +269 LATENT_POSITIVE_NONACTIONABLE",
+      "basis": "ceil(10208/0.95)=10746 vs previous 10208; purely arithmetic from the unchanged required n and the registered minimum safe-routing rate"
+    },
+    {
+      "id": "H4-2",
+      "decision": "H4 analysis population strictly the actually-K0-routed cells; n<10208 -> H4_UNDERPOWERED_ACHIEVED_COHORT and F1 FAIL even under zero variance",
+      "basis": "the sample-size contract cannot be bypassed"
+    },
+    {
+      "id": "GOV-1",
+      "decision": "original full run preserved as D3B_INVALID_IMPLEMENTATION_H3_CALIBRATION_OMITTED; corrected run written to a NEW directory",
+      "basis": "evidence preservation; no overwrite"
+    }
+  ],
+  "unchanged": {
+    "primary_endpoint_changes": [],
+    "scientific_threshold_changes": [],
+    "truth_strata_changes": [],
+    "cost_changes": [],
+    "value_model_changes": [],
+    "probe_changes": [],
+    "H_scenario_changes": [],
+    "required_H4_n": 10208
+  },
+  "corrigendum_md": {
+    "path": "protocol/OPAL_S_G3_D3B_H3_H4_CORRIGENDUM_V1.md",
+    "sha256": "d95898276865f5976a646172add7865459e1a8375fd52373c305da928b3bbc0e"
+  },
+  "power_corrigendum": {
+    "path": "design/opal_s_g3_d3b_power_corrigendum_h4_v1.json",
+    "sha256": "2702ca74f2da8f06231b622fcba5313c1b21b89f191687d1be2900c583bcc3b5"
+  },
+  "preserved_invalid_run": {
+    "path": "governance/D3B_INVALID_IMPLEMENTATION_H3_CALIBRATION_OMITTED_MANIFEST.json",
+    "sha256": "adddd0dae3d7fa52dcd6246fd95d8fa03484c0aa635ea1a1643c7a9a9839b2ff"
+  }
+}

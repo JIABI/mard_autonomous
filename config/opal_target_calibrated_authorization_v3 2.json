@@ -1,0 +1,190 @@
+{
+  "experiment_id": "OPAL_TARGET_CALIBRATED_AUTHORIZATION_V3",
+  "status": "IMPLEMENTATION_CANDIDATE_NO_TARGET_SELECTED_NOT_A_CONFIRMATORY_LOCK",
+  "created_utc": "2026-07-29T00:00:00Z",
+  "evidence_roles": {
+    "CTRP": "OPENED_DEVELOPMENT_ONLY",
+    "PRISM": "OPENED_DEVELOPMENT_ONLY",
+    "GDSC2": "OPENED_PROTOCOL_DEVIATION_DIAGNOSTIC_ONLY",
+    "final_target": "UNSELECTED"
+  },
+  "schema_lock": {
+    "manifest_schema": "OPAL_V3_OUTCOME_INDEPENDENT_ASSAY_MANIFEST_V1",
+    "required_manifest_kind": "PLANNED_ASSAY_DESIGN",
+    "require_independent_broker_attestation": true,
+    "require_outcome_columns_physically_absent": true,
+    "require_outcome_storage_inaccessible_to_stage_a": true,
+    "require_one_unit_per_inference_cluster": true,
+    "desired_panel_size": 16,
+    "minimum_panel_size": 12,
+    "minimum_feature_complete_units_provisional": 3000,
+    "forbidden_column_tokens": [
+      "auc",
+      "ic50",
+      "ec50",
+      "response",
+      "viability",
+      "outcome",
+      "headroom",
+      "gain",
+      "truth",
+      "null",
+      "positive",
+      "ambiguous",
+      "curve_fit",
+      "fit_success",
+      "zscore",
+      "z_score"
+    ]
+  },
+  "target_split": {
+    "salt": "OPAL_V3_TARGET_SPLIT_20260729_V1",
+    "group_column": "cluster_id",
+    "partitions": [
+      {
+        "name": "TARGET_TUNING",
+        "fraction": 0.1,
+        "minimum_feature_complete_units": 150
+      },
+      {
+        "name": "TARGET_CERTIFICATION",
+        "fraction": 0.45,
+        "minimum_feature_complete_units": 1253
+      },
+      {
+        "name": "FINAL_LOCK",
+        "fraction": 0.45,
+        "minimum_feature_complete_units": 1253
+      }
+    ]
+  },
+  "gate": {
+    "architecture": "TARGET_CALIBRATED_NESTED_RISK_VALUE_THRESHOLD",
+    "primary_population": "FEATURE_COMPLETE_ELIGIBLE_UNITS",
+    "risk_probability_maxima": [
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "predicted_net_benefit_minima": [
+      0.0,
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "ood_percentile_maxima": [
+      0.5,
+      0.7,
+      0.85,
+      0.95
+    ],
+    "selection_order": [
+      "mean_executed_gain_descending",
+      "positive_sensitivity_descending",
+      "activation_coverage_descending",
+      "false_discovery_proportion_ascending",
+      "stable_rule_id_ascending"
+    ]
+  },
+  "model_contract": {
+    "seed": 2026072912,
+    "strict_positive_gain_margin": 0.005,
+    "n_estimators": 500,
+    "min_samples_leaf": 8,
+    "max_features": "sqrt",
+    "ood_neighbours": 10,
+    "ood_pca_components": 20,
+    "development_datasets_allowed": [
+      "CTRP",
+      "PRISM",
+      "GDSC2"
+    ],
+    "target_outcomes_allowed_during_scoring": false
+  },
+  "action_contract": {
+    "fallback_action": "K2",
+    "authorized_action": "K4",
+    "incremental_information_cost": 0.02,
+    "gain_is_net_of_incremental_information_cost": true
+  },
+  "outcome_contract": {
+    "truth_is_deterministically_derived_from_net_gain": true,
+    "null_gain_upper_inclusive": 0.0,
+    "positive_gain_lower_inclusive": 0.005,
+    "intermediate_stratum": "AMBIGUOUS",
+    "measured_status_required": true
+  },
+  "joint_contract": {
+    "false_activation_rate_target": 0.05,
+    "false_activation_alpha": 0.005,
+    "false_discovery_proportion_target": 0.25,
+    "false_discovery_alpha": 0.01,
+    "minimum_activation_count": 20,
+    "minimum_activation_coverage": 0.02,
+    "minimum_positive_sensitivity": 0.25,
+    "positive_sensitivity_alpha": 0.01,
+    "executed_value_margin": 0.005,
+    "executed_value_alpha": 0.025,
+    "executed_value_bound_method": "EMPIRICAL_BERNSTEIN_MAURER_PONTIL",
+    "executed_value_estimand": "ALL_UNIT_EXECUTED_GAIN_WITH_ZERO_FALLBACK",
+    "report_hoeffding_crosscheck": true,
+    "executed_gain_bounds": [
+      -0.02,
+      1.0
+    ],
+    "design_false_activation_allowance": 6,
+    "null_prevalence_planning_alpha": 0.025,
+    "final_null_count_assurance": 0.975,
+    "require_all_components": true
+  },
+  "missingness_contract": {
+    "primary_analysis": "INTENTION_TO_AUTHORIZE_WORST_CASE",
+    "activated_missing_truth_for_risk": "COUNT_AS_FALSE_ACTIVATION",
+    "activated_missing_gain": "USE_REGISTERED_GAIN_LOWER_BOUND",
+    "inactive_missing_truth_for_sensitivity": "COUNT_AS_POTENTIAL_POSITIVE",
+    "complete_case_analysis": "SECONDARY_ONLY",
+    "maximum_final_outcome_missing_fraction": 0.05,
+    "exceeding_missingness_limit": "INCONCLUSIVE_NO_SUCCESS_CLAIM"
+  },
+  "final_lock": {
+    "require_outcome_columns_absent_from_assignment_input": true,
+    "minimum_preoutcome_activation_count": 20,
+    "minimum_preoutcome_activation_coverage": 0.02,
+    "one_shot_only": true,
+    "no_post_outcome_rule_change": true
+  },
+  "comparators": {
+    "always_k0": {
+      "status": "APPLICABLE_NEGATIVE_CONTROL"
+    },
+    "forced_activation": {
+      "status": "APPLICABLE_UNSAFE_ENDPOINT"
+    },
+    "simple_uncertainty_gate": {
+      "status": "APPLICABLE_STRUCTURAL_BASELINE",
+      "ood_percentile_max": 0.85,
+      "predicted_net_benefit_min": 0.0
+    },
+    "expected_net_benefit": {
+      "status": "APPLICABLE_STRUCTURAL_BASELINE",
+      "predicted_net_benefit_min": 0.0
+    },
+    "risk_only_matched_threshold": {
+      "status": "APPLICABLE_GATE_ABLATION_NOT_A_FULL_LTT_OR_CRC_IMPLEMENTATION",
+      "use_opal_selected_null_threshold": true
+    },
+    "hcpi_spibb_cspi_mt": {
+      "status": "REQUIRES_TARGET_SPECIFIC_BEHAVIOR_POLICY_AND_SUPPORT_AUDIT"
+    },
+    "evsi": {
+      "status": "REQUIRES_OPTIONAL_INFORMATION_ACTION_AND_FROZEN_POSTERIOR_MODEL"
+    },
+    "opal_v3_full_pipeline": {
+      "status": "PRIMARY"
+    }
+  }
+}

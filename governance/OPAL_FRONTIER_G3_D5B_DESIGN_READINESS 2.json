@@ -1,0 +1,10 @@
+{
+  "author_signed": false,
+  "design_validation_status": "D5B_DESIGN_VALIDATION_PASS",
+  "freeze_manifest_sha256": "b10a0e2e6c3c1ed1699ba173557e955054ee3802e42205f59cd1e940ff795bf9",
+  "independent_validation_permitted": false,
+  "model_freeze_status": "D5B_MODEL_FREEZE_PASS",
+  "next_allowed_action": "STOP: no independent validation; re-design the diagnostic in a future study",
+  "schema": "OPAL_FRONTIER_G3_D5B_DESIGN_READINESS",
+  "status": "OPAL_FRONTIER_G3_D5B_DESIGN_NOT_FEASIBLE"
+}

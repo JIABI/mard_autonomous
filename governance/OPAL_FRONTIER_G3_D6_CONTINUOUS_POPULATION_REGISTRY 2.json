@@ -1,0 +1,69 @@
+{
+  "categorical_axis_mixture": "need_dist is continuous (Dirichlet), replacing the discrete need_spread lattice",
+  "continuous_axes": {
+    "common_success_shift": {
+      "dist": "uniform",
+      "high": 0.05,
+      "interpretation": "K-invariant batch difficulty shift",
+      "low": -0.05,
+      "unit": "probability"
+    },
+    "over_penalty": {
+      "dist": "uniform",
+      "high": 0.3,
+      "interpretation": "over-provision waste per level",
+      "low": 0.05,
+      "unit": "prob/level"
+    },
+    "p_match": {
+      "dist": "uniform",
+      "high": 0.92,
+      "interpretation": "matched-capacity base success",
+      "low": 0.7,
+      "unit": "probability"
+    },
+    "routing_cost_multiplier": {
+      "dist": "uniform",
+      "high": 1.2,
+      "interpretation": "facility routing-cost multiplier",
+      "low": 0.8,
+      "unit": "dimensionless"
+    },
+    "signal_p": {
+      "dist": "uniform",
+      "high": 0.97,
+      "interpretation": "survey separability of latent demand",
+      "low": 0.34,
+      "unit": "diagonal accuracy"
+    },
+    "under_penalty": {
+      "dist": "uniform",
+      "high": 0.3,
+      "interpretation": "under-provision loss per level",
+      "low": 0.05,
+      "unit": "prob/level"
+    }
+  },
+  "created_utc": "2026-07-25T02:23:07Z",
+  "dependence": "axes sampled independently; need_dist ~ Dirichlet (copula = independent)",
+  "forbidden_region": "non-physical parameter combinations excluded by the [low,high] bounds and the simplex constraint; p_success floored/capped to [0.02,1.0]",
+  "independence_audit": {
+    "D5B_fixture_ids_absent": true,
+    "continuous_axis_values_not_rounded_to_old_grid": true,
+    "d6_ids_overlapping_D5B": 0,
+    "no_D5_D5B_lattice_point": true,
+    "on_exact_lattice_axis_values": 0,
+    "rounded_to_grid": 0,
+    "samples_checked": 4000
+  },
+  "need_distribution": {
+    "dist": "Dirichlet(alpha=[2,2,2]) on the 3-capacity simplex",
+    "interpretation": "continuous capacity-demand mix (AXIS-R)",
+    "unit": "categorical distribution"
+  },
+  "population_id": "CONTINUOUS_MECHANISM_POPULATION_V1",
+  "range_provenance": "pre-D5 mechanism ranges / facility-plausible physical bounds; NOT shrunk toward any D5B point that performed well",
+  "regime_conditioning": "NULL/POSITIVE obtained by oracle classification (G_M vs g0/g1) with oracle fixed_K == 1 (deployment coherence); FPR is defined conditional on NULL, sensitivity conditional on POSITIVE",
+  "schema": "OPAL_FRONTIER_G3_D6_CONTINUOUS_POPULATION_REGISTRY",
+  "structural_independence_from_D5B_lattice": "the discrete D5/D5B lattice values have Lebesgue measure 0 under the continuous sampling distribution; no continuous draw equals a lattice point almost surely"
+}

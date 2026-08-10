@@ -1,0 +1,19 @@
+{
+  "development": {
+    "freeze": "OPAL_D2_DEVELOPMENT_FREEZE_MANIFEST.json",
+    "authorizes": [
+      "development_run"
+    ]
+  },
+  "internal_validation": {
+    "requires": "check_iv_prereqs (dev freeze+output+reducer+validator+model manifest+power proposal, literal IV config, disjoint seed)",
+    "loads_frozen_dev_models": true,
+    "refit": false
+  },
+  "confirmatory": {
+    "requires": "check_confirmatory_prereqs (IV complete+integrity+claim survival+equal model hashes+disjoint seed, literal config)",
+    "loads_frozen_dev_models": true,
+    "refit": false
+  },
+  "rule": "each phase freezes independently; a development lock never authorizes IV or confirmatory"
+}

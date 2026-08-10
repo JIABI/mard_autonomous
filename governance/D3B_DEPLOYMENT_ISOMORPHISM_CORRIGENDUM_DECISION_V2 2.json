@@ -1,0 +1,114 @@
+{
+  "schema": "D3B_DEPLOYMENT_ISOMORPHISM_CORRIGENDUM_DECISION_V2",
+  "decided_utc": "2026-07-23T23:50:47.345071+00:00",
+  "authorization": "D3B_DEPLOYMENT_ISOMORPHISM_AND_H4_ASSURANCE_CORRIGENDUM_V2",
+  "author_approval_status": "AUTHOR_APPROVED_NOT_SIGNED",
+  "author_signature": null,
+  "run_role": "DEVELOPMENT_CORRECTIVE_NOT_CONFIRMATORY",
+  "confirmatory": false,
+  "independently_verified": false,
+  "manuscript_signed": false,
+  "registered_global_invariant": {
+    "name": "DEPLOYMENT_INFORMATION_SET_ISOMORPHISM",
+    "scope": "ALL future OPAL experiments, not only D3B",
+    "definition": "Any quantity used at deployment time to decide, route, probe, cost or infer must be computable from only the information set actually available at deployment time; training, calibration, power simulation and validator replay must produce it via the same callable, the same amount of data, the same temporal order and the same cost accounting as deployment.",
+    "prohibitions": [
+      "calibration consuming more banks than deployment",
+      "calibration consuming latent/oracle fields invisible at deployment",
+      "fixed-index pilot coupled to the latent ordering",
+      "a second 'equivalent-looking' copy of the calibration scorer",
+      "evaluation data entering threshold, pilot size, p_lb or H4 N selection",
+      "choosing new thresholds from the invalidated evaluation's distribution",
+      "modifying the environment generator to produce better results"
+    ]
+  },
+  "defect_confirmed": {
+    "calibration_information_set": "all 16 banks",
+    "deployment_information_set": "4 pilot banks",
+    "fixed_prefix_coupling": "pilot = bank_idx < 4; R_POSITIVE k* = [0]*8+[2]*8 -> pilot all k*=0",
+    "observed_H3": "2996/5373 = 0.5576028289596129",
+    "observed_H4_cohort": 8856,
+    "classification": "IMPLEMENTATION_DEFECT_NOT_A_VALID_H3_SCIENTIFIC_FAILURE"
+  },
+  "changes_made": [
+    "hash-based unbiased pilot selection (d3b_pilot_v2.select_pilot_indices)",
+    "single shared deployment-matched scorer (score_cell_from_deployment_pilot)",
+    "calibration split into disjoint pilot_threshold_tuning and pilot_threshold_lock_validation",
+    "preregistered pilot-size curve q in {4,6,8} with cost-first smallest-feasible-q rule",
+    "exact simultaneous Clopper-Pearson lock at alpha=0.025/3",
+    "exact-binomial H4 routing assurance from p_lb (replaces ceil(n/p) expectation)",
+    "frozen K0 + value model so evaluation scores with the calibrated callable",
+    "two-phase runner, 35-check V2 validator, behaviour tests, freeze v4"
+  ],
+  "unchanged": {
+    "endpoint_definitions": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5"
+    ],
+    "H1_H2_H3_targets": {
+      "H1": 0.9,
+      "H2": 0.95,
+      "H3": 0.95
+    },
+    "H4_NI_margin": -0.005,
+    "H5_recovery_threshold": 0.5,
+    "required_actual_K0_routed_n": 10208,
+    "truth_strata": "unchanged",
+    "environment_mixture_and_latent_ordering": "unchanged",
+    "value_success_cost_model": "unchanged",
+    "K_levels": "unchanged",
+    "probe_cost": "unchanged",
+    "shared_cost": "unchanged",
+    "H_scenarios": "unchanged",
+    "multiplicity_family": "outer_holm_closed_testing",
+    "confirmatory_status": "unchanged (NOT confirmatory)"
+  },
+  "outcome": {
+    "status": "D3B_DEPLOYMENT_MATCHED_DIAGNOSTIC_NOT_FEASIBLE",
+    "stage": "TUNING",
+    "lock_executed": false,
+    "evaluation_permitted": false,
+    "reason": "no preregistered pilot size q in [4, 6, 8] admits a tau_high on the frozen grid meeting H1>=0.90, H2>=0.95 and H3>=0.95 simultaneously on the tuning cells",
+    "per_q_best_achievable": {
+      "4": {
+        "tau_high": 0.0,
+        "H1": 0.6722222222222223,
+        "H2": 0.9744444444444444,
+        "H3": 0.9511111111111111,
+        "min_margin": -0.22777777777777775
+      },
+      "6": {
+        "tau_high": 0.0,
+        "H1": 0.6511111111111111,
+        "H2": 0.9944444444444445,
+        "H3": 0.9855555555555555,
+        "min_margin": -0.24888888888888894
+      },
+      "8": {
+        "tau_high": 0.0,
+        "H1": 0.8966666666666666,
+        "H2": 0.9844444444444445,
+        "H3": 0.9622222222222222,
+        "min_margin": -0.0033333333333334103
+      }
+    },
+    "binding_endpoint": "H1_actionable_sensitivity",
+    "no_reselection_permitted": true
+  },
+  "artifact_hashes": {
+    "corrigendum_md": "a0a0ee512d7e4ea6fff4e9a757112ef264b0ac456dcb3eb8322b43b68ac0faf1",
+    "h4_design": "4d544adc4cda4994379a3feae866ef4fe06fd29da4646ae01530b60a41c9585b",
+    "invalid_run_manifest": "cd6ea21eba0ec4b62618eec71f8e2e34849ed10fca7191b7a0d36920b856db7f",
+    "pilot_tuning_frozen": "1634e0e52d28feaf3bac656bc9601d89940679025e80066790c7ab4be153450d",
+    "pilot_v2_validation": "c2cdaf46f467ca603c8263f11a9ed8e1bbcd02a333b19e4c961bb9aa956655e6"
+  },
+  "software": {
+    "python": "3.11.5",
+    "scipy": "1.17.1",
+    "tail_definition": "scipy.stats.binom.sf(k - 1, n, p) = P(X >= k)",
+    "cp_definition": "scipy.stats.beta.ppf(alpha, k, n - k + 1), 0 when k == 0"
+  }
+}

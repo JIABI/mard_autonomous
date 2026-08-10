@@ -1,0 +1,20 @@
+{
+  "model_fit_phase": "development",
+  "no_current_phase_refit": false,
+  "oof_used_for_phase_performance": true,
+  "expert_count": 1,
+  "feature_contract_sha256": "faa7af3826fde82a51cef7d74be00f320af0021f486586684b39ea706c12c1cf",
+  "training_bank_ids_sha256": "baba30a7c19f43ac7ea895cdf075c7908f6543c93ad335c3770e895a318cd516",
+  "coordinate_value_model_sha256": "fc668e0b7d942f805c9628a6d994170d914dc03c968eb5fb550dcf4efed8a937",
+  "moe_sha256": "4b846f40147ebef1ab6acfffaa4e365a182734fa1d12ed722bbf735138a5f956",
+  "iv_confirmatory_load_verifies": [
+    "coordinate_model_sha",
+    "moe_sha",
+    "feature_contract_sha",
+    "training_ledger_sha",
+    "model_fit_phase==development",
+    "no current-phase bank in training set"
+  ],
+  "full_opal_uses": "mechanism-aware MoE base + coordinate-posterior refinement",
+  "degenerate_single_expert": true
+}
