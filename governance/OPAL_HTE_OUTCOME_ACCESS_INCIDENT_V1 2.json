@@ -1,0 +1,10 @@
+{
+  "affected_evidence_role": "INDEPENDENT_LOCKED_EVALUATION",
+  "corrective_disposition": "HTE01 permanently restricted to development/descriptive analysis; no overwrite, relabelling or outcome-blind claim.",
+  "created_utc": "2026-07-26T16:25:04Z",
+  "hte02_affected": false,
+  "incident": "A carriage-return-delimited outcome file was emitted while its header was being inspected before a dataset-specific freeze.",
+  "schema": "OPAL_HTE_OUTCOME_ACCESS_INCIDENT_V1",
+  "scientific_evidence_eligible": false,
+  "source_id": "HTE01"
+}

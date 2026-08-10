@@ -1,0 +1,46 @@
+{
+  "schema": "OPAL_HTE_IMPLEMENTATION_READINESS_V1",
+  "status": "PUBLIC_SOURCE_AUDIT_COMPLETE_NO_FORMAL_ARCHIVE_EVALUATION",
+  "formal_evaluation_permitted": false,
+  "reason": "HTE01 is development/descriptive only after pre-freeze outcome exposure and has insufficient independent families; HTE02 failed the metadata-only exact-bundle and family-power gates. Formal evaluation is fail-closed.",
+  "implementation_tree_sha256": "e3649865be2ff2c62297967d1044736ded38f527d7298ba2c1ca9b92b1de9e0b",
+  "implementation_files_bound": 21,
+  "behavior_tests": {
+    "files": [
+      "tests/test_hte_exact.py",
+      "tests/test_hte_public_source_audit.py"
+    ],
+    "passed": 24,
+    "failed": 0
+  },
+  "non_evidentiary_smoke": {
+    "output": "reports/opal_hte_exact_smoke_v1",
+    "compatibility_audit_status": "HTE_COMPATIBILITY_AUDIT_PASS",
+    "compatibility_checks": 34,
+    "validator_status": "HTE_EXACT_VALIDATION_PASS",
+    "validator_checks": 35,
+    "formal_evidence_eligible": false
+  },
+  "protected_history": {
+    "baseline": "governance/OPAL_HTE_IMPLEMENTATION_PROTECTED_BASELINE_V1.json",
+    "unchanged": true,
+    "includes": [
+      "D6 independent-validation output and seal",
+      "Study 4P output and seal"
+    ]
+  },
+  "public_source_audit": {
+    "runner": "run_opal_hte_public_source_audit.sh --all",
+    "reports": "reports/opal_hte_public_source_compatibility_v1",
+    "seal": "governance/OPAL_HTE_PUBLIC_ARCHIVE_DISPOSITION_SEAL_V1.json",
+    "status": "NO_PUBLIC_ARCHIVE_ELIGIBLE_FOR_ONE_TIME_FORMAL_EVALUATION",
+    "hte02_outcomes_accessed": false
+  },
+  "next_authorized_step": "Use a larger prospectively locked archive with documented complete action support and sufficient independent families, or wait for the prospective Remote Lab experiment.",
+  "prohibited_until_new_freeze": [
+    "formal HTE outcome evaluation",
+    "manuscript claim insertion",
+    "recovered-fraction claim from synthetic smoke",
+    "prospective online deployment claim"
+  ]
+}
