@@ -21,12 +21,10 @@ from opal import reduce_frontier_d6 as RED         # noqa: E402
 from opal import frontier_d5_common as FC          # noqa: E402
 
 SMOKE = ROOT / "reports" / "opal_frontier_g3_d6_implementation_smoke_v1"
-SCRATCH = Path("/private/tmp/claude-501/-Users-bella-PycharmProjects-pythonProject-mard/"
-               "5d5e324a-dd9a-4658-a5b3-f4f45be72bd5/scratchpad")
 
 
 def _copy_smoke():
-    d = Path(tempfile.mkdtemp(dir=str(SCRATCH), prefix="d6mut_"))
+    d = Path(tempfile.mkdtemp(prefix="d6mut_"))
     shutil.copytree(SMOKE, d / "run")
     return d / "run"
 
@@ -241,13 +239,15 @@ class GovernanceTests(unittest.TestCase):
     def test_seed_commitment_ceremony_rejections(self):
         self.assertFalse(GATE.register_run_commitments("a" * 64, "a" * 64)["registered"])   # identical
         self.assertFalse(GATE.register_run_commitments("xyz", "a" * 64)["registered"])       # not sha256
-        seed = SCRATCH / "d6_ceremony_seed.txt"; seed.write_bytes(os.urandom(48))
-        import hashlib
-        good = hashlib.sha256(seed.read_bytes()).hexdigest()
-        ok, dg, reason = GATE._verify_seed(str(seed), "b" * 64)
-        self.assertFalse(ok); self.assertEqual(reason, "SEED_COMMITMENT_MISMATCH")
-        ok, dg, reason = GATE._verify_seed(str(seed), good)
-        self.assertTrue(ok)
+        with tempfile.TemporaryDirectory(prefix="d6ceremony_") as temp_dir:
+            seed = Path(temp_dir) / "d6_ceremony_seed.txt"
+            seed.write_bytes(os.urandom(48))
+            import hashlib
+            good = hashlib.sha256(seed.read_bytes()).hexdigest()
+            ok, dg, reason = GATE._verify_seed(str(seed), "b" * 64)
+            self.assertFalse(ok); self.assertEqual(reason, "SEED_COMMITMENT_MISMATCH")
+            ok, dg, reason = GATE._verify_seed(str(seed), good)
+            self.assertTrue(ok)
 
     def test_seed_file_inside_repo_rejected(self):
         with self.assertRaises(ValueError):

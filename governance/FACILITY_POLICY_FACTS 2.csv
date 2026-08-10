@@ -1,5 +1,0 @@
-source_id,url,access_date,revision,page_or_section,paraphrase,snapshot_sha256,contract_component,uncertainty_range,fact_status,reason
-DS05,,2026-07-20,,,,,,,BLOCKED_PENDING_AUTHOR_CITE_ONLY_EXTRACTION,"Structured cite-only fact extraction requires the author to read the specific policy section; not auto-fabricated. Snapshot is hashed (PASS_CITE_ONLY source), but no fact is asserted."
-DS06,,2026-07-20,,,,,,,BLOCKED_PENDING_AUTHOR_CITE_ONLY_EXTRACTION,"Structured cite-only fact extraction requires the author to read the specific policy section; not auto-fabricated. Snapshot is hashed (PASS_CITE_ONLY source), but no fact is asserted."
-DS07,,2026-07-20,,,,,,,BLOCKED_PENDING_AUTHOR_CITE_ONLY_EXTRACTION,"Structured cite-only fact extraction requires the author to read the specific policy section; not auto-fabricated. Snapshot is hashed (PASS_CITE_ONLY source), but no fact is asserted."
-DS08,,2026-07-20,,,,,,,BLOCKED_PENDING_AUTHOR_CITE_ONLY_EXTRACTION,"Structured cite-only fact extraction requires the author to read the specific policy section; not auto-fabricated. Snapshot is hashed (PASS_CITE_ONLY source), but no fact is asserted."

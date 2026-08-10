@@ -3,8 +3,7 @@
 `build_fig3_ed7_context.py` rebuilds the exact finite-campaign boundary and the
 CTRP target-misalignment figure from the compact records in
 `../figure_source_data/`. It requires Python 3, NumPy, pandas, matplotlib,
-Pillow and RDKit 2026.3.5 (pinned by the repository's optional `figures`
-dependency).
+Pillow and RDKit 2026.3.5.
 
 Run from the manuscript directory:
 

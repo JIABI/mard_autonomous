@@ -1,0 +1,6 @@
+outer_fold,n_train,n_test,selected_E,selected_temperature,selected_entropy_penalty,selected_shrinkage,min_effective_support,gate_entropy,degraded,degrade_reason,soft_oof_regret,global_only_oof_regret,relative_improvement
+0,576,144,0,1.0,0.0,0.5,576,0.0,False,one_SE_rule_global,0.0028511863425926,0.0028511863425926,0.0
+1,576,144,0,1.0,0.0,0.5,576,0.0,False,one_SE_rule_global,0.003358130787037,0.003358130787037,0.0
+2,576,144,0,1.0,0.0,0.5,576,0.0,False,one_SE_rule_global,0.0035780092592592,0.0035780092592592,0.0
+3,576,144,0,1.0,0.0,0.5,576,0.0,False,one_SE_rule_global,0.0033282696759259,0.0033282696759259,0.0
+4,576,144,0,1.0,0.0,0.5,576,0.0,False,one_SE_rule_global,0.0038899016203703,0.0038899016203703,0.0

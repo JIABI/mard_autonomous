@@ -42,11 +42,10 @@ META = ROOT / "external_data" / "ds03" / "causal-chamber-metadata"
 PKG = ROOT / "external_data" / "ds03" / "causal-chamber-package"
 
 TRANSCRIPT_DST = EVID / "STUDY4P_EXECUTION_TRANSCRIPT_20260726.txt"
-# By default, replay the transcript deposited with the public source tree. A
-# custodian may point to another verified copy without editing the source.
-TRANSCRIPT_SRC = Path(
-    os.environ.get("OPAL_STUDY4P_TRANSCRIPT", str(TRANSCRIPT_DST))
-)
+# The internal execution transcript is not distributed in the public source
+# tree. A custodian must provide an evidence copy explicitly for replay.
+_TRANSCRIPT_ENV = os.environ.get("OPAL_STUDY4P_TRANSCRIPT")
+TRANSCRIPT_SRC = Path(_TRANSCRIPT_ENV).expanduser() if _TRANSCRIPT_ENV else None
 EXEC_ORDER_AUDIT = EVID / "STUDY4P_EXECUTION_ORDER_AUDIT_V1.json"
 
 IMPL_CORRIGENDUM = ROOT / "protocol" / "OPAL_STUDY4P_IMPLEMENTATION_CORRIGENDUM_V1.md"
@@ -174,16 +173,21 @@ def dir_signature(d: Path) -> str:
 
 # --------------------------------------------------------------------------- §2 transcript
 def copy_transcript() -> dict:
+    if TRANSCRIPT_SRC is None:
+        raise RuntimeError(
+            "Study 4P corrigendum replay requires OPAL_STUDY4P_TRANSCRIPT "
+            "to point to the evidence custodian's transcript copy."
+        )
+    if not TRANSCRIPT_SRC.is_file():
+        raise FileNotFoundError(
+            f"OPAL_STUDY4P_TRANSCRIPT does not name a readable file: {TRANSCRIPT_SRC}"
+        )
     EVID.mkdir(parents=True, exist_ok=True)
     src_bytes = TRANSCRIPT_SRC.read_bytes()
     source_sha = sha_bytes(src_bytes)
     TRANSCRIPT_DST.write_bytes(src_bytes)                       # verbatim copy
     copied_sha = sha_file(TRANSCRIPT_DST)
-    source_label = (
-        str(TRANSCRIPT_DST.relative_to(ROOT))
-        if TRANSCRIPT_SRC.resolve() == TRANSCRIPT_DST.resolve()
-        else "<OPAL_STUDY4P_TRANSCRIPT>"
-    )
+    source_label = "<OPAL_STUDY4P_TRANSCRIPT>"
     return {
         "source_path": source_label,
         "source_sha256": source_sha,

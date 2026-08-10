@@ -1,3 +1,0 @@
-action_id,dataset_specific_action_id,candidate_priority,planned_for_dataset,candidate_eligible,channel_bundle,is_fallback_action,is_authorized_increment
-K2,JUMP_DNA_RNA,1,true,true,DNA|RNA,true,false
-K4,REPLACE_WITH_FROZEN_K4_ID,2,true,true,REPLACE_WITH_FROZEN_K4_CHANNELS,false,true

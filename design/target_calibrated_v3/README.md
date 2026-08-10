@@ -24,21 +24,6 @@ python analysis/run_opal_v3_stage_a_schema_lock.py \
 A `STAGE_A_NO_GO` result is terminal for that candidate.  It is appended to
 the target exclusion ledger; no target outcome is opened.
 
-For the JUMP-native adaptive-microscopy candidate, the generic templates are
-insufficient.  An independent broker must instead complete
-`jump_stage_a_broker_packet/` and run:
-
-```text
-python analysis/run_opal_v3_jump_stage_a_readiness.py \
-  --manifest <jump-broker-manifest.json> \
-  --output <new-stage-a-directory>
-```
-
-The JUMP validator distinguishes canonical-compound inference clusters from
-scaffold split groups and binds the non-target adapter, native-cost,
-preprocessing, external-gallery, failure-taxonomy and access-control records.
-It refuses image/profile-derived columns and unresolved template values.
-
 ## Stage B
 
 The broker releases only tuning and certification outcomes.  A frozen
@@ -89,12 +74,3 @@ python analysis/run_opal_v3_final_evaluation.py \
 The output directory is write-once.  A crash may be replayed only from the
 same hashes into a new audit directory.  No opened final partition can be
 reused by a changed policy.
-
-## Current blocker
-
-The JUMP packet and validator are ready, but no independent broker has supplied
-an outcome-independent planned-assay release or the provisional 3,000
-independent feature-complete registry units needed to give both evaluation
-partitions at least 1,253 units with a hash-split cushion.  The template-only
-dry run is `STAGE_A_NO_GO` and created no Stage-A seal.  Therefore no
-confirmatory Stage-A seal exists.

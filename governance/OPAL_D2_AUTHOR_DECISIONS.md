@@ -87,7 +87,7 @@ not derive either from the smoke.
 | margins_and_sizes → margin_status | — | — | `PENDING` | ______ | ____ | ____ |
 
 Integrity PASS and scientific SUPPORT are separate: the audit may be `READY_FOR_AUTHOR_DECISIONS`
-while these remain open. The software is fail-closed; Claude did NOT sign any row, set
+while these remain open. The software is fail-closed; no automated tool signed any row, set
 `AUTHOR_CONFIRMED`, or derive a value from the smoke. Freeze stays blocked until the author signs this
 file (a signed row replaces `PENDING` with a literal value + author + date + sha256) and it is added
 to the freeze bundle.

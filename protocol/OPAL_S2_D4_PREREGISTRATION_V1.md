@@ -3,7 +3,7 @@
 **Study id:** `OPAL_S2_D4_FINITE_CAMPAIGN`  
 **Document role:** `FROZEN_DESIGN_IMPLEMENTATION_AUTHORISED_NOT_YET_RUNNABLE`  
 **Status:** `AUTHOR_DIRECTED_DESIGN_FREEZE_2026_07_24`  
-**Approval basis:** the author's explicit instruction in the Codex task to complete and freeze the
+**Approval basis:** the author's explicit instruction to complete and freeze the
 six pre-implementation design items. No handwritten or named signature is fabricated.  
 **Scientific role:** new methodological study; not a D3B corrective, continuation, replacement
 analysis, or confirmatory rerun.

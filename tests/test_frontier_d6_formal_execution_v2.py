@@ -22,8 +22,6 @@ from opal import reduce_frontier_d6 as RED         # noqa: E402
 from opal import validate_frontier_d6 as VAL       # noqa: E402
 from opal import frontier_d5_common as FC          # noqa: E402
 
-SCRATCH = Path("/private/tmp/claude-501/-Users-bella-PycharmProjects-pythonProject-mard/"
-               "5d5e324a-dd9a-4658-a5b3-f4f45be72bd5/scratchpad")
 CAL_CFG = "config/opal_frontier_g3_d6_calibration_v1.json"
 VAL_CFG = "config/opal_frontier_g3_d6_independent_validation_v1.json"
 # arbitrary fixed 48-byte test secrets (NOT selected for any scientific result)
@@ -36,7 +34,7 @@ _E2E = {}
 
 def setUpModule():
     global _WORK, _E2E
-    _WORK = Path(tempfile.mkdtemp(dir=str(SCRATCH), prefix="d6fx_"))
+    _WORK = Path(tempfile.mkdtemp(prefix="d6fx_"))
     cal_seed = _WORK / "calibration_seed.bin"; cal_seed.write_bytes(CAL_SECRET)
     val_seed = _WORK / "validation_seed.bin"; val_seed.write_bytes(VAL_SECRET)
     cal_com = hashlib.sha256(CAL_SECRET).hexdigest()
@@ -144,7 +142,7 @@ class ForwardPathTests(unittest.TestCase):
 
 class RejectionTests(unittest.TestCase):
     def _fresh(self):
-        w = Path(tempfile.mkdtemp(dir=str(SCRATCH), prefix="d6rej_"))
+        w = Path(tempfile.mkdtemp(prefix="d6rej_"))
         return w
 
     def test_wrong_role_seed_rejected(self):
@@ -243,7 +241,7 @@ class MutationAndSemanticTests(unittest.TestCase):
     def test_tuning_row_injected_into_validation_rejected(self):
         if not _E2E["rv"]:
             self.skipTest("no validation run")
-        w = Path(tempfile.mkdtemp(dir=str(SCRATCH), prefix="d6mv_"))
+        w = Path(tempfile.mkdtemp(prefix="d6mv_"))
         try:
             d = w / "val"; shutil.copytree(_E2E["val_out"], d)
             # inject a NULL_TUNING campaign into the potential-outcome ledger so a tuning partition appears
@@ -269,7 +267,7 @@ class MutationAndSemanticTests(unittest.TestCase):
         # force a NOT_SUPPORTED by reducing the validation raw with a very low frozen tau (all NULL flag)
         if not _E2E["rv"]:
             self.skipTest("no validation run")
-        w = Path(tempfile.mkdtemp(dir=str(SCRATCH), prefix="d6ns_"))
+        w = Path(tempfile.mkdtemp(prefix="d6ns_"))
         try:
             d = w / "val"; shutil.copytree(_E2E["val_out"], d)
             red = RED.reduce_run(d, frozen_tau=D6.D6C.NEG_INF)     # tau=-inf -> every NULL flags -> FPR=1

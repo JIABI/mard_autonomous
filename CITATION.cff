@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the accompanying manuscript and Zenodo software record."
+message: "If you use this software, please cite the accompanying manuscript and evidence and source-data record."
 title: "OPAL: software and reproducible analysis code"
 type: software
 authors:
@@ -13,15 +13,18 @@ authors:
     given-names: "Chenyang"
     affiliation: "University of Southampton"
 version: "1.2.0"
-date-released: "2026-07-30"
+date-released: "2026-08-10"
 repository-code: "https://github.com/JIABI/mard_autonomous"
-repository-artifact: "https://doi.org/10.5281/zenodo.21694517"
+repository-artifact: "https://doi.org/10.5281/zenodo.21859443"
 abstract: >-
-  Software, configurations, protocols, validators and tests accompanying the
-  manuscript "Learning when to authorize adaptive experimentation".
+  Software, configurations, protocols, validators and tests for the
+  opportunity-aware protocol for authorizing learned measurement rules (OPAL),
+  accompanying the manuscript "Testing when adaptive data acquisition can
+  replace fixed measurement plans".
 keywords:
-  - adaptive experimentation
-  - autonomous laboratories
+  - adaptive data acquisition
+  - learned measurement rules
+  - statistical decision-making
   - value of information
   - safe policy learning
   - finite-population inference

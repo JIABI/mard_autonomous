@@ -1,0 +1,7 @@
+outcome,count
+"no
+probe",800
+"probe;
+same $K$",8
+"probe;
+changed $K$",2

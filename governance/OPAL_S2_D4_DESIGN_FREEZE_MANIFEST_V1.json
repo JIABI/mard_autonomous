@@ -4,7 +4,7 @@
   "created_date": "2026-07-24",
   "status": "DESIGN_FROZEN_IMPLEMENTATION_AUTHORISED",
   "approval": {
-    "mode": "explicit_author_instruction_in_Codex_task",
+    "mode": "explicit_author_instruction",
     "instruction": "complete the first six design items, then continue to experiments",
     "author_signature": null,
     "signature_fabricated": false

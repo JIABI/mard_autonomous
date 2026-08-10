@@ -5,9 +5,10 @@
 Frozen result ledgers, exact certificates, validation reports, manuscript
 figure-source tables and the result-to-source map are deposited separately as:
 
-> **OPAL: evidence package and source data**
+> **OPAL: evidence and source data for Testing when adaptive data acquisition
+> can replace fixed measurement plans**
 
-Zenodo DOI: <https://doi.org/10.5281/zenodo.21694517>.
+Zenodo DOI: <https://doi.org/10.5281/zenodo.21859443>.
 
 Reproducible analysis code is available at
 <https://github.com/JIABI/mard_autonomous>.

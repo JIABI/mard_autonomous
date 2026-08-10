@@ -88,7 +88,7 @@ def panel_label(fig: plt.Figure, ax: plt.Axes, label: str, dx: float = 0.035, dy
         max(0.004, box.x0 - dx),
         min(0.985, box.y1 + dy),
         label,
-        fontsize=14.5,
+        fontsize=10.0,
         fontweight="bold",
         ha="left",
         va="bottom",
@@ -103,7 +103,7 @@ def panel_label_side(fig: plt.Figure, ax: plt.Axes, label: str, dx: float) -> No
         max(0.004, box.x0 - dx),
         box.y1 - 0.004,
         label,
-        fontsize=14.5,
+        fontsize=10.0,
         fontweight="bold",
         ha="left",
         va="top",
@@ -122,6 +122,20 @@ def export(fig: plt.Figure, stem: str, dpi: int = 450) -> None:
     fig.savefig(svg, dpi=dpi, facecolor="white")
     fig.savefig(png, dpi=dpi, facecolor="white")
     Image.open(png).convert("L").convert("RGB").save(gray)
+    plt.close(fig)
+
+
+def export_main_candidate(fig: plt.Figure, stem: str, dpi: int = 450) -> None:
+    """Export a self-contained main-figure bundle beside the manuscript PDF."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    pdf = OUT / f"{stem}.pdf"
+    svg = OUT / f"{stem}.svg"
+    png = OUT / f"{stem}.png"
+    gray = OUT / f"{stem}_grayscale.png"
+    fig.savefig(pdf, dpi=dpi, facecolor="white")
+    fig.savefig(svg, dpi=dpi, facecolor="white")
+    fig.savefig(png, dpi=dpi, facecolor="white")
+    Image.open(png).convert("L").convert("RGB").save(gray, dpi=(dpi, dpi))
     plt.close(fig)
 
 
@@ -253,6 +267,384 @@ def structure_image(smiles: str, size: tuple[int, int] = (780, 420)) -> np.ndarr
     drawer.DrawMolecule(mol)
     drawer.FinishDrawing()
     return np.asarray(Image.open(BytesIO(drawer.GetDrawingText())).convert("RGB"))
+
+
+def draw_main_fig6_ctrp_measured_outcomes() -> None:
+    """Build the image-plus-quantitative CTRP measured-outcomes main figure."""
+    structures = pd.read_csv(SOURCE / "extended_data_fig7a_frozen_compound_structures.csv")
+    matrix = pd.read_csv(
+        SOURCE / "extended_data_fig7a_locked_positive_auc_matrix.csv",
+        dtype={"family_id": str},
+    )
+    dose = pd.read_csv(
+        SOURCE / "main_fig6_ctrp_all_positive_dose_response.csv",
+        dtype={"family_id": str},
+    )
+    merged = pd.read_csv(
+        SOURCE / "extended_data_fig7b_score_headroom.csv",
+        keep_default_na=False,
+    )
+    intervals = pd.read_csv(SOURCE / "extended_data_fig7d_endpoint_intervals.csv")
+
+    structures = structures.sort_values("display_order")
+    matrix = matrix.sort_values(["row_order", "display_order"])
+    merged["truth_stratum_evaluation_only"] = merged[
+        "truth_stratum_evaluation_only"
+    ].replace("", "NULL")
+
+    stratum_counts = merged["truth_stratum_evaluation_only"].value_counts().to_dict()
+    assert len(structures) == 4
+    assert len(matrix) == 28 and matrix["family_id"].nunique() == 7
+    assert len(dose) == 433 and dose["family_id"].nunique() == 7
+    assert dose.groupby(["family_id", "cpd_name"]).ngroups == 28
+    assert dose["cpd_conc_umol"].gt(0).all(), "Log-scale concentrations must be strictly positive."
+    curve_counts = dose.groupby(["family_id", "cpd_name"]).size()
+    assert curve_counts.value_counts().to_dict() == {16: 25, 15: 1, 10: 1, 8: 1}
+    curve_qc = dose.groupby(["family_id", "cpd_name"])["qc_type"].first().astype(int)
+    assert curve_qc.value_counts().to_dict() == {0: 26, 3: 2}
+    assert len(merged) == 254
+    assert stratum_counts == {"NULL": 244, "POSITIVE": 7, "AMBIGUOUS": 3}
+    assert merged["fallback"].astype(bool).all() and not merged["active"].astype(bool).any()
+    assert float(merged["score"].max()) < 0.5
+    null_ucb = float(intervals.loc[intervals["endpoint"].eq("NULL false activation"), "upper"].iloc[0])
+    assert np.isclose(null_ucb, 0.021480, atol=5e-7)
+
+    with mpl.rc_context(
+        {
+            "font.size": 9.6,
+            "axes.labelsize": 9.8,
+            "axes.titlesize": 10.3,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
+            "legend.fontsize": 8.7,
+        }
+    ):
+        fig = plt.figure(figsize=(7.2, 7.84), facecolor="white")
+        outer = fig.add_gridspec(
+            2,
+            1,
+            left=0.115,
+            right=0.975,
+            bottom=0.075,
+            top=0.900,
+            height_ratios=[1.28, 1.0],
+            hspace=0.62,
+        )
+
+        # a | Frozen structures above all 433 measured POSITIVE-family dose points.
+        agrid = outer[0].subgridspec(
+            2,
+            4,
+            height_ratios=[0.66, 1.30],
+            hspace=0.10,
+            wspace=0.28,
+        )
+        structure_axes = [fig.add_subplot(agrid[0, column]) for column in range(4)]
+        dose_axes = [fig.add_subplot(agrid[1, column]) for column in range(4)]
+        family_order = (
+            matrix[["ccl_name", "row_order"]]
+            .drop_duplicates()
+            .sort_values("row_order")["ccl_name"]
+            .tolist()
+        )
+        family_colors = {
+            "AML193": "#3569A7",
+            "AU565": "#D05A3A",
+            "KARPAS620": "#24856B",
+            "MC116": "#7B6691",
+            "MDAMB361": "#C08A2E",
+            "ZR751": "#5B9EBD",
+            "NCIH1563": "#4F5558",
+        }
+        family_markers = {
+            "AML193": "o",
+            "AU565": "s",
+            "KARPAS620": "^",
+            "MC116": "D",
+            "MDAMB361": "v",
+            "ZR751": "P",
+            "NCIH1563": "X",
+        }
+        for ax, row in zip(structure_axes, structures.itertuples()):
+            ax.imshow(structure_image(row.cpd_smiles), interpolation="lanczos")
+            ax.set_title(
+                f"{str(row.cpd_name).capitalize()}\n{row.broad_cpd_id}",
+                fontsize=9.5,
+                fontweight="bold",
+                pad=0.8,
+                linespacing=1.00,
+            )
+            ax.axis("off")
+
+        for ax, compound in zip(dose_axes, structures.itertuples()):
+            compound_dose = dose[dose["cpd_name"].eq(compound.cpd_name)]
+            for family in family_order:
+                frame = compound_dose[compound_dose["ccl_name"].eq(family)].sort_values(
+                    "cpd_conc_umol"
+                )
+                assert not frame.empty
+                qc_type = int(frame["qc_type"].iloc[0])
+                incomplete = len(frame) < 16
+                color = family_colors[family]
+                ax.plot(
+                    frame["cpd_conc_umol"],
+                    frame["cpd_avg_pv"],
+                    color=color,
+                    marker=family_markers[family],
+                    markersize=3.15,
+                    linewidth=0.90,
+                    linestyle=":" if qc_type == 3 else "-",
+                    markerfacecolor="white" if incomplete else color,
+                    markeredgecolor=color if incomplete else "white",
+                    markeredgewidth=0.50 if incomplete else 0.30,
+                    alpha=0.82,
+                    zorder=3,
+                )
+            ax.set_xscale("log")
+            ax.set_xlim(3.0e-6, 100.0)
+            ax.set_ylim(-0.055, 1.67)
+            ax.set_xticks([1e-4, 1e-2, 1, 100])
+            ax.set_yticks([0.0, 0.5, 1.0, 1.5])
+            ax.axhline(1.0, color="#A7ADB0", linewidth=0.75, linestyle="--", zorder=1)
+            ax.grid(axis="y", color=LIGHT, linewidth=0.48, alpha=0.72)
+            ax.set_axisbelow(True)
+            if ax is dose_axes[0]:
+                ax.set_ylabel("Weighted viability")
+            else:
+                ax.tick_params(labelleft=False)
+                ax.spines["left"].set_visible(False)
+
+        top_box = dose_axes[0].get_position()
+        fig.text(
+            0.535,
+            top_box.y0 - 0.042,
+            "Concentration (μM; log scale)",
+            ha="center",
+            va="top",
+            fontsize=9.8,
+            color=DARK,
+        )
+
+        family_handles = [
+            mpl.lines.Line2D(
+                [],
+                [],
+                color=family_colors[family],
+                marker=family_markers[family],
+                markersize=4.5,
+                linewidth=1.0,
+                label=family,
+            )
+            for family in family_order
+        ]
+        family_handles.extend(
+            [
+                mpl.lines.Line2D(
+                    [], [], color=GRAY, marker="o", markerfacecolor="white",
+                    markersize=4.5, linewidth=1.0, label="open: 8–15 concentrations"
+                ),
+                mpl.lines.Line2D(
+                    [], [], color=GRAY, linewidth=1.0, linestyle=":",
+                    label="dotted: archive QC type 3"
+                ),
+            ]
+        )
+        fig.legend(
+            handles=family_handles,
+            loc="center",
+            bbox_to_anchor=(0.545, top_box.y0 - 0.115),
+            ncol=5,
+            frameon=False,
+            handlelength=1.25,
+            columnspacing=0.75,
+            handletextpad=0.32,
+            labelspacing=0.30,
+            fontsize=8.0,
+        )
+
+        fig.text(
+            0.018,
+            0.970,
+            "a",
+            fontsize=11.0,
+            fontweight="bold",
+            ha="left",
+            va="top",
+            color=DARK,
+        )
+        fig.text(
+            0.075,
+            0.968,
+            "Measured dose response varies across frozen interventions",
+            fontsize=10.6,
+            fontweight="bold",
+            ha="left",
+            va="top",
+            color=DARK,
+        )
+        fig.text(
+            0.975,
+            0.938,
+            "433 observations across seven locked POSITIVE families; no fitted curves",
+            fontsize=9.2,
+            ha="right",
+            va="top",
+            color=GRAY,
+        )
+
+        # b | All 28 corrected locked AUC values without table-like text duplication.
+        bottom = outer[1].subgridspec(1, 2, width_ratios=[0.86, 1.44], wspace=0.34)
+        axb = fig.add_subplot(bottom[0, 0])
+        drug_order = structures["cpd_name"].tolist()
+        auc_table = (
+            matrix.pivot(index="ccl_name", columns="cpd_name", values="normalized_auc")
+            .reindex(index=family_order, columns=drug_order)
+        )
+        ypos = np.arange(len(family_order))
+        for y, family in zip(ypos, family_order):
+            values = auc_table.loc[family]
+            axb.hlines(y, values.min(), values.max(), color="#C8D0D3", linewidth=1.0, zorder=1)
+        for drug in drug_order:
+            axb.scatter(
+                auc_table[drug],
+                ypos,
+                s=34,
+                marker=DRUG_MARKERS[drug],
+                color=DRUG_COLORS[drug],
+                edgecolor="white",
+                linewidth=0.45,
+                label=str(drug).capitalize(),
+                zorder=3,
+            )
+        axb.set_yticks(ypos, family_order)
+        axb.set_ylim(len(family_order) - 0.5, -1.55)
+        axb.set_xlim(0.43, 1.45)
+        axb.set_xlabel("Corrected normalized AUC (lower = stronger)")
+        axb.set_title("All 28 locked response summaries", loc="left", fontweight="bold", pad=5)
+        axb.grid(axis="x", color=LIGHT, linewidth=0.52, alpha=0.75)
+        axb.set_axisbelow(True)
+        axb.legend(
+            frameon=False,
+            loc="upper right",
+            bbox_to_anchor=(1.0, 0.995),
+            ncol=2,
+            handletextpad=0.25,
+            columnspacing=0.70,
+            labelspacing=0.25,
+            borderaxespad=0.0,
+            fontsize=8.2,
+        )
+
+        # c | All 254 exact score/headroom pairs with the frozen threshold.
+        axc = fig.add_subplot(bottom[0, 1])
+        axc.axvspan(-0.025, 0.5, color="#EEF5F4", zorder=0)
+        colors = {"NULL": GRAY, "AMBIGUOUS": GOLD, "POSITIVE": TEAL}
+        markers = {"NULL": "o", "AMBIGUOUS": "D", "POSITIVE": "^"}
+        for group in ["NULL", "AMBIGUOUS", "POSITIVE"]:
+            frame = merged[merged["truth_stratum_evaluation_only"].eq(group)]
+            axc.scatter(
+                frame["score"],
+                frame["oracle_headroom"],
+                s=22 if group == "NULL" else 48,
+                color=colors[group],
+                marker=markers[group],
+                alpha=0.32 if group == "NULL" else 0.92,
+                edgecolor="white" if group != "NULL" else "none",
+                linewidth=0.45,
+                label=f"{group} · n={len(frame)}",
+                zorder=2 if group == "NULL" else 3,
+            )
+        axc.axvline(0.5, color=VERMILLION, linestyle="--", linewidth=1.35)
+        axc.text(
+            0.493,
+            0.020,
+            "frozen τ = 0.5",
+            ha="right",
+            va="bottom",
+            fontsize=8.8,
+            fontweight="bold",
+            color=VERMILLION,
+            bbox={"boxstyle": "round,pad=0.10", "fc": "white", "ec": "none", "alpha": 0.88},
+        )
+        coincident = merged.groupby(["score", "oracle_headroom"], as_index=False).size()
+        for row in coincident[coincident["size"].ge(4)].itertuples():
+            if row.score == 0 and row.oracle_headroom == 0:
+                offset = (30, 2)
+            elif row.score == 0:
+                offset = (9, 11)
+            else:
+                offset = (-10, 14)
+            axc.annotate(
+                f"n={int(row.size)}",
+                (row.score, row.oracle_headroom),
+                xytext=offset,
+                textcoords="offset points",
+                fontsize=9.5,
+                color=DARK,
+                va="bottom",
+                ha="right" if row.score > 0 else "left",
+            )
+        maximum = merged.loc[merged["score"].idxmax()]
+        axc.annotate(
+            f"largest score {maximum['score']:.3f}",
+            (maximum["score"], maximum["oracle_headroom"]),
+            xytext=(0.28, 0.105),
+            fontsize=9.5,
+            color=NAVY,
+            arrowprops={"arrowstyle": "->", "color": NAVY, "lw": 0.85},
+        )
+        axc.set_xlim(-0.025, 0.53)
+        axc.set_ylim(-0.018, 0.525)
+        axc.set_xlabel("Frozen observable-only score")
+        axc.set_ylabel("Measured full-state headroom")
+        axc.set_title("Frozen scores do not rank measured opportunity", loc="left", fontweight="bold", pad=5)
+        axc.legend(
+            frameon=False,
+            loc="center right",
+            bbox_to_anchor=(0.99, 0.47),
+            handletextpad=0.35,
+            labelspacing=0.35,
+            borderaxespad=0.0,
+        )
+        axc.text(
+            0.91,
+            0.97,
+            f"0/244 NULL active; 99.5% UCB {100 * null_ucb:.2f}%\n"
+            "0/7 POSITIVE active\n3 AMBIGUOUS\n254/254 retained fallback",
+            transform=axc.transAxes,
+            ha="right",
+            va="top",
+            fontsize=9.5,
+            fontweight="bold",
+            color=DARK,
+        )
+        axc.text(
+            0.98,
+            0.70,
+            "Spearman ρ = 0.009",
+            transform=axc.transAxes,
+            ha="right",
+            va="top",
+            fontsize=9.2,
+            color=NAVY,
+            fontweight="bold",
+        )
+        axc.grid(axis="y", color=LIGHT, linewidth=0.55, alpha=0.75)
+        axc.set_axisbelow(True)
+
+        for axis, label, dx in [(axb, "b", 0.055), (axc, "c", 0.050)]:
+            box = axis.get_position()
+            fig.text(
+                max(0.004, box.x0 - dx),
+                box.y1 + 0.012,
+                label,
+                fontsize=11.0,
+                fontweight="bold",
+                ha="left",
+                va="bottom",
+                color=DARK,
+            )
+        export_main_candidate(fig, "main_fig6_ctrp_measured_outcomes")
 
 
 def draw_ed7() -> None:
@@ -412,7 +804,7 @@ def draw_ed7() -> None:
              bbox={"boxstyle": "round,pad=0.11", "fc": "white", "ec": "none", "alpha": 0.92})
 
     a_box = struct_axes[0].get_position()
-    fig.text(max(0.004, a_box.x0 - 0.040), 0.985, "a", fontsize=14.5,
+    fig.text(max(0.004, a_box.x0 - 0.040), 0.985, "a", fontsize=10.0,
              fontweight="bold", ha="left", va="top", color=DARK)
     panel_label_side(fig, axb, "b", dx=0.095)
     panel_label_side(fig, axc, "c", dx=0.095)
@@ -425,6 +817,7 @@ def draw_ed7() -> None:
 def main() -> None:
     style()
     draw_main_fig3()
+    draw_main_fig6_ctrp_measured_outcomes()
     draw_ed7()
 
 

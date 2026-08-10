@@ -1,21 +1,34 @@
-# Reconstructing the evidence-bound test environment
+# Reconstructing evidence-dependent analyses
 
-The GitHub repository is intentionally code-only. Tests that replay frozen
-results require the companion Zenodo record:
+The source-only test suite runs directly from this checkout:
 
-> **OPAL: evidence package and source data**
+```bash
+./scripts/test_public_source.sh
+```
 
-Extract the evidence archives into the repository root while preserving the
-internal `OPAL_G3/outputs/`, `OPAL_G3/reports/` and related paths. If an archive
-extracts an outer `OPAL_G3/` directory, copy its contents into this checkout
-rather than creating `github_code/OPAL_G3/`.
+Two manuscript reconstructions also run directly from the compact derived
+tables included here:
 
-The authoritative archive-to-result mapping is
-`RESULT_TO_SOURCE_MAP.csv` in the evidence record. Third-party raw archives
-remain excluded and must be downloaded from their original providers.
+```bash
+python manuscript/figure_code/build_frontier_story_figures.py
+python manuscript/analysis/cpg0012_plate_cluster_sensitivity/run_plate_cluster_sensitivity.py
+```
 
-After reconstruction, run the evidence-bound suites individually according to
-the relevant protocol. Do not use a reproduction run to overwrite deposited
-formal evidence. A fresh execution must target a new output directory and be
-labelled as reproduction.
+The companion record at
+[Zenodo 10.5281/zenodo.21859443](https://doi.org/10.5281/zenodo.21859443)
+contains a replacement ZIP whose
+`EVIDENCE_SOURCE_DATA_PAYLOAD/manuscript_figures_and_source_data.tar.gz`
+member provides the current manuscript sources, figure records and portable
+analysis inputs. `RESULT_TO_SOURCE_MAP.csv` inside the evidence payload maps
+reported results to those records.
 
+Historical evidence-bound tests may additionally expect frozen
+`OPAL_G3/outputs/`, `OPAL_G3/reports/`, model bundles or predecessor seals.
+The public repository does not claim that the single current Zenodo archive
+restores every historical test path with one command. Run an evidence-bound
+suite only when its required archive or result-map entry is present, and follow
+the corresponding protocol. Third-party raw archives remain excluded and must
+be downloaded from their original providers.
+
+Do not overwrite deposited formal evidence. A fresh execution must target a
+new output directory and be labelled as reproduction.

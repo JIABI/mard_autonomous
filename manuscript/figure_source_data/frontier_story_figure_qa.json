@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "visual_contract": {
+    "main_fig2b_claim": "Value maximization and authorization are distinct.",
+    "supporting_figure_claim": "Under fixed assignments, lower activation volume preserves a positive value bound to higher bundle cost.",
+    "backend": "Python/matplotlib with PyMuPDF vector composition",
+    "main_figure_width_mm": 182.88,
+    "panel_label_pt": 14.5,
+    "minimum_explicit_text_pt": 7.0
+  },
+  "main_fig2": {
+    "formal_pdf_sha256": "a2036f9b468cdf17e0d66ba9fd9468ddf5b908a8fa1b4925fe8b0840a0bd9d5f",
+    "overleaf_pdf_sha256": "a2036f9b468cdf17e0d66ba9fd9468ddf5b908a8fa1b4925fe8b0840a0bd9d5f",
+    "formal_and_overleaf_match": true,
+    "base_pdf_sha256": "7e74d5e331a342ed694aeb25d4d4a9f7368785cd3269117b8c48d8f26841ac69",
+    "opal": {
+      "coverage": 0.0528184642698624,
+      "false_activation_ucb": 0.0517761058858491,
+      "value_bca_lcb": 0.0012286264303045,
+      "additional_wells": 1190
+    },
+    "enb": {
+      "coverage": 0.9600532623169108,
+      "false_activation_ucb": 0.9713927232044104,
+      "value_bca_lcb": 0.0148288972064293,
+      "additional_wells": 21630
+    },
+    "panel_b_axes": {
+      "x": "linear false-activation one-sided 95% UCB",
+      "y": "linear executed-value nominal 95% BCa LCB",
+      "bubble_area": "additional wells assigned",
+      "risk_band_upper": 0.075,
+      "inset_x_percent": [
+        0,
+        8.5
+      ],
+      "inset_y": [
+        -0.0002,
+        0.0025
+      ]
+    },
+    "unchanged_region_audit": {
+      "outside_panel_b_max_abs_pixel_difference": 0,
+      "outside_panel_b_changed_channel_values": 0,
+      "panels_a_c_d_unchanged": true
+    },
+    "new_panel_b_font_audit": {
+      "text_spans": 36,
+      "minimum_text_size_pt": 7.199999809265137,
+      "spans_below_7pt": 0
+    },
+    "whole_figure_font_audit": {
+      "text_spans": 107,
+      "minimum_text_size_pt": 5.389999866485596,
+      "spans_below_7pt": 6
+    },
+    "inherited_base_note": "The six sub-7-pt PDF glyph runs are inherited math superscripts from unchanged panels a/c/d; new panel b has no span below 7 pt."
+  },
+  "supporting_cost_figure": {
+    "pdf_sha256": "6b04675124275ab5ad136c6563289f559b44518ba0396481536e4af4ca366aad",
+    "formal_and_overleaf_match": true,
+    "value_rows": 198,
+    "crossing_rows": 6,
+    "cost_grid_points": 33,
+    "methods": 6,
+    "registered_cost": 0.02,
+    "assignments_fixed": true,
+    "no_retraining": true,
+    "no_reselection": true,
+    "font_audit": {
+      "text_spans": 55,
+      "minimum_text_size_pt": 7.0,
+      "spans_below_7pt": 0
+    }
+  },
+  "source_hashes": {
+    "comparator_source": "665b9e8b9d84a90075ab72db56edb5e18fd4fa63df99299f4972633e4eb2f945",
+    "working_value_grid": "13b394f441fcd4a72794275a9c2f8719c0f91d2eb3a80cbad9fd4f82e48a7ef8",
+    "working_crossings": "32cb870384cab32c50ce10a5d5b4cc6342c7124d0e6e953eb022bf246bb9f6fa",
+    "published_value_source": "13b394f441fcd4a72794275a9c2f8719c0f91d2eb3a80cbad9fd4f82e48a7ef8",
+    "published_crossing_source": "32cb870384cab32c50ce10a5d5b4cc6342c7124d0e6e953eb022bf246bb9f6fa"
+  },
+  "manual_visual_review": {
+    "colour": "PASS: direct labels and inset are readable at 183 mm",
+    "grayscale": "PASS: marker shapes, labels, zero line and risk line are redundant",
+    "clipping_overlap": "PASS: fresh PDF rasters show no clipped text or data marks"
+  }
+}

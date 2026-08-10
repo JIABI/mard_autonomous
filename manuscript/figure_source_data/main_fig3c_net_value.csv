@@ -1,0 +1,8 @@
+q,equal_weight_mean_delta_campaign,SE,simultaneous_LCB,simultaneous_UCB,alpha_per_q,deterministic_fallback,pass_positive_net_value,evidentiary_verdict
+2,-0.06875,0.0,-0.06875,-0.06875,0.0021428571428571,True,False,FAIL
+4,-0.13125,0.0,-0.13125,-0.13125,0.0021428571428571,True,False,FAIL
+6,-0.19375,0.0,-0.19375,-0.19375,0.0021428571428571,True,False,FAIL
+8,-0.25625,0.0,-0.25625,-0.25625,0.0021428571428571,True,False,FAIL
+10,-0.31875,0.0,-0.31875,-0.31875,0.0021428571428571,True,False,FAIL
+12,-0.38125,0.0,-0.38125,-0.38125,0.0021428571428571,True,False,FAIL
+14,-0.44375,0.0,-0.44375,-0.44375,0.0021428571428571,True,False,FAIL

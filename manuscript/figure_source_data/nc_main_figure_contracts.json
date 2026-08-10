@@ -1,0 +1,99 @@
+{
+  "journal": "Nature Communications",
+  "backend": "Python (matplotlib/Pillow only)",
+  "final_width_mm": 182.88,
+  "ordinary_text_target_pt": 7.6,
+  "rendered_glyph_floor_pt": 5.0,
+  "palette_contract": {
+    "signal": "restrained teal",
+    "reference": "navy and neutral grey",
+    "warning_or_binding_failure": "muted vermillion",
+    "secondary_accent": "muted gold",
+    "background": "white, except genuine microscopy tiles"
+  },
+  "figures": {
+    "Figure 1": {
+      "file": "main_fig1_framework",
+      "core_conclusion": "Authorization must occur before an adaptive policy is allowed to determine which later evidence exists.",
+      "archetype": "schematic-led composite",
+      "final_height_mm": 160.02,
+      "hero_evidence": "Panel a, an experimentally grounded commitment timeline using licensed laboratory photographs as illustrative context.",
+      "panel_map": {
+        "a": "Commitment timeline and fixed-versus-adaptive action choice.",
+        "b": "Decision-time information bounds adaptive opportunity.",
+        "c": "An observed pilot supports a claim about a specific unobserved complement.",
+        "d": "Positive operational gain must also amortize shared incremental cost."
+      },
+      "reviewer_risk": "Photographs are context only and must not imply that this study prospectively deployed the pictured apparatus."
+    },
+    "Figure 2": {
+      "file": "main_fig2_cell_painting_authorization",
+      "core_conclusion": "The highest-value rule nearly re-images the whole library, whereas OPAL identifies a sparse low-risk branch but withholds study-level authorization when false-discovery uncertainty remains too high.",
+      "archetype": "image plate plus quantitative comparison",
+      "final_height_mm": 172.72,
+      "hero_evidence": "Panels c and d, authentic archived Cell Painting composites linked to the locked quantitative analysis.",
+      "panel_map": {
+        "a": "Registered endpoint estimates, one-sided bounds and criteria.",
+        "b": "False-activation versus executed-value frontier with additional wells encoded by symbol area.",
+        "c": "Active POSITIVE compound: structure, base, two selected additional profiles and held-out verifier.",
+        "d": "Active measured-NULL compound under the identical image transform."
+      },
+      "reviewer_risk": "Images are post-lock descriptive assay context, not an independent validation sample or prospective physical deployment."
+    },
+    "Figure 3": {
+      "file": "main_fig4_certifiability_boundary",
+      "core_conclusion": "Even under a best-case exact count model, a finite campaign can be too small to certify its unobserved complement.",
+      "archetype": "asymmetric mixed-modality figure",
+      "final_height_mm": 137.16,
+      "hero_evidence": "Panel b, the exact N-by-alpha feasibility map.",
+      "panel_map": {
+        "a": "Contemporary laboratory-automation context and finite pilot/complement partition.",
+        "b": "Exact minimum qualifying pilot fraction across N and alpha.",
+        "c": "Selected exact boundaries and the first feasible registered-alpha campaign."
+      },
+      "reviewer_risk": "The apparatus photograph is licensed contemporary context and not hardware or validation data from this study."
+    },
+    "Figure 4": {
+      "file": "main_fig2_selector_frontier",
+      "core_conclusion": "Predicted opportunity fails to become executed value when the reference policy and information cost are aligned with the actual decision.",
+      "archetype": "asymmetric quantitative composite",
+      "final_height_mm": 157.48,
+      "hero_evidence": "Panel a, the executed selector frontier and simultaneous uncertainty band.",
+      "panel_map": {
+        "a": "Executed value across the frozen selector family.",
+        "b": "Waterfall reconciliation showing the baseline-driven sign reversal.",
+        "c": "Executed component ablation.",
+        "d": "Gross and net probe option-value distributions."
+      },
+      "reviewer_risk": "The figure is retrospective descriptive analysis and must preserve the registered bootstrap and exact data mappings."
+    },
+    "Figure 5": {
+      "file": "main_fig3_finite_campaign",
+      "core_conclusion": "A finite campaign can contain genuine adaptive opportunity while every admissible observation remains uncertifiable after information cost.",
+      "archetype": "asymmetric quantitative composite",
+      "final_height_mm": 157.48,
+      "hero_evidence": "Panel a, the exhaustive three-class certification envelope.",
+      "panel_map": {
+        "a": "Best attainable lower bound over all registered observations.",
+        "b": "Exact simultaneous activation and error bounds.",
+        "c": "Equality of fallback loss and the registered information bill.",
+        "d": "Full-state versus deployable opportunity by fixture."
+      },
+      "reviewer_risk": "The example supports the stated finite model and rule, not a universal claim that all finite-campaign methods abstain."
+    },
+    "Figure 6": {
+      "file": "main_fig5_simulator_risk",
+      "core_conclusion": "A frozen threshold controls false activation in two held-out NULL samples while retaining substantial positive-fixture sensitivity.",
+      "archetype": "asymmetric quantitative composite",
+      "final_height_mm": 157.48,
+      "hero_evidence": "Panel a, the four disjoint score distributions and frozen threshold.",
+      "panel_map": {
+        "a": "Empirical score distributions across tuning, risk-lock and validation partitions.",
+        "b": "Held-out score versus full-state opportunity.",
+        "c": "One-sided exact false-activation upper bounds.",
+        "d": "Evaluation-only positive-fixture value decomposition."
+      },
+      "reviewer_risk": "Panel d is an evaluation-only mechanism diagnostic because its score uses potential outcomes."
+    }
+  }
+}

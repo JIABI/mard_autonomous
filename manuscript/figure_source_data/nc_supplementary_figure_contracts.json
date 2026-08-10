@@ -1,0 +1,34 @@
+{
+  "journal": "Nature Communications",
+  "backend": "Python (matplotlib/Pillow only)",
+  "final_width_mm": 182.88,
+  "figures": {
+    "Extended Data Figure 2": {
+      "file": "extended_data_fig2_architecture_diagnostics",
+      "core_conclusion": "Nested validation selected the global model in every fold, and probing changed only two of 810 selected actions.",
+      "archetype": "diagnostic composite with a full-width outcome panel",
+      "final_height_mm": 123.19,
+      "panel_map": {
+        "a": "Residual-expert candidates and the selected E=0 model in each outer fold.",
+        "b": "Selected-versus-oracle K confusion matrix.",
+        "c": "No-probe, same-action and changed-action counts on the registered symmetric-log scale."
+      },
+      "reviewer_risk": "The symmetric-log scale compresses the 800:8:2 count ratio, so exact counts must remain directly labelled."
+    },
+    "Extended Data Figure 3": {
+      "file": "extended_data_fig3_exact_coverage",
+      "core_conclusion": "Observed exact-pair coverage exceeded the registered minimum across every audited pilot-size and channel-accuracy setting.",
+      "archetype": "hero coverage panel with denominator support",
+      "final_height_mm": 123.19,
+      "panel_map": {
+        "a": "Coverage shortfall for all 21 pilot-size by channel-accuracy combinations against the registered maximum.",
+        "b": "Campaign counts contributing to the three operating-characteristic endpoints."
+      },
+      "reviewer_risk": "The empirical audit supports the displayed settings and does not replace the exhaustive finite certificate."
+    }
+  },
+  "other_supplementary_figures": {
+    "inspection_scope": "Extended Data Figures 1 and 4 to 8 were rendered at final full width and inspected for clipping, overlaps and readable text.",
+    "decision": "No decorative recomposition was made where the existing source already remained legible or where the SI crops a dense source figure into enlarged parts."
+  }
+}

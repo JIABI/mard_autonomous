@@ -1,0 +1,8 @@
+section,component,point,registered_endpoint,block_percentile_endpoint,block_bca_endpoint,criterion,status
+registered_contract,Activations,595,,,,>=100,met
+registered_contract,Coverage,0.052818,,,,>=0.05,met
+registered_contract,Outcome missingness,0.023347,,,,<=0.05,met
+registered_contract,False activation,0.046261,0.051776,0.056525,0.056923,<=0.075,met
+registered_contract,False discovery,0.346218,0.379660,0.378165,0.378739,<=0.35,not met
+registered_contract,POSITIVE sensitivity,0.058770,0.054054,0.048592,0.049246,>=0.05,met
+registered_contract,Executed value,0.001948,0.001229,0.0005319,-0.00009083,>0,met

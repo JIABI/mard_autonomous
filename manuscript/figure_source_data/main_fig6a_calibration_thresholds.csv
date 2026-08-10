@@ -1,0 +1,9 @@
+tau,n_null_families,false_activations,false_activation_cp_upper,risk_target,total_activations,active_selection_rate,qualifies_risk_rule,selected_threshold
+0.0,236,6,0.0650069926851652,0.05,6,0.0245901639344262,False,False
+0.5,236,0,0.0222003602980052,0.05,0,0.0,True,True
+1.0,236,0,0.0222003602980052,0.05,0,0.0,True,False
+1.5,236,0,0.0222003602980052,0.05,0,0.0,True,False
+2.0,236,0,0.0222003602980052,0.05,0,0.0,True,False
+2.5,236,0,0.0222003602980052,0.05,0,0.0,True,False
+3.0,236,0,0.0222003602980052,0.05,0,0.0,True,False
+4.0,236,0,0.0222003602980052,0.05,0,0.0,True,False

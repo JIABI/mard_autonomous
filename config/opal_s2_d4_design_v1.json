@@ -4,7 +4,7 @@
   "role": "FROZEN_DESIGN_IMPLEMENTATION_AUTHORISED_NOT_YET_RUNNABLE",
   "author_status": "AUTHOR_DIRECTED_DESIGN_FREEZE_2026_07_24",
   "author_signature": null,
-  "approval_basis": "explicit_author_instruction_in_Codex_task; no handwritten or named signature fabricated",
+  "approval_basis": "explicit_author_instruction; no handwritten or named signature fabricated",
   "implementation_permitted": true,
   "calibration_permitted": false,
   "evaluation_permitted": false,

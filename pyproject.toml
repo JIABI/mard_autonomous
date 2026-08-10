@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "opal-adaptive-experiment-certification"
 version = "1.2.0"
-description = "Learning when to authorize adaptive experimentation"
+description = "Testing when adaptive data acquisition can replace fixed measurement plans"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -31,7 +31,8 @@ dev = [
   "pytest>=8,<10"
 ]
 figures = [
-  "rdkit==2026.3.5"
+  "rdkit==2026.3.5",
+  "PyMuPDF==1.28.0"
 ]
 
 [tool.setuptools.packages.find]
