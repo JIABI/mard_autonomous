@@ -8,11 +8,9 @@ its own candidate directory and never replaces the submission figure.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
-import re
-import urllib.parse
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import matplotlib as mpl
@@ -26,33 +24,20 @@ import tifffile
 from PIL import Image, ImageEnhance, ImageFilter
 
 
-CANDIDATE = Path(__file__).resolve().parent
-SUBMISSION = CANDIDATE.parents[1]
-WORKSPACE = SUBMISSION.parents[1]
-OPAL = WORKSPACE / "CODE_AND_RESULTS" / "OPAL_G3"
-SOURCE = SUBMISSION / "figure_source_data"
+SCRIPT_DIR = Path(__file__).resolve().parent
+SOURCE = SCRIPT_DIR.parent / "figure_source_data"
+CANDIDATE = SCRIPT_DIR / "fig2_image_quant_build"
 OUT = CANDIDATE / "output"
 OUT_V2 = CANDIDATE / "output_v2"
 RAW = CANDIDATE / "raw_tiff"
 DERIVED = CANDIDATE / "derived_composites"
 
-ASSIGNMENTS = (
-    OPAL
-    / "governance/opal_cpg0012_v5_final_test_freeze/final_preoutcome_assignments.csv"
-)
-OUTCOMES = OPAL / "outputs/opal_cpg0012_v5_final_test/final_outcomes.csv"
-ROLES = OPAL / "reports/opal_cpg0012_stage_a_design_v1/replicate_role_manifest.csv"
-ANNOTATIONS = (
-    OPAL
-    / "reports/opal_cpg0012_design_audit_v1/design_metadata/compound_annotations/cdrp_compounds.tsv"
-)
+ROLE_MAP_SOURCE = SOURCE / "main_fig2_image_context_role_map.csv"
+SELECTION_SOURCE = SOURCE / "main_fig2_image_context_selection.csv"
+ASSET_MANIFEST_SOURCE = SOURCE / "main_fig2_image_context_raw_asset_manifest.csv"
+DISPLAY_TRANSFORM_SOURCE = SOURCE / "main_fig2_image_context_display_transform.json"
 
 S3_HTTPS = "https://cellpainting-gallery.s3.amazonaws.com/"
-S3_IMAGE_PREFIX = (
-    "cpg0012-wawer-bioactivecompoundprofiling/broad/images/CDRP/images"
-)
-NS = {"s": "http://s3.amazonaws.com/doc/2006-03-01/"}
-
 TEAL = "#2F7C76"
 BLUE = "#315D82"
 GOLD = "#B48743"
@@ -125,198 +110,39 @@ def panel_label(ax: plt.Axes, label: str) -> None:
 
 
 def select_examples() -> pd.DataFrame:
-    assignment = pd.read_csv(ASSIGNMENTS)
-    outcomes = pd.read_csv(OUTCOMES)
-    annotations = pd.read_csv(ANNOTATIONS, sep="\t")
-    roles = pd.read_csv(ROLES)
-
-    merged = assignment[
-        [
-            "unit_id",
-            "opal_v5_final_test_active",
-            "predicted_gain",
-            "predicted_positive_probability",
-        ]
-    ].merge(outcomes, on="unit_id", validate="one_to_one")
-    classes = {
-        "active POSITIVE": merged["opal_v5_final_test_active"]
-        & merged["truth"].eq("POSITIVE"),
-        "active measured NULL": merged["opal_v5_final_test_active"]
-        & merged["outcome_status"].eq("MEASURED")
-        & merged["truth"].isna(),
-    }
-    chosen: list[dict[str, object]] = []
-    for group, mask in classes.items():
-        frame = merged.loc[mask].copy()
-        median = float(frame["gain"].median())
-        frame["absolute_distance_to_group_median"] = (
-            frame["gain"].astype(float) - median
-        ).abs()
-        # Exact source-value distance is primary; unit_id is the declared tie-break.
-        frame = frame.sort_values(
-            ["absolute_distance_to_group_median", "unit_id"], kind="mergesort"
-        )
-        row = frame.iloc[0].to_dict()
-        row.update(
-            {
-                "display_group": group,
-                "group_n": int(mask.sum()),
-                "group_gain_median": median,
-                "selection_rule": (
-                    "minimum absolute distance to exact group gain median; "
-                    "lexicographically smallest unit_id breaks exact ties"
-                ),
-            }
-        )
-        chosen.append(row)
-
-    selection = pd.DataFrame(chosen)
-    selection = selection.merge(
-        annotations[["broad_sample", "cpd_name", "smiles"]],
-        left_on="unit_id",
-        right_on="broad_sample",
-        how="left",
-        validate="one_to_one",
-    ).drop(columns="broad_sample")
-
-    role_rows: list[dict[str, object]] = []
-    for row in selection.to_dict("records"):
-        unit_roles = roles.loc[roles["unit_id"].eq(row["unit_id"])].copy()
-        unit_roles["replicate_role"] = pd.Categorical(
-            unit_roles["replicate_role"], ROLE_ORDER, ordered=True
-        )
-        unit_roles = unit_roles.sort_values("replicate_role")
-        if unit_roles["replicate_role"].astype(str).tolist() != ROLE_ORDER:
-            raise RuntimeError(f"Incomplete role map for {row['unit_id']}")
-        for role in unit_roles.to_dict("records"):
-            role_rows.append(
-                {
-                    **row,
-                    "replicate_role": str(role["replicate_role"]),
-                    "role_rank": int(role["role_rank"]),
-                    "assay_plate_barcode": str(role["assay_plate_barcode"]),
-                    "well_position": str(role["well_position"]),
-                    "planned_well_id": str(role["planned_well_id"]),
-                    "role_hash": str(role["role_hash"]),
-                }
-            )
-    role_selection = pd.DataFrame(role_rows)
+    """Load the deposited post-lock selection without re-opening outcomes."""
+    selection = pd.read_csv(SELECTION_SOURCE)
+    role_selection = pd.read_csv(ROLE_MAP_SOURCE)
+    expected_groups = {"active POSITIVE", "active measured NULL"}
+    if len(selection) != 2 or set(selection["display_group"]) != expected_groups:
+        raise RuntimeError("Compact selection record does not contain the two declared groups")
+    if set(role_selection["unit_id"]) != set(selection["unit_id"]):
+        raise RuntimeError("Selection and role-map records contain different units")
+    for unit, frame in role_selection.groupby("unit_id", sort=False):
+        observed = frame.sort_values("role_rank")["replicate_role"].tolist()
+        if observed != ROLE_ORDER:
+            raise RuntimeError(f"Incomplete or reordered role map for {unit}: {observed}")
     selection.to_csv(CANDIDATE / "selection_summary.csv", index=False)
     role_selection.to_csv(CANDIDATE / "selection_role_map.csv", index=False)
     return role_selection
 
 
-def list_objects(prefix: str, max_keys: int = 1000) -> list[dict[str, str]]:
-    response = requests.get(
-        S3_HTTPS,
-        params={"list-type": "2", "prefix": prefix, "max-keys": str(max_keys)},
-        timeout=60,
-    )
-    response.raise_for_status()
-    root = ET.fromstring(response.content)
-    objects = []
-    for content in root.findall("s:Contents", NS):
-        objects.append(
-            {
-                "key": content.find("s:Key", NS).text,
-                "etag": content.find("s:ETag", NS).text.strip('"'),
-                "size": content.find("s:Size", NS).text,
-                "last_modified": content.find("s:LastModified", NS).text,
-            }
-        )
-    return objects
-
-
-def tiff_objects(plate: str, well: str) -> list[dict[str, str]]:
-    plate_prefix = f"{S3_IMAGE_PREFIX}/{plate}/"
-    first = list_objects(plate_prefix, max_keys=1)
-    if not first:
-        raise RuntimeError(f"No S3 objects for plate {plate}")
-    match = re.search(r"/([^/]+)_a01_", first[0]["key"], flags=re.IGNORECASE)
-    if match is None:
-        raise RuntimeError(f"Cannot infer image stem from {first[0]['key']}")
-    exact_prefix = f"{plate_prefix}{match.group(1)}_{well.lower()}_s1_"
-    objects = list_objects(exact_prefix, max_keys=20)
-    if len(objects) != 5:
-        raise RuntimeError(
-            f"Expected 5 channels for {plate}:{well} site 1; found {len(objects)}"
-        )
-    for item in objects:
-        channel = re.search(r"_w([1-5])", item["key"], flags=re.IGNORECASE)
-        if channel is None:
-            raise RuntimeError(f"Cannot parse channel from {item['key']}")
-        item["channel"] = int(channel.group(1))
-    return sorted(objects, key=lambda item: item["channel"])
-
-
 def download_sources(role_selection: pd.DataFrame) -> pd.DataFrame:
+    """Fetch exactly the objects pinned in the public compact manifest."""
     RAW.mkdir(parents=True, exist_ok=True)
-    rows: list[dict[str, object]] = []
-    for role in role_selection.to_dict("records"):
-        unit_dir = RAW / role["unit_id"] / role["replicate_role"]
-        unit_dir.mkdir(parents=True, exist_ok=True)
-        for item in tiff_objects(
-            str(role["assay_plate_barcode"]), str(role["well_position"])
-        ):
-            local = unit_dir / f"site1_w{item['channel']}.tif"
-            if not local.exists():
-                response = requests.get(S3_HTTPS + item["key"], timeout=120)
-                response.raise_for_status()
-                local.write_bytes(response.content)
-            rows.append(
-                {
-                    "kind": "raw_tiff",
-                    "unit_id": role["unit_id"],
-                    "display_group": role["display_group"],
-                    "replicate_role": role["replicate_role"],
-                    "plate": role["assay_plate_barcode"],
-                    "well": role["well_position"],
-                    "site": 1,
-                    "channel": item["channel"],
-                    "source_url": S3_HTTPS + item["key"],
-                    "s3_key": item["key"],
-                    "s3_etag": item["etag"],
-                    "s3_size": int(item["size"]),
-                    "s3_last_modified": item["last_modified"],
-                    "local_path": str(local.relative_to(CANDIDATE)),
-                    "sha256": sha256(local),
-                }
-            )
-
-    # Render structures deterministically from the public cpg0012 SMILES.
-    structures = RAW / "structures"
-    structures.mkdir(parents=True, exist_ok=True)
-    for role in role_selection.drop_duplicates("unit_id").to_dict("records"):
-        url = (
-            "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/"
-            + urllib.parse.quote(str(role["smiles"]), safe="")
-            + "/PNG?image_size=500x320"
-        )
-        local = structures / f"{role['unit_id']}.png"
+    manifest = pd.read_csv(ASSET_MANIFEST_SOURCE, keep_default_na=False)
+    if set(manifest["unit_id"]) != set(role_selection["unit_id"]):
+        raise RuntimeError("Asset manifest and role map contain different units")
+    for row in manifest.to_dict("records"):
+        local = CANDIDATE / row["local_path"]
+        local.parent.mkdir(parents=True, exist_ok=True)
         if not local.exists():
-            response = requests.get(url, timeout=60)
+            response = requests.get(row["source_url"], timeout=120)
             response.raise_for_status()
             local.write_bytes(response.content)
-        rows.append(
-            {
-                "kind": "structure_render",
-                "unit_id": role["unit_id"],
-                "display_group": role["display_group"],
-                "replicate_role": "",
-                "plate": "",
-                "well": "",
-                "site": "",
-                "channel": "",
-                "source_url": url,
-                "s3_key": "",
-                "s3_etag": "",
-                "s3_size": "",
-                "s3_last_modified": "",
-                "local_path": str(local.relative_to(CANDIDATE)),
-                "sha256": sha256(local),
-            }
-        )
-    manifest = pd.DataFrame(rows)
+        observed = sha256(local)
+        if observed != row["sha256"]:
+            raise RuntimeError(f"Checksum mismatch for {row['source_url']}: {observed}")
     manifest.to_csv(CANDIDATE / "raw_asset_manifest.csv", index=False)
     return manifest
 
@@ -330,36 +156,16 @@ def load_channel_arrays(
         images[(row["unit_id"], row["replicate_role"], int(row["channel"]))] = (
             tifffile.imread(path).astype(np.float32)
         )
-    limits: dict[int, tuple[float, float]] = {}
-    for channel in range(1, 6):
-        pixels = np.concatenate(
-            [array.ravel() for (unit, role, ch), array in images.items() if ch == channel]
+    transform = json.loads(DISPLAY_TRANSFORM_SOURCE.read_text(encoding="utf-8"))
+    limits = {
+        channel: (
+            float(transform["per_channel_limits"][f"W{channel}"]["p0.5"]),
+            float(transform["per_channel_limits"][f"W{channel}"]["p99.7"]),
         )
-        low, high = np.percentile(pixels, [0.5, 99.7])
-        if high <= low:
-            high = low + 1.0
-        limits[channel] = (float(low), float(high))
+        for channel in range(1, 6)
+    }
     (CANDIDATE / "display_transform.json").write_text(
-        json.dumps(
-            {
-                "site": 1,
-                "crop": "full field; no crop",
-                "per_channel_limits": {
-                    f"W{channel}": {"p0.5": low, "p99.7": high}
-                    for channel, (low, high) in limits.items()
-                },
-                "limits_population": "all 8 displayed wells, pooled within channel",
-                "gamma": 0.70,
-                "blend": "additive RGB, clipped to [0,1]",
-                "channel_colours_rgb": {
-                    f"W{channel}": colour.tolist()
-                    for channel, colour in CHANNEL_COLOURS.items()
-                },
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
+        json.dumps(transform, indent=2) + "\n", encoding="utf-8"
     )
     return images, limits
 
@@ -408,7 +214,7 @@ def finish_axes(*axes: plt.Axes) -> None:
 
 
 def draw_contract(ax: plt.Axes) -> None:
-    contract = pd.read_csv(SOURCE / "main_fig6c_cpg0012_final_contract.csv")
+    contract = pd.read_csv(SOURCE / "main_fig2a_cpg0012_final_contract.csv")
     rate_rows = contract[contract["metric"].ne("Executed value")].copy()
     y_positions = np.arange(len(rate_rows))[::-1]
     for yy, row in zip(y_positions, rate_rows.itertuples()):
@@ -476,7 +282,7 @@ def draw_contract(ax: plt.Axes) -> None:
 
 
 def draw_comparators(ax: plt.Axes) -> None:
-    comparators = pd.read_csv(SOURCE / "main_fig6d_cpg0012_comparators.csv")
+    comparators = pd.read_csv(SOURCE / "main_fig2b_cpg0012_comparators.csv")
     offsets = {
         "Always fallback": (7, 7),
         "Opal final gate": (8, 8),
@@ -882,19 +688,14 @@ def write_qa(role_selection: pd.DataFrame, manifest: pd.DataFrame) -> None:
         lambda values: sorted(int(value) for value in values)
     )
     output_stem = OUT / "main_fig2_cell_painting_image_quant_candidate"
-    submission_fig = SUBMISSION / "figs_v2/main_fig2_cell_painting_authorization.pdf"
-    overleaf_fig = (
-        SUBMISSION
-        / "OVERLEAF_SUBMISSION_FINAL/figs_v2/main_fig2_cell_painting_authorization.pdf"
-    )
     png_size = Image.open(output_stem.with_suffix(".png")).size
     qa = {
         "status": "PASS_WITH_SCIENTIFIC_LIMITATIONS",
         "candidate_only": True,
         "submission_figure_overwritten": False,
-        "submission_figure_sha256": sha256(submission_fig),
-        "overleaf_copy_sha256": sha256(overleaf_fig),
-        "submission_and_overleaf_match": sha256(submission_fig) == sha256(overleaf_fig),
+        "submission_figure_sha256": None,
+        "overleaf_copy_sha256": None,
+        "submission_and_overleaf_match": None,
         "selection": {
             "groups": role_selection["display_group"].drop_duplicates().tolist(),
             "units": role_selection["unit_id"].drop_duplicates().tolist(),
@@ -1013,7 +814,46 @@ def write_qa_v2(role_selection: pd.DataFrame, manifest: pd.DataFrame) -> None:
     )
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Rebuild the Fig. 2 image-context candidate from deposited compact "
+            "source records and publicly hosted CC0 image assets."
+        )
+    )
+    parser.add_argument(
+        "--source-dir",
+        type=Path,
+        default=SOURCE,
+        help="Directory containing the deposited compact Fig. 2 source records.",
+    )
+    parser.add_argument(
+        "--build-dir",
+        type=Path,
+        default=CANDIDATE,
+        help="New directory for downloaded TIFFs, composites and figure outputs.",
+    )
+    return parser.parse_args()
+
+
+def configure_paths(args: argparse.Namespace) -> None:
+    global SOURCE, CANDIDATE, OUT, OUT_V2, RAW, DERIVED
+    global ROLE_MAP_SOURCE, SELECTION_SOURCE, ASSET_MANIFEST_SOURCE
+    global DISPLAY_TRANSFORM_SOURCE
+    SOURCE = args.source_dir.expanduser().resolve()
+    CANDIDATE = args.build_dir.expanduser().resolve()
+    OUT = CANDIDATE / "output"
+    OUT_V2 = CANDIDATE / "output_v2"
+    RAW = CANDIDATE / "raw_tiff"
+    DERIVED = CANDIDATE / "derived_composites"
+    ROLE_MAP_SOURCE = SOURCE / "main_fig2_image_context_role_map.csv"
+    SELECTION_SOURCE = SOURCE / "main_fig2_image_context_selection.csv"
+    ASSET_MANIFEST_SOURCE = SOURCE / "main_fig2_image_context_raw_asset_manifest.csv"
+    DISPLAY_TRANSFORM_SOURCE = SOURCE / "main_fig2_image_context_display_transform.json"
+
+
 def main() -> None:
+    configure_paths(parse_args())
     CANDIDATE.mkdir(parents=True, exist_ok=True)
     role_selection = select_examples()
     manifest = download_sources(role_selection)

@@ -1,0 +1,78 @@
+{
+  "artifact": "Supplementary Figure S11 (legacy s10 filename retained)",
+  "canonical_sources": {
+    "CODE_AND_RESULTS/OPAL_G3/governance/opal_cpg0012_v5_final_test_freeze/final_preoutcome_assignments.csv": {
+      "bytes": 1680553,
+      "sha256": "477d5068db9cf1a68b6e84484880b659f100f6bcc3ade4a3ffb6556cfa94f5a5"
+    },
+    "CODE_AND_RESULTS/OPAL_G3/outputs/opal_cpg0012_v5_final_test/final_comparator_battery.csv": {
+      "bytes": 5324,
+      "sha256": "6efc9ebb97c5a28974cda87e06f771c41eb301a2e550b1b108f2881beaf25810"
+    },
+    "CODE_AND_RESULTS/OPAL_G3/outputs/opal_cpg0012_v5_final_test/final_outcomes.csv": {
+      "bytes": 851833,
+      "sha256": "7ad67a34f1c81cc14ae429b261006fcd4268d29892bcebe9588cec81946cbe64"
+    },
+    "ZENODO_COMPLETE_EXPERIMENT_DATA_21859443_20260810/STAGING/OPAL_COMPLETE_EXPERIMENT_DATA_V1_3_0/04_CPG0012_POSTHOC_ANALYSES/fixed_assignment_cost_sensitivity/fixed_assignment_cost_sweep.csv": {
+      "bytes": 24227,
+      "sha256": "47ef2b5c7c9b5024733b8a79d7e2058e00d8433dd479cb88ee592db2606c16d2"
+    },
+    "ZENODO_COMPLETE_EXPERIMENT_DATA_21859443_20260810/STAGING/OPAL_COMPLETE_EXPERIMENT_DATA_V1_3_0/04_CPG0012_POSTHOC_ANALYSES/plate_block_sensitivity/opal_leave_one_block_out.csv": {
+      "bytes": 7767,
+      "sha256": "780fc7004cc734af62cb8ef38861d7b58727285a37630e87d3494eeee27db311"
+    },
+    "ZENODO_COMPLETE_EXPERIMENT_DATA_21859443_20260810/STAGING/OPAL_COMPLETE_EXPERIMENT_DATA_V1_3_0/04_CPG0012_POSTHOC_ANALYSES/plate_block_sensitivity/opal_plate_block_percentile_bootstrap_draws.csv": {
+      "bytes": 1621758,
+      "sha256": "9940c2c2546cce18224c5ddcbbb6e57636e83f80c079d5780be55dc0a7f5aad5"
+    }
+  },
+  "descriptive_statistics": {
+    "block_bootstrap_executed_value_percentile_2p5": 0.00018067767785956751,
+    "block_bootstrap_executed_value_percentile_97p5": 0.003201316530372812,
+    "leave_one_block_out_executed_value_max": 0.0026159153328696,
+    "leave_one_block_out_executed_value_min": 0.0017960063067895,
+    "nonselected_measured_gain_mean": 0.028304350484506084,
+    "pearson_predicted_vs_realized_measured": 0.08964901775500614,
+    "selected_measured_gain_mean": 0.05311665970337477
+  },
+  "evidence_class": "real Cell Painting final-test and archived post hoc results",
+  "staged_tables": {
+    "supp_fig_s10_block_bootstrap_executed_value.csv": {
+      "bytes": 340511,
+      "rows": 20000,
+      "sha256": "45368db2b40325c78a2066db4987f7dde409dd85cc5f280d32b7c60fe730a701"
+    },
+    "supp_fig_s10_cell_painting_units.csv": {
+      "bytes": 1087406,
+      "rows": 11265,
+      "sha256": "a03897e783ed07aa7d8a6d88aa937f9299259ed32478404a7ea6c4dc4f95bb4e"
+    },
+    "supp_fig_s10_fixed_assignment_value_by_cost.csv": {
+      "bytes": 18436,
+      "rows": 198,
+      "sha256": "6375669e8cfd2e4b98913f4ca4efa6bcc3ac59bf1bd4eab8bada9a545896e032"
+    },
+    "supp_fig_s10_leave_one_block_out_executed_value.csv": {
+      "bytes": 2579,
+      "rows": 80,
+      "sha256": "c8c9f7e291405607c570014a7fac81aa743c58347ba1a1fa4ccbffd54415f4a4"
+    },
+    "supp_fig_s10_opal_reference_metrics.csv": {
+      "bytes": 213,
+      "rows": 1,
+      "sha256": "e118fb79c4dee1e88e1045e65c7df7c10375ddf307801e4bad10ef1a87d37613"
+    }
+  },
+  "verified_counts": {
+    "block_bootstrap_draws": 20000,
+    "cost_grid_points_per_rule": 33,
+    "feature_complete_technical_failures": 129,
+    "feature_incomplete_technical_failures": 134,
+    "final_units": 11265,
+    "leave_one_block_out_estimates": 80,
+    "measured_outcomes": 11002,
+    "opal_selected_measured": 586,
+    "opal_selected_total": 595,
+    "technical_failures": 263
+  }
+}

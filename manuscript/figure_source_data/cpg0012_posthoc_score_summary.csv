@@ -1,0 +1,4 @@
+analysis,selection_definition,measured_n,positive_n,auc,auc_95_low,auc_95_high,peak_n,peak_positive_n,peak_enrichment,size_matched_n,size_matched_positive_n,size_matched_enrichment
+predicted_gain,"top-n rank sweep, n=50..6000",11002,6280,0.541896516374,0.531087643598,0.55270538915,218,154,1.2375883831,595,394,1.16008885083
+predicted_positive_probability,"top-n rank sweep, n=50..6000",11002,6280,0.546506712718,0.535713453795,0.55729997164,132,89,1.18121260374,595,379,1.11592303163
+registered_opal_measured_subset,registered multicriterion assignment; measured outcomes only,11002,6280,,,,,,,586,384,1.14800982587

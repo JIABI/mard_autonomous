@@ -1,0 +1,88 @@
+{
+  "design": {
+    "complete_episodes": 4049,
+    "components": 105,
+    "component_split": {
+      "LEARN": 42,
+      "CALIBRATION": 21,
+      "CERTIFICATION": 21,
+      "FINAL": 21
+    },
+    "episode_split": {
+      "LEARN": 1649,
+      "CALIBRATION": 750,
+      "CERTIFICATION": 790,
+      "FINAL": 860
+    },
+    "acquisition_cost": 0.02
+  },
+  "final_operational_criteria": {
+    "fdp_point_limit": 0.45,
+    "value_mean_minimum_exclusive": 0.0,
+    "minimum_activated_components": 14,
+    "minimum_component_equal_activation_fraction": 0.5395375,
+    "required_batches": 2,
+    "required_cell_lines": 6,
+    "minimum_technical_groups": 8,
+    "maximum_absolute_group_contribution_share": 0.5
+  },
+  "calibration_reconstitution": {
+    "candidate_count": 29,
+    "eligible_candidate_count_under_point_rule": 14,
+    "selected": {
+      "threshold_index_zero_based": 11,
+      "threshold": -0.06,
+      "acquisitions": 706,
+      "activated_components": 21,
+      "component_equal_activation_fraction": 0.9407096171802054,
+      "fdp_point_estimate": 0.4266581771190066,
+      "fdp_ucb_95_uncertainty_only": 0.6860570165285889,
+      "aggregate_value": 0.037037097215745766
+    }
+  },
+  "certification": {
+    "role": "development evidence used to establish final criteria",
+    "selected_primary_episodes": 790,
+    "selected_unevaluable_primary_episodes": 0,
+    "activated_components": 21,
+    "evaluated_components": 21,
+    "component_equal_activation_fraction": 1.0,
+    "fdp_point_estimate": 0.3554799697656841,
+    "fdp_point_limit": 0.45,
+    "fdp_point_pass": true,
+    "fdp_ucb_95_uncertainty_only": 0.6198820346824694,
+    "value_mean": 0.04358055513178289,
+    "value_mean_pass": true,
+    "value_lcb_95_uncertainty_only": -1.0247037433142263,
+    "technical": {
+      "groups_evaluated": 12,
+      "leave_one_group_out_value_min": 0.0398121802795784,
+      "leave_one_group_out_value_max": 0.04825355178541431,
+      "absolute_contribution_share_max": 0.15094907234305532,
+      "technical_pass": true
+    }
+  },
+  "final": {
+    "role": "untouched primary evaluation partition",
+    "selected_primary_episodes": 860,
+    "selected_unevaluable_primary_episodes": 0,
+    "activated_components": 21,
+    "evaluated_components": 21,
+    "component_equal_activation_fraction": 1.0,
+    "fdp_point_estimate": 0.3991737098879956,
+    "fdp_point_limit": 0.45,
+    "fdp_point_pass": true,
+    "fdp_ucb_95_uncertainty_only": 0.6611058311227886,
+    "value_mean": 0.042949006074458625,
+    "value_mean_pass": true,
+    "value_lcb_95_uncertainty_only": -1.0253352923715506,
+    "all_accepted_metrics_finite": true,
+    "technical": {
+      "groups_evaluated": 12,
+      "leave_one_group_out_value_min": 0.039675649528359565,
+      "leave_one_group_out_value_max": 0.04615069318540918,
+      "absolute_contribution_share_max": 0.1646518060995966,
+      "technical_pass": true
+    }
+  }
+}

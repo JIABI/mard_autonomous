@@ -1,0 +1,40 @@
+{
+  "channel_labels": {
+    "W1": "DNA",
+    "W2": "ER",
+    "W3": "RNA",
+    "W4": "AGP",
+    "W5": "Mito"
+  },
+  "channel_limits": {
+    "W1": [
+      127.0,
+      1370.0
+    ],
+    "W2": [
+      254.0,
+      2049.0
+    ],
+    "W3": [
+      140.0,
+      1083.0
+    ],
+    "W4": [
+      166.0,
+      1046.0
+    ],
+    "W5": [
+      207.0,
+      1210.0
+    ]
+  },
+  "crop": "fixed centered 680 x 680 pixels for single-channel detail panels",
+  "gamma": 0.82,
+  "pixel_size_um": 0.656,
+  "pooled_percentiles": [
+    0.2,
+    99.8
+  ],
+  "selection": "outcome-blind display QC inherited from the audited release",
+  "site": 5
+}

@@ -1,8 +1,0 @@
-# OPAL-G3 D2 dependency lock (CPU-only, deterministic)
-python==3.11.5
-numpy==1.26.4
-pandas==2.3.3
-scipy==1.17.1
-matplotlib==3.10.9
-requests==2.32.3
-tifffile==2025.6.11

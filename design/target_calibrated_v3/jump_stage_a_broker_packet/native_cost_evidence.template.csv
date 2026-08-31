@@ -1,0 +1,4 @@
+cost_component,measurement_unit,measured_increment,utility_scale_mapping,provenance_record_id
+additional_channel_exposure_time,REPLACE,REPLACE,REPLACE,REPLACE
+incremental_file_storage,REPLACE,REPLACE,REPLACE,REPLACE
+incremental_preprocessing_compute,REPLACE,REPLACE,REPLACE,REPLACE

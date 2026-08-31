@@ -9,8 +9,8 @@
     "minimum_explicit_text_pt": 7.0
   },
   "main_fig2": {
-    "formal_pdf_sha256": "a2036f9b468cdf17e0d66ba9fd9468ddf5b908a8fa1b4925fe8b0840a0bd9d5f",
-    "overleaf_pdf_sha256": "a2036f9b468cdf17e0d66ba9fd9468ddf5b908a8fa1b4925fe8b0840a0bd9d5f",
+    "formal_pdf_sha256": "532bb5cd9ff953b84f1ff93bb05127866fddd002dbbe40b620717fe3593d36b4",
+    "overleaf_pdf_sha256": "532bb5cd9ff953b84f1ff93bb05127866fddd002dbbe40b620717fe3593d36b4",
     "formal_and_overleaf_match": true,
     "base_pdf_sha256": "7e74d5e331a342ed694aeb25d4d4a9f7368785cd3269117b8c48d8f26841ac69",
     "opal": {
@@ -57,7 +57,7 @@
     "inherited_base_note": "The six sub-7-pt PDF glyph runs are inherited math superscripts from unchanged panels a/c/d; new panel b has no span below 7 pt."
   },
   "supporting_cost_figure": {
-    "pdf_sha256": "6b04675124275ab5ad136c6563289f559b44518ba0396481536e4af4ca366aad",
+    "pdf_sha256": "b75de6d4248673d7728cb3b3733c9b0c8864f61536a2bb6d57be4fd57dd78eec",
     "formal_and_overleaf_match": true,
     "value_rows": 198,
     "crossing_rows": 6,
@@ -75,8 +75,8 @@
   },
   "source_hashes": {
     "comparator_source": "665b9e8b9d84a90075ab72db56edb5e18fd4fa63df99299f4972633e4eb2f945",
-    "working_value_grid": "13b394f441fcd4a72794275a9c2f8719c0f91d2eb3a80cbad9fd4f82e48a7ef8",
-    "working_crossings": "32cb870384cab32c50ce10a5d5b4cc6342c7124d0e6e953eb022bf246bb9f6fa",
+    "working_value_grid": "47ef2b5c7c9b5024733b8a79d7e2058e00d8433dd479cb88ee592db2606c16d2",
+    "working_crossings": "bc90bc0f68c2f97926e1121bc7ecc9f920806addaf0c74802b39d0a8dee7b774",
     "published_value_source": "13b394f441fcd4a72794275a9c2f8719c0f91d2eb3a80cbad9fd4f82e48a7ef8",
     "published_crossing_source": "32cb870384cab32c50ce10a5d5b4cc6342c7124d0e6e953eb022bf246bb9f6fa"
   },

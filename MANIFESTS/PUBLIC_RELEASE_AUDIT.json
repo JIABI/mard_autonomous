@@ -1,67 +1,68 @@
 {
-  "schema_version": "1.0",
-  "staging_date": "2026-08-10",
-  "package_version": "1.2.0",
-  "status": "PACKAGE_VERIFIED_LICENSE_PENDING",
-  "manuscript_title": "Testing when adaptive data acquisition can replace fixed measurement plans",
-  "opal_expansion": "opportunity-aware protocol for authorizing learned measurement rules",
-  "remote_baseline": {
-    "repository": "https://github.com/JIABI/mard_autonomous",
-    "branch": "main",
-    "commit": "282e02b07ea8e4062fcd5f2f02e0695de62c5dc4",
-    "verified_with_git_ls_remote": true
-  },
+  "schema": "OPAL_GITHUB_PUBLIC_RELEASE_AUDIT_V3",
+  "created_date": "2026-08-31",
+  "release_version": "1.3.0",
+  "status": "LOCAL_PACKAGE_VERIFIED_REMOTE_PUSH_PENDING_AUTHENTICATION",
+  "local_folder_name": "GITHUB_RELEASE_READY_OPAL_20260831",
+  "paper_title": "Held-out evidence resolves follow-up measurement decisions in biological screens",
+  "evidence_record_doi": "10.5281/zenodo.21859443",
+  "remote_head_before_update": "bf69e5693b18cf461ac39c3a695077705a432c1e",
+  "remote_write_performed": false,
+  "remote_write_blocker": "This machine has no authenticated GitHub HTTPS or SSH credential.",
   "licence": {
-    "top_level_license_present": false,
-    "selection_required_notice_present": true,
-    "publication_blocked_pending_author_or_institution_decision": true,
-    "licence_was_not_invented": true
+    "selected": true,
+    "spdx_identifier": "MIT",
+    "top_level_file": "LICENSE",
+    "third_party_terms_separate": true,
+    "third_party_notice": "THIRD_PARTY_NOTICES.md"
   },
-  "contents_before_manifest": {
-    "files": 887,
-    "bytes_on_disk_approximate": 24489984,
-    "python_files": 332,
-    "test_modules": 45,
-    "github_workflows": 1,
-    "final_figure_builder_scripts": 11,
-    "compact_figure_source_records": 51,
-    "minimal_cell_painting_display_assets": 15,
-    "plate_sensitivity_analysis_files": 13
+  "scope": {
+    "code_included": true,
+    "compact_author_derived_source_tables_included": true,
+    "licensed_figure_assets_included": true,
+    "manifest_bound_cc0_cell_painting_raw_tiffs_included": 40,
+    "complete_third_party_raw_archives_included": false,
+    "generated_outputs_included": false,
+    "manuscript_or_cover_pdfs_included": false,
+    "internal_meeting_materials_included": false,
+    "private_seeds_or_credentials_included": false,
+    "lincs_episode_rows_or_component_identity_list_included": false
+  },
+  "file_inventory": {
+    "files_in_clean_repository_staging": 1135,
+    "python_files": 437,
+    "python_modules_under_src": 154,
+    "test_modules": 47,
+    "shell_entry_points": 65,
+    "manuscript_figure_code_files": 35,
+    "manuscript_figure_source_files": 82,
+    "lincs_reproducibility_files": 103,
+    "sha256_manifest_entries_excluding_manifest_itself": 1134
   },
   "verification": {
-    "public_source_core": "PASS: 183 passed, 2 skipped",
-    "hte_exact": "PASS: 18 passed, 2 deselected",
-    "cpg0012_and_target_v3": "PASS: 17 passed",
-    "main_figure_rebuild": "PASS: seven current main figure bundles rebuilt from staged source records",
-    "frontier_and_cost_rebuild": "PASS: Main Fig. 2 frontier and fixed-assignment cost sensitivity rebuilt",
-    "plate_sensitivity_rebuild": "PASS: 80-block, 20,000-resample reconstruction reproduced frozen point metrics",
-    "manifest_self_check": "PASS: 888 listed files verified by SHA-256",
-    "zip_integrity": "PASS: archive tested with unzip -t"
+    "public_source_tests": "PASS",
+    "public_source_tests_passed": 201,
+    "public_source_tests_skipped": 2,
+    "public_source_tests_deselected_as_evidence_bound": 2,
+    "cpg0012_targeted_tests": "PASS_17_TESTS_WITH_PYTHON_3_11_5",
+    "current_six_figure_clean_rebuild": "PASS_WITH_PYTHON_3_12_0",
+    "publication_value_validation": "PASS",
+    "figure_text_collision_qa": "PASS",
+    "frontier_figure_cold_rebuild": "PASS_FROM_COMPACT_INPUTS",
+    "plate_block_cold_rebuild": "PASS_FROM_COMPACT_INPUTS",
+    "python_syntax_audit": "PASS_437_FILES",
+    "shell_syntax_audit": "PASS_65_FILES",
+    "wheel_build_install_import": "PASS_VERSION_1_3_0",
+    "credential_and_private_path_scan": "PASS; one allowlisted public Diamond URL contains the literal path segment /Users/",
+    "cache_and_generated_output_scan": "PASS_NO_MATCH"
   },
-  "reproducibility_adjustments_in_staging": [
-    "The main Fig. 1--7 builder prefers the bundled frozen source tables instead of an author-machine archive path.",
-    "The compact 720-bank selector reconciliation ledger is bundled as derived figure source data.",
-    "The top-level main-figure command invokes the dedicated seventh-figure renderer before recording hashes.",
-    "The frontier cost builder reads the bundled compact sensitivity tables rather than an author working directory."
+  "documented_boundaries": [
+    "The independent LINCS execution returned aggregate records only; the 4,049-row episode table and 105-component identity list are unavailable for redistribution.",
+    "The complete Cell Painting archive is not redistributed; only 40 manifest-bound CC0 channel TIFFs needed for the two microscopy examples are included.",
+    "Evidence-bound historical tests may require companion Zenodo records and are not treated as public-source failures."
   ],
-  "excluded": [
-    "raw third-party archives",
-    "generated result and figure caches",
-    "internal readiness prose, meeting records and AI logs",
-    "private filesystem paths and credentials",
-    "manuscript, Supplementary Information and cover-letter files",
-    ".DS_Store, .pytest_cache, __pycache__ and .pyc files",
-    "abandoned Remote Lab and JUMP Stage-A preparation material"
-  ],
-  "redistribution_boundary": {
-    "raw_ctrp_included": false,
-    "raw_cpg0012_archive_included": false,
-    "raw_causal_chambers_archive_included": false,
-    "licensed_photo_notices_present": true
-  },
-  "remote_actions": {
-    "commit": false,
-    "push": false,
-    "upload": false
-  }
+  "author_actions_remaining": [
+    "Authenticate GitHub on the publishing machine and push the prepared clean-tree v1.3.0 commit.",
+    "Confirm author ORCIDs, funding metadata and the public release tag before publishing."
+  ]
 }

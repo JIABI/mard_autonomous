@@ -1,0 +1,19 @@
+{
+  "artifact": "main_fig4_bank_reconciliation_compact.csv",
+  "columns_retained": [
+    "bank_id",
+    "mechanism_cell_id",
+    "outer_fold",
+    "Uexec_selK",
+    "Uexec_fixedK2",
+    "executed_gain_selector_vs_fixed2"
+  ],
+  "derivation": "Lossless column projection from the authoritative corrected 720-bank reconciliation ledger; no rows filtered and no values transformed.",
+  "exclusions": "Only columns not used by Figure 4 were omitted; all 720 banks were retained.",
+  "output_rows": 720,
+  "output_sha256": "b2f9cd0055c5bbad084668a9eadd71b74b4b01a3a842d4c9b27c1b5c28209814",
+  "source_rows": 720,
+  "source_sha256": "153439660e479c3adaa24dad63bbf6fd2a5fc70f6a0a7f962d6f3bf01b61d8aa",
+  "source_unique_bank_ids": 720,
+  "source_workspace_relative_path": "CODE_AND_RESULTS/OPAL_G3/outputs/d2_v4_selector_frontier_stage1_v2_corrected/raw/offline_executed_bank_reconciliation.csv"
+}

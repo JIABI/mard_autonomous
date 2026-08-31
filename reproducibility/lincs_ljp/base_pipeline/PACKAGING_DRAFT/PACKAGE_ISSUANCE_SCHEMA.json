@@ -1,0 +1,528 @@
+{
+  "$defs": {
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authorization": {
+      "const": {
+        "allowed_entrypoint": "/bin/sh -p EXECUTION/run_gate1.sh advance",
+        "allowed_invocation_count": 2,
+        "allowed_no_data_numerical_preflight_entrypoint": "ABSOLUTE_FRESH_VENV_PYTHON -I -S -B -X pycache_prefix=/dev/null ABSOLUTE_PACKAGE_ROOT/EXECUTION/numerical_bootstrap.py preflight --package-root ABSOLUTE_PACKAGE_ROOT",
+        "allowed_source_acquisition_entrypoint": "/bin/sh -p SOURCE_ACQUISITION/acquire_sources.sh --cache-dir ABSOLUTE_PATH",
+        "allowed_v1_2_cache_restoration_entrypoint": "/bin/sh -p SOURCE_RESTORATION/restore_v12_cache.sh --v12-cache ABSOLUTE_PATH",
+        "authorized_python_flags": "-I -S -B -X pycache_prefix=/dev/null",
+        "custodian_advance_entrypoint_is_wrapper_only": true,
+        "custodian_direct_numerical_bootstrap_runner_forbidden": true,
+        "custodian_direct_numerical_preflight_module_forbidden": true,
+        "custodian_direct_run_gate1_python_forbidden": true,
+        "custodian_no_data_preflight_authorized_only_in_exact_bootstrap_mode": true,
+        "custody_root_and_venv_must_be_fresh": true,
+        "estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+        "final_success_detail": "FINAL_PRIMARY_COMPLETE_CASE_GATES_PASS",
+        "final_success_route": "FINAL_PASS_COMPLETE_CASE_ONLY",
+        "first_structural_hold_or_stop_forbids_second_advance": true,
+        "fixed_custody_venv_python_relative": "environment/venv/bin/python",
+        "frame_state_integration_complete": true,
+        "gate1_outcome_access_authorized": true,
+        "inputs_empty_until_atomic_source_install": true,
+        "invocation_rejection_preserves_private_state_ledger_and_outbox": true,
+        "numerical_environment_provisioning": {
+          "bundled_pip_sha256": "7ccf472345f20d35bdc9d1841ff5f313260c2c33fe417f48c30ac46cccabf5be",
+          "bundled_pip_wheel": "pip-23.2.1-py3-none-any.whl",
+          "exact_six_site_package_roots_only": true,
+          "normal_post_install_import_forbidden": true,
+          "numerical_requirements_path": "EXECUTION/NUMERICAL_REQUIREMENTS_V1.txt",
+          "numerical_requirements_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_REQUIREMENTS_V1_20260821",
+          "pip_installed_inside_venv": false,
+          "pyc_pth_sitecustomize_usercustomize_forbidden": true,
+          "remote_binary_wheels_hash_locked_no_compile_no_deps": true,
+          "venv_created_without_pip": true
+        },
+        "numerical_preflight_accepts_phase_argument": false,
+        "numerical_preflight_access_scope": {
+          "backend": false,
+          "cache": false,
+          "inputs": false,
+          "official_data": false,
+          "outbox": false,
+          "outcomes": false,
+          "private_state": false,
+          "writes": false
+        },
+        "numerical_preflight_entry_order": {
+          "internal_run_gate1_python_defense": "STATIC_VERIFIER_THEN_SEPARATE_PREFLIGHT_CHILD_THEN_STATE_BACKEND_SOURCE_NOT_A_CUSTODIAN_ENTRYPOINT",
+          "runner_wrapper": "STATIC_VERIFIER_THEN_SEPARATE_PREFLIGHT_CHILD_THEN_RUNNER",
+          "source_acquisition_wrapper": "STATIC_VERIFIER_THEN_SEPARATE_PREFLIGHT_CHILD_THEN_INPUTS_EMPTY_CHECK_THEN_HELPER",
+          "source_restoration_wrapper": "STATIC_VERIFIER_THEN_SEPARATE_PREFLIGHT_CHILD_THEN_INPUTS_EMPTY_CHECK_THEN_HELPER"
+        },
+        "numerical_preflight_has_persisted_receipt": false,
+        "numerical_preflight_is_reexecuted_fixed_golden": true,
+        "numerical_preflight_pass": {
+          "code": "NUMERICAL_PREFLIGHT_PASS",
+          "environment_check": "PASS",
+          "implementation_check": "PASS",
+          "official_data_accessed": false,
+          "parity_check": "PASS",
+          "preflight_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_PREFLIGHT_V1_20260821",
+          "result": "PASS"
+        },
+        "numerical_preflight_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_PREFLIGHT_V1_20260821",
+        "numerical_runtime_lock_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_RUNTIME_LOCK_V1_20260821",
+        "official_payload_accessed_by_packager": false,
+        "outer_package_issuance": "ISSUED",
+        "package_issuable": true,
+        "path_dirname_lookup_forbidden_in_wrappers": true,
+        "path_python_lookup_forbidden_in_wrappers": true,
+        "private_state_invocation_limit_enforced": true,
+        "privileged_absolute_sh_required_for_all_wrappers": true,
+        "production_authority_adapter_installed": true,
+        "reserved_inert_scope": "CALIBRATION_PRIMARY_OUTCOME_PREDICTION:RESERVED_INERT_NOT_MINTED_BY_ISSUED_BACKEND_NO_AUTHORIZATION_EFFECT",
+        "runner_protocol_id": "LINCS_LJP_GATE1_SEALED_RUNNER_V5_20260821",
+        "second_advance_requires_first_structural_go": true,
+        "shell_startup_environment_must_not_execute": [
+          "BASH_ENV",
+          "ENV",
+          "PS4",
+          "SHELLOPTS"
+        ],
+        "source_acquisition_all_six_direct_official_https_only": true,
+        "source_acquisition_invocations_count_toward_advance_limit": false,
+        "source_acquisition_resumable_hold_codes": [
+          "HOLD_SOURCE_TRANSFER_INCOMPLETE_LEVEL5_MATRIX",
+          "HOLD_SOURCE_TRANSFER_INCOMPLETE_GENE_ANNOTATION",
+          "HOLD_SOURCE_TRANSFER_INCOMPLETE_SIGNATURE_METADATA",
+          "HOLD_SOURCE_TRANSFER_INCOMPLETE_PERTURBAGEN_METADATA",
+          "HOLD_SOURCE_TRANSFER_INCOMPLETE_CELL_METADATA",
+          "HOLD_SOURCE_TRANSFER_INCOMPLETE_GR_DATA2",
+          "HOLD_SOURCE_CACHE_SPACE_INSUFFICIENT",
+          "HOLD_SOURCE_DESTINATION_SPACE_INSUFFICIENT"
+        ],
+        "source_acquisition_retry_authorization": "SAME_EXACT_COMMAND_AND_CACHE_ONLY_ON_EXPLICIT_EXIT_75_HOLD",
+        "source_cache_outside_custody_root_required": true,
+        "source_cache_outside_package_root_required": true,
+        "source_preparation_routes": "EXACTLY_ONE_OF_READ_ONLY_COMPLETED_V1_2_CACHE_RESTORATION_OR_FRESH_V1_5_DOWNLOAD",
+        "third_advance_forbidden": true,
+        "v1_2_cache_restoration_hold_codes": [],
+        "v1_2_cache_restoration_invocations_count_toward_advance_limit": false,
+        "v1_2_cache_restoration_reads_terminal_custody": false,
+        "v1_2_cache_restoration_retry_authorization": "NO_RETRY_AFTER_ANY_STOP_FRESH_V1_5_CUSTODY_REQUIRED",
+        "v1_2_completed_external_cache_restoration_recommended": true,
+        "v1_4_custody_copy_or_rename_as_v1_5_forbidden": true,
+        "v1_4_inputs_venv_runtime_outbox_reuse_forbidden": true,
+        "v1_4_terminal_custody_repair_rerun_or_reuse_forbidden": true
+      }
+    },
+    "bindings": {
+      "const": {
+        "complete_case_exclusion_contract_sha256": "c6787cd5dbfc1ecfa1aab0cd361c4685ec1e9d6fc112b576a856ccfe6783c359",
+        "data_contract_sha256": "c345a8f2866b2121be3187df05d160838b80b111039d90cfb6482a6dc63d1c0f",
+        "design_human_addendum_sha256": "92aac010091462403da5b3aa44628a6f6fc88ba19e7c5b25b2f7a9b077349731",
+        "design_issuance_status_sha256": "7aed38d10dbc17fdd6fb33e6b96babe25c21c06b08ac22de3a7dc57199fdc94a",
+        "design_validator_sha256": "2767f18be7af35f39252ed4e45909bdc8fba5ed4a4282ebd436b5468f9257651",
+        "execution_clarification_v2_sha256": "fa24f4a65b732c0c7d0ffb51ee08572b517154c925644a1df15aa22b7aaf80ca",
+        "governance_execution_clarification_sha256": "926cf96afbe5e97f21eb9308d004387dd68e48ec2454eec06d3c84b02322232b",
+        "integration_audit_checklist_sha256": "cdb40d839cd8f5dc6be85b4e6d781aa0229b64d8b18622a4f65a112b000282a9",
+        "model_contract_sha256": "09087a7cd9fc5084f0b8bd71a90781d923ed288138de61053d7c0091a08897c2",
+        "model_module_manifest_sha256": "74635290827d47660eb3ef0b4900b1f178a14d207ef3125c6d4c2af78d22844c",
+        "model_sign_sha256": "c2bec4e798a5081aafaddee96fd0455d85bcbbd1179b63b5f9e053f629f1da76",
+        "numerical_bootstrap_sha256": "b69a6de7a025ef43260bfebe4773d8a18cfe56726af73694379e7923291b344a",
+        "numerical_contract_sha256": "5a9bfac342224a91808724970d0829de9420e2305a65c9490d42c87597ecdc91",
+        "numerical_preflight_sha256": "e367db174d5eebc873d159e11f59f4990f1d96fb744a8c94a7e8354bb5a0f8e9",
+        "numerical_requirements_sha256": "c978ecf7dadfa524999c91b46643f2c56a2aa5a8c487d6d8de333bbc6d65b871",
+        "numerical_runtime_lock_sha256": "87d88c1dcce167de33780d0d1103da3e059aee2d86c1a4e4f5bb37a88923cfc0",
+        "reference_implementation_sha256": "0d6e86a1c161ce779d85588f4f3186f22e4d3f24fe288ac4dbe825d69ae72c23",
+        "return_checklist_sha256": "ca0e922a4ffa38ffc1d3c21068a566cad0364ca0e7a584fa754e7b585e03e66e",
+        "revision_chain_sha256": "0b22b5e39a9f85963d49d27ba6c8d4ae6ead71f94a0850eced199c02bf8ea899",
+        "runner_integration_plan_sha256": "bf4e2a26027d9d999cd4aee17895dfd6415b9fb58184ced6e0a1f865150e5f26",
+        "runner_protocol_id": "LINCS_LJP_GATE1_SEALED_RUNNER_V5_20260821",
+        "runner_python_sha256": "a17bc872b157ec5e399151adeab89f42a5965419d3e7f2cda4fc50fc413af625",
+        "runner_wrapper_sha256": "05594c3bc319ae9d14f74ea1c57e200307a0aaa44a379cfd094bc080f14405bd",
+        "safe_return_contract_sha256": "73a9cd5909807d978dc3fd2a1f2957ff80dd24fc09c84543a0548e04eebac1f0",
+        "science_freeze_sha256": "d0453d9df2675dad4aa0424887f21d1b1f616552b34e0ee371a1e44b9df1567d",
+        "source_acquisition_helper_sha256": "1ad72272bb50f19780f66f34617118af7f7317edc1053aede76485be4540903f",
+        "source_acquisition_spec_sha256": "cda123be8b2c311022c53b284d622cccb28a00ea9e82e4c20a80a8d612766eff",
+        "source_acquisition_wrapper_sha256": "dbaefff3d3973244147a59388f52c618a4ef370416ad3e37ac6ff9a1f7ba490d",
+        "source_restoration_helper_sha256": "831f10d1933076421fac865ea6c205ec8cddea786b40f2ae9f94016ada8c1c58",
+        "source_restoration_init_sha256": "e8bf868e2091dc19a0dfc5b8aebadf0c1189ec45ded93ac43ad7c0d1f25799fa",
+        "source_restoration_spec_sha256": "e2b8af11cb545e04c4c2aa52a794a4371b40857d91c4d3abfe10e9daa77467df",
+        "source_restoration_wrapper_sha256": "eb993ccfd3282d7a48ef6f971c645de14e270b75be153286e4cfca257c0e83ab",
+        "statistics_numeric_freeze_sha256": "a97afc43c405aa3fffe8a9e9062688e92d28a2281ae4c31d46056778a4930b9f",
+        "xz_representation_freeze_sha256": "e636694185efece86e34c23bef539c242526514c02b9358107c0727b4ee3140d"
+      }
+    },
+    "custodian": {
+      "const": "Yufei Wang"
+    },
+    "issued_date": {
+      "const": "2026-08-21"
+    },
+    "manifest": {
+      "const": {
+        "algorithm": "SHA256_CANONICAL_JSON_SORTED_FILES_V1",
+        "path": "EXECUTION/PACKAGE_SHA256SUMS",
+        "protocol_id": "LINCS_LJP_GATE1_PACKAGE_MANIFEST_V1_5_20260821",
+        "static_allowlist_sha256": "0236c79698d7ed967a2b0c52b3e8fa7de47bdff5cd00cdaf11dcd76bd05fd145"
+      }
+    },
+    "module_local_boundary": {
+      "const": {
+        "model_sign_gate1_outcome_access_authorized": false,
+        "model_sign_package_issuable": false,
+        "model_sign_path": "EXECUTION/gate1model/SIGN.json",
+        "outer_issuance_does_not_modify_module_sign": true,
+        "outer_issuance_is_the_package_authority": true
+      }
+    },
+    "package": {
+      "const": {
+        "archive_name": "LINCS_LJP_GATE1_YUFEI_V1_5_20260821.zip",
+        "archive_sha256_source": "EXTERNAL_MATCHING_SIDECAR_ONLY",
+        "root_dirname": "LINCS_LJP_GATE1_YUFEI_V1_5_20260821",
+        "sidecar_name": "LINCS_LJP_GATE1_YUFEI_V1_5_20260821.zip.sha256",
+        "single_top_level_root": true
+      }
+    },
+    "protocol_id": {
+      "const": "LINCS_LJP_GATE1_OUTER_PACKAGE_ISSUANCE_V1_5_20260821"
+    },
+    "revision_chain": {
+      "const": {
+        "path": "REVISION_CHAIN.json",
+        "protocol_id": "LINCS_LJP_GATE1_REVISION_CHAIN_V1_5_20260821",
+        "sha256": "0b22b5e39a9f85963d49d27ba6c8d4ae6ead71f94a0850eced199c02bf8ea899"
+      }
+    },
+    "revision_history": {
+      "const": [
+        {
+          "failure_code": "PRIVATE_STATE_PERMISSION_INVALID",
+          "failure_occurred_before_backend_or_source_access": true,
+          "failure_phase": "ADVANCE_ENTRY_INITIALIZATION",
+          "from_package_version": "V1",
+          "prior_archive_sha256": "27d56355332c888b45a3238472f013b3a00ebba3814e391dc1514db724e89fa5",
+          "scope": "ENTRYPOINT_UMASK_NORMALIZATION_ONLY",
+          "to_package_version": "V1.1"
+        },
+        {
+          "advance_invocations_in_failed_attempt": 0,
+          "backend_or_scientific_execution": false,
+          "failure_code": "STOP_OFFICIAL_SOURCE_DOWNLOAD_FAILED",
+          "failure_phase": "OFFICIAL_SOURCE_ACQUISITION_BEFORE_ADVANCE",
+          "from_package_version": "V1.1",
+          "partial_source_bytes_may_have_been_transferred": true,
+          "prior_archive_sha256": "2d71b9b6496193f4710625905b8e3d33c8ef4b92dbb7212d0fb9ded563f28970",
+          "safe_return_generated": false,
+          "scope": "SOURCE_ACQUISITION_RESUMABILITY_AND_ISOLATION_ONLY",
+          "to_package_version": "V1.2"
+        },
+        {
+          "advance_invocations_in_prior_terminal_attempt": 1,
+          "candidate_inventory_count_reported_by_v1_2": 106,
+          "complete_case_primary_component_count": 105,
+          "complete_case_primary_direct_id_count": 105,
+          "complete_case_primary_episode_count": 4049,
+          "failure_code": "MAPPING_CONTRACT_FAIL",
+          "failure_phase": "FIRST_ADVANCE_STRUCTURAL_MAPPING_BEFORE_REPRESENTATION",
+          "from_package_version": "V1.2",
+          "known70_primary_component_inheritance_assumption_invalid": true,
+          "missing_only_generalization": "NOT_CLAIMED",
+          "perturbagen_exact_five_header_was_position_bound": true,
+          "prior_archive_sha256": "5c6aa89959203258afbc91bff5a5c12b72e31fd6bb0fc384bb6dbdc0866edefa",
+          "prospective_complete_case_v2_revision": true,
+          "public_route": "STOP_STRUCTURAL_CONTRACT",
+          "replacement_estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+          "representation_construction_reached": false,
+          "rerun_or_repair_of_v1_2": false,
+          "safe_return_archive_sha256": "261fc45dc882e0146a3ad99f8cf0920e7d380c560fecc45cd01dc7d77e204d18",
+          "safe_return_generated": true,
+          "scientific_gate": "NOT_ASSESSED",
+          "scientific_outcomes_accessed_or_assessed": false,
+          "scope": "STRUCTURAL_MAPPING_IMPLEMENTATION_CORRECTION_ONLY",
+          "second_advance_invocation_forbidden": true,
+          "six_official_sources_verified": true,
+          "to_package_version": "V1.3"
+        },
+        {
+          "custodian_attestation": {
+            "advance_invocations": 1,
+            "fresh_custody_root": true,
+            "fresh_isolated_venv": true,
+            "no_second_or_third_advance": true,
+            "source_preparation_route": "V1_2_CACHE_RESTORATION",
+            "status": "REPORTED_CONSISTENT_NOT_SAFE_RETURN_PROVEN"
+          },
+          "failure_code": "REPRESENTATION_CONTRACT_FAIL",
+          "failure_phase": "FIRST_ADVANCE_STRUCTURAL_REPRESENTATION",
+          "fresh_custody_required": true,
+          "from_package_version": "V1.3",
+          "gctx_physical_matrix_orientation_interpretation_inverted": true,
+          "official_source_identity_unchanged": true,
+          "prior_archive_sha256": "cdd03df494d53f9d435e0287db7b57119436a1dbd789bb2d739169f74e82f744",
+          "prior_terminal_custody_copy_rename_repair_rerun_or_reuse_forbidden": true,
+          "rerun_or_repair_of_v1_3": false,
+          "safe_return_archive_sha256": "2ced2539954b27cf95429dd49f168294a33bafad4f8f853b34bcd0b34c74f579",
+          "safe_return_evidence": {
+            "custody_check": "PASS",
+            "mapping_check": "PASS",
+            "public_detail": "REPRESENTATION_CONTRACT_FAIL",
+            "public_route": "STOP_STRUCTURAL_CONTRACT",
+            "representation_check": "FAIL",
+            "scientific_gate": "NOT_ASSESSED",
+            "scientific_outcomes_assessed": false,
+            "six_source_checks": "PASS",
+            "stage": "STRUCTURAL",
+            "terminal": true,
+            "validation": "PASS"
+          },
+          "scientific_contract_unchanged": true,
+          "scope": "GCTX_PHYSICAL_MATRIX_ORIENTATION_CORRECTION_ONLY",
+          "to_package_version": "V1.4"
+        },
+        {
+          "environment_vs_exact_parity_cause_resolvable_from_safe_return": false,
+          "failure_classifier_defect_in_prior_runner": true,
+          "failure_phase": "PRE_OUTCOME_NUMERICAL_CONTRACT",
+          "fresh_custody_required": true,
+          "from_package_version": "V1.4",
+          "immediate_cause_status": "NOT_DISTINGUISHABLE_DUE_TO_V1_4_CLASSIFIER_DEFECT",
+          "mandatory_signed_no_data_preflight_before_each_advance": true,
+          "mandatory_signed_no_data_preflight_before_source_preparation": true,
+          "official_source_identity_unchanged": true,
+          "outcome_access": {
+            "calibration": "UNOPENED",
+            "certification": "UNOPENED",
+            "development": "UNOPENED",
+            "final": "UNOPENED"
+          },
+          "preflight_accepts_phase_argument": false,
+          "preflight_access_scope": {
+            "backend": false,
+            "cache": false,
+            "inputs": false,
+            "official_data": false,
+            "outbox": false,
+            "outcomes": false,
+            "private_state": false,
+            "writes": false
+          },
+          "preflight_consumes_advance_invocation": false,
+          "preflight_is_idempotent_no_write_no_official_data": true,
+          "preflight_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_PREFLIGHT_V1_20260821",
+          "prior_archive_sha256": "d5e6d994e14746c88f586f9d5246e896b63f8c2c4b49dd92c4a848fe017ae332",
+          "prior_terminal_custody_copy_rename_repair_rerun_or_reuse_forbidden": true,
+          "public_route": "STOP_NUMERICAL_CONTRACT",
+          "rerun_or_repair_of_v1_4": false,
+          "runtime_lock_is_fixed_golden_not_observed_receipt": true,
+          "runtime_lock_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_RUNTIME_LOCK_V1_20260821",
+          "safe_return_archive_sha256": "92157334e5feb499212b672b8a37adc112e5e4598af7029c3404d06c4dc5ba04",
+          "safe_return_evidence": {
+            "environment_vs_exact_parity": "NOT_DISTINGUISHABLE",
+            "outcome_access": "ALL_UNOPENED",
+            "public_route": "STOP_NUMERICAL_CONTRACT",
+            "scientific_gate": "NOT_ASSESSED",
+            "scientific_outcomes_assessed": false,
+            "terminal": true,
+            "validation": "PASS"
+          },
+          "scientific_contract_unchanged": true,
+          "scope": "SIGNED_NO_DATA_NUMERICAL_PREFLIGHT_RUNTIME_LOCK_AND_FAILURE_CLASSIFIER_CORRECTION_ONLY",
+          "to_package_version": "V1.5"
+        }
+      ]
+    },
+    "runtime_component_sha256": {
+      "additionalProperties": false,
+      "properties": {
+        "EXECUTION/NUMERICAL_REQUIREMENTS_V1.txt": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/frame_state_authority.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/gate1lib/__init__.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/gate1lib/frame_builder.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/gate1lib/gctx_reader.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/gate1lib/source_verifier.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/gate1model/NUMERICAL_RUNTIME_LOCK_V1.json": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/gate1model/runtime_environment.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/numerical_bootstrap.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/numerical_preflight.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/package_spec.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/private_artifact_manifest.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/production_backend.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/run_gate1.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/run_gate1.sh": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/safe_payload_projector.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/state_machine.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "EXECUTION/verify_package_freeze.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_ACQUISITION/SOURCE_SPEC.json": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_ACQUISITION/acquire_sources.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_ACQUISITION/acquire_sources.sh": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_RESTORATION/RESTORATION_SPEC.json": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_RESTORATION/__init__.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_RESTORATION/restore_v12_cache.py": {
+          "$ref": "#/$defs/sha256"
+        },
+        "SOURCE_RESTORATION/restore_v12_cache.sh": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "SOURCE_ACQUISITION/acquire_sources.py",
+        "SOURCE_ACQUISITION/acquire_sources.sh",
+        "SOURCE_ACQUISITION/SOURCE_SPEC.json",
+        "SOURCE_RESTORATION/__init__.py",
+        "SOURCE_RESTORATION/restore_v12_cache.py",
+        "SOURCE_RESTORATION/restore_v12_cache.sh",
+        "SOURCE_RESTORATION/RESTORATION_SPEC.json",
+        "EXECUTION/NUMERICAL_REQUIREMENTS_V1.txt",
+        "EXECUTION/numerical_bootstrap.py",
+        "EXECUTION/numerical_preflight.py",
+        "EXECUTION/run_gate1.py",
+        "EXECUTION/run_gate1.sh",
+        "EXECUTION/state_machine.py",
+        "EXECUTION/production_backend.py",
+        "EXECUTION/frame_state_authority.py",
+        "EXECUTION/safe_payload_projector.py",
+        "EXECUTION/private_artifact_manifest.py",
+        "EXECUTION/gate1lib/__init__.py",
+        "EXECUTION/gate1lib/source_verifier.py",
+        "EXECUTION/gate1lib/gctx_reader.py",
+        "EXECUTION/gate1lib/frame_builder.py",
+        "EXECUTION/gate1model/NUMERICAL_RUNTIME_LOCK_V1.json",
+        "EXECUTION/gate1model/runtime_environment.py",
+        "EXECUTION/verify_package_freeze.py",
+        "EXECUTION/package_spec.py"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.5"
+    },
+    "technical_revision": {
+      "const": {
+        "complete_case_primary_component_count": 105,
+        "complete_case_primary_direct_id_count": 105,
+        "complete_case_primary_episode_count": 4049,
+        "environment_vs_exact_parity_cause_resolvable_from_safe_return": false,
+        "failure_classifier_corrected": true,
+        "failure_phase": "PRE_OUTCOME_NUMERICAL_CONTRACT",
+        "fresh_custody_required": true,
+        "from_package_version": "V1.4",
+        "immediate_cause_status": "NOT_DISTINGUISHABLE_DUE_TO_V1_4_CLASSIFIER_DEFECT",
+        "mandatory_signed_no_data_preflight_before_each_advance": true,
+        "mandatory_signed_no_data_preflight_before_source_preparation": true,
+        "missing_only_generalization": "NOT_CLAIMED",
+        "outcome_access": {
+          "calibration": "UNOPENED",
+          "certification": "UNOPENED",
+          "development": "UNOPENED",
+          "final": "UNOPENED"
+        },
+        "preflight_accepts_phase_argument": false,
+        "preflight_access_scope": {
+          "backend": false,
+          "cache": false,
+          "inputs": false,
+          "official_data": false,
+          "outbox": false,
+          "outcomes": false,
+          "private_state": false,
+          "writes": false
+        },
+        "preflight_consumes_advance_invocation": false,
+        "preflight_is_idempotent_no_write_no_official_data": true,
+        "preflight_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_PREFLIGHT_V1_20260821",
+        "prior_archive_sha256": "d5e6d994e14746c88f586f9d5246e896b63f8c2c4b49dd92c4a848fe017ae332",
+        "prior_terminal_custody_copy_rename_repair_rerun_or_reuse_forbidden": true,
+        "public_route": "STOP_NUMERICAL_CONTRACT",
+        "replacement_estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+        "rerun_or_repair_of_v1_4": false,
+        "runtime_lock_is_fixed_golden_not_observed_receipt": true,
+        "runtime_lock_protocol_id": "LINCS_LJP_GATE1_NUMERICAL_RUNTIME_LOCK_V1_20260821",
+        "safe_return_archive_sha256": "92157334e5feb499212b672b8a37adc112e5e4598af7029c3404d06c4dc5ba04",
+        "safe_return_evidence": {
+          "environment_vs_exact_parity": "NOT_DISTINGUISHABLE",
+          "outcome_access": "ALL_UNOPENED",
+          "public_route": "STOP_NUMERICAL_CONTRACT",
+          "scientific_gate": "NOT_ASSESSED",
+          "scientific_outcomes_assessed": false,
+          "terminal": true,
+          "validation": "PASS"
+        },
+        "safe_return_generated": true,
+        "scientific_gate": "NOT_ASSESSED",
+        "scientific_outcomes_accessed_or_assessed": false,
+        "scientific_scope_and_thresholds_unchanged": true,
+        "scope": "SIGNED_NO_DATA_NUMERICAL_PREFLIGHT_RUNTIME_LOCK_AND_FAILURE_CLASSIFIER_CORRECTION_ONLY",
+        "to_package_version": "V1.5",
+        "v1_2_completed_external_source_cache_is_not_custody_state": true,
+        "v1_2_completed_external_source_cache_read_only_restoration_allowed": true
+      }
+    }
+  },
+  "required": [
+    "authorization",
+    "bindings",
+    "custodian",
+    "issued_date",
+    "manifest",
+    "module_local_boundary",
+    "package",
+    "protocol_id",
+    "revision_chain",
+    "runtime_component_sha256",
+    "schema_version",
+    "technical_revision",
+    "revision_history"
+  ],
+  "title": "LINCS-LJP Gate 1 V1.5 outer package issuance",
+  "type": "object"
+}

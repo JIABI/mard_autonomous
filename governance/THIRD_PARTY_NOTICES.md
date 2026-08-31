@@ -1,5 +1,11 @@
 # Third-Party Notices - OPAL-G3
 
+> **Historical protocol record.** This file is the design-era notice template
+> referenced by frozen governance configurations; it is retained unchanged in
+> substance for provenance and is not the v1.3.0 public-release notice. Current
+> redistribution terms and included-asset notices are stated in the top-level
+> `THIRD_PARTY_NOTICES.md` and `DATA_AVAILABILITY.md`.
+
 Status: **TEMPLATE - GENERATED NOTICES NOT YET FROZEN**  
 Template date: 2026-07-20  
 

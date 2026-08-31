@@ -1,0 +1,20 @@
+{
+  "figures": {
+    "fig1_archive_decisions": {
+      "exported_text_collisions": 0
+    },
+    "fig2_cell_painting": {
+      "exported_text_collisions": 0
+    },
+    "fig4_executed_value": {
+      "exported_text_collisions": 0
+    },
+    "fig5_lincs_ljp": {
+      "exported_text_collisions": 0
+    },
+    "fig6_ctrp": {
+      "exported_text_collisions": 0
+    }
+  },
+  "status": "PASS"
+}

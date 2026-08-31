@@ -1,9 +1,0 @@
-# OPAL-G3 pinned scientific dependencies
-numpy==1.26.4
-pandas==2.3.3
-scipy==1.17.1
-matplotlib==3.10.9
-joblib==1.5.3
-scikit-learn==1.8.0
-cryptography==41.0.3
-Pillow==12.2.0

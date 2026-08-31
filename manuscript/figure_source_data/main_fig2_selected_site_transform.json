@@ -1,0 +1,134 @@
+{
+  "channel_limits": {
+    "W1": [
+      129.0,
+      2484.15625
+    ],
+    "W3": [
+      144.0,
+      2064.0
+    ],
+    "W4": [
+      172.0,
+      2004.59375
+    ]
+  },
+  "composites": [
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0008727810650887574,
+        "green": 0.0006952662721893491,
+        "red": 0.0011501479289940829
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K62307953-001-02-2__DECISION_TIME_BASE.png",
+      "role": "DECISION_TIME_BASE",
+      "sha256": "b7168f144ea28c22e3bccd06dd4233a1c82d658d024fac5e60b98d5e05c7fc5d",
+      "site": 5,
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.00028476331360946744,
+        "green": 0.0010724852071005916,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K62307953-001-02-2__AUTHORIZED_INCREMENT_1.png",
+      "role": "AUTHORIZED_INCREMENT_1",
+      "sha256": "7aac478f594243d0d41cbc5fa91cb571216b9877c07b2ebf43309a406dccf49b",
+      "site": 5,
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.00014053254437869822,
+        "green": 4.807692307692308e-05,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K62307953-001-02-2__AUTHORIZED_INCREMENT_2.png",
+      "role": "AUTHORIZED_INCREMENT_2",
+      "sha256": "96f02ac321afda7c17bf7ddd6bf841cb4cbb973b1715aa51ac9cb7b3eaf89860",
+      "site": 5,
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K62307953-001-02-2__HELDOUT_VERIFIER.png",
+      "role": "HELDOUT_VERIFIER",
+      "sha256": "9a8d6412bf6e2483b41b4cc52292046146684b2f36b8c7c3ff1ad8a1640a80cc",
+      "site": 5,
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K55252655-001-01-2__DECISION_TIME_BASE.png",
+      "role": "DECISION_TIME_BASE",
+      "sha256": "c7f3ca925d8d4ecfcfcbaaa85ae55074a7c8c2f1eb3951f43def2ef252189974",
+      "site": 5,
+      "unit_id": "BRD-K55252655-001-01-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K55252655-001-01-2__AUTHORIZED_INCREMENT_1.png",
+      "role": "AUTHORIZED_INCREMENT_1",
+      "sha256": "c157d59f078b5f89bc9375a7267bc2f7d830a2d4ae2bd99de34eaae4754f1d4a",
+      "site": 5,
+      "unit_id": "BRD-K55252655-001-01-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0010687869822485208,
+        "green": 6.65680473372781e-05,
+        "red": 0.00032544378698224854
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K55252655-001-01-2__AUTHORIZED_INCREMENT_2.png",
+      "role": "AUTHORIZED_INCREMENT_2",
+      "sha256": "acc6a2d8f05b9325791d8d5c49a29901675722dd29e717294800f89e846ace3c",
+      "site": 5,
+      "unit_id": "BRD-K55252655-001-01-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.00010355029585798817,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_selected_reference/BRD-K55252655-001-01-2__HELDOUT_VERIFIER.png",
+      "role": "HELDOUT_VERIFIER",
+      "sha256": "0276aafd1ab7fa62604d367896f3f281d92fb0e210d650628e8cf9b01aab6673",
+      "site": 5,
+      "unit_id": "BRD-K55252655-001-01-2"
+    }
+  ],
+  "crop": "fixed centered 520 x 520 pixels from each selected 696 x 520 TIFF",
+  "gamma": 0.8,
+  "nominal_50_um_scale_bar_pixels": 76.21951219512195,
+  "nominal_pixel_size_um": 0.656,
+  "per_image_metric_manifest": "figure_source_data/main_fig2_site_selection_image_metrics.csv",
+  "pooled_percentiles": [
+    0.5,
+    99.9
+  ],
+  "purpose": "display-only site selection and composite rendering",
+  "rgb_assignment": {
+    "B": "W1 DNA",
+    "G": "W4 AGP",
+    "R": "W3 RNA"
+  },
+  "score_manifest": "figure_source_data/main_fig2_site_selection_scores.csv",
+  "selected_raw_manifest": "figure_source_data/main_fig2_selected_raw_asset_manifest.csv",
+  "site_selection_blindness": "Post hoc display QC uses only fixed-transform W1/W3/W4 pixels. It does not use predicted or realized gains. The chosen common site is applied to all eight role images and is not biological evidence.",
+  "site_selection_objective": "lexicographically minimize (maximum 8-connected near-black component fraction across eight images, maximum outer-edge bright-or-blue artifact fraction across eight images, site index)",
+  "site_selection_population": "one common site index from sites 1--6, evaluated across all eight frozen exemplar-role wells"
+}

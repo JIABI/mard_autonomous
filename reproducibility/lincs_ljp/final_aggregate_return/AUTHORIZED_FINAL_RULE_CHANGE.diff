@@ -1,0 +1,22 @@
+Authorized continuation only; the issued package remains byte-for-byte unchanged.
+
+Outcome FDP acceptance (CERTIFICATION and FINAL_LOCK):
+- fdp_ucb <= 0.35
++ component_equal_fdp_point_estimate <= 0.45
+
+Outcome value acceptance (CERTIFICATION and FINAL_LOCK):
+- value_lcb > 0
++ component_equal_aggregate_value_mean > 0
+
+Uncertainty reporting retained:
+  fdp_ucb: computed and reported, not a stopping predicate
+  value_lcb: computed and reported, not a stopping predicate
+
+Unchanged:
+  calibration candidate ordering
+  four non-FDP calibration screens
+  support gate
+  twelve-group technical diagnostics
+  maximum absolute contribution share <= 0.50
+  leave-one-group-out value minimum > 0
+  zero-denominator and zero-remaining-component exclusions

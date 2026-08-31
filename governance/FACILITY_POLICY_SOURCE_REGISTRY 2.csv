@@ -1,5 +1,0 @@
-source_id,url,access_date,snapshot_sha256,status
-DS05,https://www.synchrotron-soleil.fr/en/users/current-call-proposals/beamtime-availability-and-partition,2026-07-20,338fc04ad1bc84e0bc7f56181b4bda4a550438d68932cd79aea8ea3456a9a39d,PASS_CITE_ONLY
-DS06,https://www-ssrl.slac.stanford.edu/ssrl/web/node/28,2026-07-20,22ef4d57cd7f0399fbf5df392e0069352c5add9fd8b1ac5c352c87f98dad171a,PASS_CITE_ONLY
-DS07,https://www.aps.anl.gov/files/APS-sync/centraldocs/policy_procedures/user/docs/APS_1700813.pdf,2026-07-20,fd6a0830d7a102950634943f953346434c74ddfc373ca014e06e2d517810d813,PASS_CITE_ONLY
-DS08,https://www.bnl.gov/nsls2/docs/pdf/proprietaryresearchpolicyandprocedure.pdf,2026-07-20,c20b78d7ad41ae832212bf3834a2858be8eeb9cf612ee94f22ab187ebb1d459b,PASS_CITE_ONLY

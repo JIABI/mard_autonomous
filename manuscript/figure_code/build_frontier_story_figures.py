@@ -9,6 +9,7 @@ the six assignments frozen at c=0.02. It does not retrain or reselect a gate.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import shutil
@@ -25,17 +26,14 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIGS = ROOT / "figs_v2"
-OVERLEAF_FIGS = ROOT / "OVERLEAF_SUBMISSION_FINAL" / "figs_v2"
 SOURCE = ROOT / "figure_source_data"
-WORK = ROOT / "working" / "frontier_story_figures"
-COST_WORK = ROOT / "working" / "cpg0012_cost_sweep"
+BUILD = ROOT / "build" / "frontier_story_figures"
+FIGS = BUILD
+WORK = BUILD / "working"
 
 FORMAL_FIG2 = FIGS / "main_fig2_cell_painting_authorization.pdf"
 BASE_FIG2 = SOURCE / "main_fig2_cell_painting_authorization_pre_frontier.pdf"
 COMPARATORS = SOURCE / "main_fig6d_cpg0012_comparators.csv"
-# The compact, post-hoc sensitivity records are bundled as figure source data
-# so the public rebuild does not depend on an author's working directory.
 VALUE_GRID = SOURCE / "supp_fig_cpg0012_fixed_assignment_cost_value.csv"
 CROSSINGS = SOURCE / "supp_fig_cpg0012_fixed_assignment_cost_crossings.csv"
 
@@ -292,9 +290,8 @@ def build_panel_b() -> Path:
 
 
 def replace_panel_b(panel_pdf: Path) -> None:
-    SOURCE.mkdir(parents=True, exist_ok=True)
     if not BASE_FIG2.exists():
-        shutil.copy2(FORMAL_FIG2, BASE_FIG2)
+        raise FileNotFoundError(f"missing pinned pre-frontier source PDF: {BASE_FIG2}")
 
     base = fitz.open(BASE_FIG2)
     overlay = fitz.open(panel_pdf)
@@ -310,8 +307,6 @@ def replace_panel_b(panel_pdf: Path) -> None:
     base.close()
     overlay.close()
     shutil.copy2(temp, FORMAL_FIG2)
-    OVERLEAF_FIGS.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(temp, OVERLEAF_FIGS / FORMAL_FIG2.name)
 
     final = fitz.open(temp)
     svg = final[0].get_svg_image(text_as_path=False)
@@ -336,10 +331,6 @@ def build_cost_source_records() -> tuple[pd.DataFrame, pd.DataFrame]:
     values["additional_wells_authorized"] = values["display_method"].map(well_map)
     crossings["display_method"] = crossings["method"].map(DISPLAY)
     crossings["additional_wells_authorized"] = crossings["display_method"].map(well_map)
-    value_source = SOURCE / "supp_fig_cpg0012_fixed_assignment_cost_value.csv"
-    crossing_source = SOURCE / "supp_fig_cpg0012_fixed_assignment_cost_crossings.csv"
-    values.to_csv(value_source, index=False)
-    crossings.to_csv(crossing_source, index=False)
     return values, crossings
 
 
@@ -476,7 +467,7 @@ def build_cost_figure() -> None:
     axb.set_ylim(0.0195, 0.0455)
     axb.set_xticks([0, 5, 10, 15, 20, 25])
     axb.set_yticks([0.02, 0.03, 0.04])
-    axb.set_xlabel("Additional wells assigned (× 10³)")
+    axb.set_xlabel("Additional wells authorized (× 10³)")
     axb.set_ylabel("Bundle cost at value-LCB zero crossing")
     axb.set_title("Fewer wells raise cost tolerance", loc="left", fontweight="bold")
     axb.grid(axis="y", color=LIGHT, lw=0.5, alpha=0.8)
@@ -489,12 +480,6 @@ def build_cost_figure() -> None:
     stem = FIGS / "supp_fig_cpg0012_fixed_assignment_cost_sensitivity"
     export_matplotlib(fig, stem)
     plt.close(fig)
-    OVERLEAF_FIGS.mkdir(parents=True, exist_ok=True)
-    for suffix in [".pdf", ".svg", ".png", "_grayscale.png"]:
-        shutil.copy2(
-            stem.parent / f"{stem.name}{suffix}",
-            OVERLEAF_FIGS / f"{stem.name}{suffix}",
-        )
 
 
 def pdf_font_audit(path: Path) -> dict[str, object]:
@@ -556,9 +541,6 @@ def write_qa() -> None:
         },
         "main_fig2": {
             "formal_pdf_sha256": sha256(FORMAL_FIG2),
-            "overleaf_pdf_sha256": sha256(OVERLEAF_FIGS / FORMAL_FIG2.name),
-            "formal_and_overleaf_match": sha256(FORMAL_FIG2)
-            == sha256(OVERLEAF_FIGS / FORMAL_FIG2.name),
             "base_pdf_sha256": sha256(BASE_FIG2),
             "opal": {
                 "coverage": float(opal["activation_coverage"]),
@@ -575,7 +557,7 @@ def write_qa() -> None:
             "panel_b_axes": {
                 "x": "linear false-activation one-sided 95% UCB",
                 "y": "linear executed-value nominal 95% BCa LCB",
-                "bubble_area": "additional wells assigned",
+                "bubble_area": "additional wells authorized",
                 "risk_band_upper": 0.075,
                 "inset_x_percent": [0, 8.5],
                 "inset_y": [-0.0002, 0.0025],
@@ -592,13 +574,6 @@ def write_qa() -> None:
         },
         "supporting_cost_figure": {
             "pdf_sha256": sha256(FIGS / "supp_fig_cpg0012_fixed_assignment_cost_sensitivity.pdf"),
-            "formal_and_overleaf_match": sha256(
-                FIGS / "supp_fig_cpg0012_fixed_assignment_cost_sensitivity.pdf"
-            )
-            == sha256(
-                OVERLEAF_FIGS
-                / "supp_fig_cpg0012_fixed_assignment_cost_sensitivity.pdf"
-            ),
             "value_rows": int(len(values)),
             "crossing_rows": int(len(crossings)),
             "cost_grid_points": int(values["cost"].nunique()),
@@ -622,7 +597,7 @@ def write_qa() -> None:
             "clipping_overlap": "PASS: fresh PDF rasters show no clipped text or data marks",
         },
     }
-    (SOURCE / "frontier_story_figure_qa.json").write_text(
+    (BUILD / "frontier_story_figure_qa.json").write_text(
         json.dumps(qa, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
@@ -651,14 +626,44 @@ two-well bundle cost. This is a post-hoc fixed-assignment sensitivity analysis.
 The registered c=0.02 strata and assignments are held fixed; no gate is
 retrained, retuned or reselected.
 """
-    WORK.mkdir(parents=True, exist_ok=True)
-    (WORK / "VISUAL_CONTRACT.md").write_text(text, encoding="utf-8")
+    BUILD.mkdir(parents=True, exist_ok=True)
+    (BUILD / "VISUAL_CONTRACT.md").write_text(text, encoding="utf-8")
+
+
+def configure_paths(source_dir: Path, build_dir: Path) -> None:
+    global SOURCE, BUILD, FIGS, WORK
+    global FORMAL_FIG2, BASE_FIG2, COMPARATORS, VALUE_GRID, CROSSINGS
+    SOURCE = source_dir.resolve()
+    BUILD = build_dir.resolve()
+    FIGS = BUILD
+    WORK = BUILD / "working"
+    FORMAL_FIG2 = FIGS / "main_fig2_cell_painting_authorization.pdf"
+    BASE_FIG2 = SOURCE / "main_fig2_cell_painting_authorization_pre_frontier.pdf"
+    COMPARATORS = SOURCE / "main_fig6d_cpg0012_comparators.csv"
+    VALUE_GRID = SOURCE / "supp_fig_cpg0012_fixed_assignment_cost_value.csv"
+    CROSSINGS = SOURCE / "supp_fig_cpg0012_fixed_assignment_cost_crossings.csv"
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--source-dir",
+        type=Path,
+        default=ROOT / "figure_source_data",
+        help="Directory containing the compact figure source records",
+    )
+    parser.add_argument(
+        "--build-dir",
+        type=Path,
+        default=ROOT / "build" / "frontier_story_figures",
+        help="Output directory; no submission files are modified",
+    )
+    args = parser.parse_args()
+    configure_paths(args.source_dir, args.build_dir)
+    if not SOURCE.is_dir():
+        raise FileNotFoundError(f"source directory does not exist: {SOURCE}")
     style()
     FIGS.mkdir(parents=True, exist_ok=True)
-    SOURCE.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
     write_contract()
     panel_pdf = build_panel_b()
@@ -670,7 +675,7 @@ def main() -> None:
             {
                 "main_fig2": str(FORMAL_FIG2),
                 "supporting_figure": str(FIGS / "supp_fig_cpg0012_fixed_assignment_cost_sensitivity.pdf"),
-                "qa": str(SOURCE / "frontier_story_figure_qa.json"),
+                "qa": str(BUILD / "frontier_story_figure_qa.json"),
             },
             indent=2,
         )

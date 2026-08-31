@@ -1,0 +1,180 @@
+{
+  "channel_limits": {
+    "W1": [
+      132.0,
+      4340.7
+    ],
+    "W3": [
+      145.0,
+      1522.0
+    ],
+    "W4": [
+      173.0,
+      1442.59375
+    ]
+  },
+  "composites": [
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K62307953-001-02-2__DECISION_TIME_BASE.png",
+      "role": "DECISION_TIME_BASE",
+      "sha256": "7540b163ff4fc5dafda8d516891cbb9c4e0d58947c247c4c00b9cc56095f3ef7",
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.000680473372781065,
+        "red": 0.0007396449704142012
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K62307953-001-02-2__AUTHORIZED_INCREMENT_1.png",
+      "role": "AUTHORIZED_INCREMENT_1",
+      "sha256": "44f533e03c22e1b326b3e5661c68cb1aa0ee1968edfa955da8d35f04545164e3",
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0010576923076923077,
+        "red": 0.0007322485207100592
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K62307953-001-02-2__AUTHORIZED_INCREMENT_2.png",
+      "role": "AUTHORIZED_INCREMENT_2",
+      "sha256": "8990ff21bc73f51db0e21f9bdb035d7b07ed2a11f3e314e2626d3f3022048eae",
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.000628698224852071,
+        "red": 0.0010465976331360946
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K62307953-001-02-2__HELDOUT_VERIFIER.png",
+      "role": "HELDOUT_VERIFIER",
+      "sha256": "d73b00942771150895fddc2e64516ec083a9cd929dabd323461ddc5fcdf2ead9",
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K55252655-001-01-2__DECISION_TIME_BASE.png",
+      "role": "DECISION_TIME_BASE",
+      "sha256": "c80b881eaa471aa26d7ee72201c1374e31782da2f03f2d0dd3f889cb02b89fa9",
+      "unit_id": "BRD-K55252655-001-01-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.0,
+        "red": 0.0
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K55252655-001-01-2__AUTHORIZED_INCREMENT_1.png",
+      "role": "AUTHORIZED_INCREMENT_1",
+      "sha256": "5effb27c8f989a8426d063805b759af74d9594195fcfe103f692e2070d413b46",
+      "unit_id": "BRD-K55252655-001-01-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 0.00021449704142011836,
+        "red": 7.026627218934911e-05
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K55252655-001-01-2__AUTHORIZED_INCREMENT_2.png",
+      "role": "AUTHORIZED_INCREMENT_2",
+      "sha256": "af227863e9edeced05cedc5f5667559cd07805a94fd2e66d8e59a5c6cea767ec",
+      "unit_id": "BRD-K55252655-001-01-2"
+    },
+    {
+      "clipped_fraction_ge_250": {
+        "blue": 0.0,
+        "green": 3.698224852071006e-06,
+        "red": 2.5887573964497042e-05
+      },
+      "output": "figure_assets/cell_painting_reference/BRD-K55252655-001-01-2__HELDOUT_VERIFIER.png",
+      "role": "HELDOUT_VERIFIER",
+      "sha256": "2da88f018d929755f7569afc4de6c195e99a89bbeb638d3a82fd7ed7834c061d",
+      "unit_id": "BRD-K55252655-001-01-2"
+    }
+  ],
+  "crop": "fixed centered 520 x 520 pixels from each 696 x 520 TIFF",
+  "gamma": 0.8,
+  "nominal_50_um_scale_bar_pixels": 76.21951219512195,
+  "nominal_pixel_size_um": 0.656,
+  "pooled_percentiles": [
+    0.5,
+    99.9
+  ],
+  "purpose": "display-only Cell Painting and chemical-structure assets",
+  "raw_source_hashes": {
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_1/site1_w1.tif": "ac499c0334c2fa27328707c2f076d95d3639cfcd23c8cab272f37177cee6e780",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_1/site1_w2.tif": "1a23689c16332596b66c567fa10ac393fd9c54946a6d773bd9eaf22d621d5b04",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_1/site1_w3.tif": "f4e597a70daa696906ee545d1a000898645d388eaac3715f05c9e915ad63d34d",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_1/site1_w4.tif": "c9679ad5e6c7d343075005cb6d89a6ac1d27d8942cffa272c832ae9a87959517",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_1/site1_w5.tif": "06d1a8280837a66c632ab13d38a7efbf2e858d616e1bd04810528ff4b3707ac5",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_2/site1_w1.tif": "a9fc83404f43a6d33a6a26f56ef2106579c4e76da52a629d092a72791ae09c7b",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_2/site1_w2.tif": "d1bcbec2060b19a9f8d3f8a6afcbb10a2dd476ed5a18296dfb6e458bff9f8dc4",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_2/site1_w3.tif": "fe2cf1f9bb55b1338b952b39cd2f0eac4fefb8d245a2b029035b35728f35916e",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_2/site1_w4.tif": "617cff27763b9bef4310c0801519507cf92de5551c950c9125b304884678dabd",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/AUTHORIZED_INCREMENT_2/site1_w5.tif": "b774300158e15568d2aeeaa035296ed3a6b0ceb4bfa7ff4bc5a24caef55bb388",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/DECISION_TIME_BASE/site1_w1.tif": "fd24d2f704f85eb8b33735355463370951af66f2f4c5998459d77152c0e193d5",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/DECISION_TIME_BASE/site1_w2.tif": "ab5b06fd3c7d5bfc9f5b32f07799c6883d7093bd5a14841436940e44cfe658c8",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/DECISION_TIME_BASE/site1_w3.tif": "3c0b65d31099558f592467a930ae67f45ec2bce41de4516d91d3e1cf13c44097",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/DECISION_TIME_BASE/site1_w4.tif": "20e89a9bef9b962477ed4400eff95b95bd7e10ff223af8b76694be9c273bd875",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/DECISION_TIME_BASE/site1_w5.tif": "df96cd297e2c48a9a5e1e574b91cafdb3d41b4698a854cad52ec881c721bdf00",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/HELDOUT_VERIFIER/site1_w1.tif": "e198fb38598dc4567b86adb27937b54bb1a5ab9da1e71810d01cbbfa8856dc3e",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/HELDOUT_VERIFIER/site1_w2.tif": "4276d83b86dc29fbf3101bf8e13c4d6b67a946a0dc261c11672997d80c546d39",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/HELDOUT_VERIFIER/site1_w3.tif": "38c9acc26bc0d4cbcb48fc273675aa46df4069eab0785c1eb209b5964825e649",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/HELDOUT_VERIFIER/site1_w4.tif": "dc6fed270ddb61bdc501b2b72a6ca2242f4712428740d930c48bc19621d73b68",
+    "figure_assets/cell_painting_raw/BRD-K55252655-001-01-2/HELDOUT_VERIFIER/site1_w5.tif": "927b604143f53bcf390b36c9458c748f44ea7bd8c8f21dbc9b029c7c76baed3a",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_1/site1_w1.tif": "1c75616d9345dbf02ff4f1456327e3c00ac2fa2e4234ecc66ce504a814128970",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_1/site1_w2.tif": "3a7ec5bde56317cfc737566ab9dfb4e406cd32aad8eceefdf29d9be8f4753509",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_1/site1_w3.tif": "e103923b7c6b4432d296764cd6fefbe7d4a2712e80c35ec0f12c0c7598cc46bc",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_1/site1_w4.tif": "e49a28864e6e6452db6171ac43ec7279c6e5525ea0f60b4f35288a2a45b6882c",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_1/site1_w5.tif": "7703f72c0b63e6a0356d9c9355ac4c2e93f16d48c54e8055df41f02cd08979fa",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_2/site1_w1.tif": "83ef4bcd034e2ecd5a97a360c6c523a8e488a8e1e3b73a638951a06ff0c28c76",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_2/site1_w2.tif": "a5ba6d5d411ee3af7ad1d1438d2b60a1ac272bc25f1e364e3ecdca3b7f2da835",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_2/site1_w3.tif": "35c5a3a87314821cba42d6dafd63de865374e037a902efa4c3c8750bcf62b322",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_2/site1_w4.tif": "a801fa54f0794c4e59d34a7476069aa65ad0153a071a84ea277b2171fc8b51fa",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/AUTHORIZED_INCREMENT_2/site1_w5.tif": "62f54d6c99a711505e9edf07a4f81e3b4b05a6eff045802163c9d03367dcccbb",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/DECISION_TIME_BASE/site1_w1.tif": "1a9465e2fc6ec5ef27c1d61ff09c8168ad0e28f4833efbb7b0973e377ff5f392",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/DECISION_TIME_BASE/site1_w2.tif": "94c5f2a101fd3d119ef00318c9988b57e01eb34977ccb1c55d55340fc9bcf9a2",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/DECISION_TIME_BASE/site1_w3.tif": "0b7f717b0243dcb281634cad9b2d33a1a42de39678aa039283471a51b0bf9668",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/DECISION_TIME_BASE/site1_w4.tif": "b94bc581204fb579e76afdbb2a219909f7eb95915d494d8cf538e429d2c6786b",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/DECISION_TIME_BASE/site1_w5.tif": "cfbf5d3fe692ab2b248c4e66503d4619ee894008417e03c6c92ece72d6696cc4",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/HELDOUT_VERIFIER/site1_w1.tif": "d911198b430e039f170a8d834910deb007728c1ebe48f3746d7315383ea57f81",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/HELDOUT_VERIFIER/site1_w2.tif": "83c429a2f1d36cb25c927f26d7f0ae8f2c5abe937a150c5a27b2bc7b9bc8e92e",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/HELDOUT_VERIFIER/site1_w3.tif": "da8fe7c1e1434792de30fa08f9d8248fc743dc9b9b5e5830f264f914b7fbe5d4",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/HELDOUT_VERIFIER/site1_w4.tif": "168cc1954ea0e8b5cc944c25196a20db179ca6b3ea34905648198271bd74bef5",
+    "figure_assets/cell_painting_raw/BRD-K62307953-001-02-2/HELDOUT_VERIFIER/site1_w5.tif": "aadb0e2623c120196c5a57c872f8e97c92f844a999c82e44b718e89898648f94"
+  },
+  "rgb_assignment": {
+    "B": "W1 DNA",
+    "G": "W4 AGP",
+    "R": "W3 RNA"
+  },
+  "structures": [
+    {
+      "png": "figure_assets/compound_structures_reference/BRD-K62307953-001-02-2.png",
+      "png_sha256": "dbcac01bf0c6d8a3434f68035b04b0750ce67533e648c481fd52e4083b789cdd",
+      "smiles": "CN1[C@H]2CC[C@H](CC(=O)Nc3cccc(F)c3)O[C@@H]2COc2ccc(NS(=O)(=O)CC(F)(F)F)cc2C1=O",
+      "svg": "figure_assets/compound_structures_reference/BRD-K62307953-001-02-2.svg",
+      "svg_sha256": "29cbd1be4aa711275b1ce01a762131c5f7d947ee94c37fd2bd27d51b6c28f2e5",
+      "unit_id": "BRD-K62307953-001-02-2"
+    },
+    {
+      "png": "figure_assets/compound_structures_reference/BRD-K55252655-001-01-2.png",
+      "png_sha256": "7d0621e60895bd0b9baa33445b11d1b2a864ac96c47fa5b1c07d0099da5eb22c",
+      "smiles": "CN1[C@H]2CC[C@@H](CC(=O)NCc3ccccc3Cl)O[C@@H]2COc2ccc(NC(=O)Nc3cccc(C)c3)cc2C1=O",
+      "svg": "figure_assets/compound_structures_reference/BRD-K55252655-001-01-2.svg",
+      "svg_sha256": "4f6dce11b6518239ca1bf5e88202f0d3d82f9ad8cba81d76a3a86de6d1b549cd",
+      "unit_id": "BRD-K55252655-001-01-2"
+    }
+  ]
+}

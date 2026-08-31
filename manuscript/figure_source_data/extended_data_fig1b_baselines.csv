@@ -1,0 +1,5 @@
+stage,contrast
+E1 / fold-$K_0$,0.005549
+greedy / fold-$K_0$,0.011946
+selector / fold-$K_0$,0.012047
+selector / fixed $K=2$,-0.000814

@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opal-adaptive-experiment-certification"
-version = "1.2.0"
-description = "Testing when adaptive data acquisition can replace fixed measurement plans"
+version = "1.3.0"
+description = "Held-out evidence resolves follow-up measurement decisions in biological screens"
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.11"
 authors = [
   {name = "Jia Bi"},

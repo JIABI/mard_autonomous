@@ -1,20 +1,42 @@
 # Public GitHub release notes
 
+## Version 1.3.0 — Science Advances submission release
+
+This release aligns the public code tree with the manuscript **“Held-out
+evidence resolves follow-up measurement decisions in biological screens.”** It
+adds:
+
+1. the active six-main-figure build system and the publication-facing source
+   records used by the final manuscript;
+2. all 11,265 Cell Painting assignments and outcome records used by the
+   population display, together with 40 manifest-bound raw channel TIFFs for
+   the two traceable microscopy examples;
+3. the LINCS--LJP base pipeline, all 29 calibration candidates and the
+   certification/FINAL aggregate continuation record;
+4. the complete 254-family CTRP score table and 433 measured dose-response
+   points used in the final external-archive display;
+5. one documented manuscript-figure rebuild entry point, current numeric and
+   layout QA programs, and updated data-boundary documentation;
+6. a top-level MIT License and synchronized citation/package metadata.
+
+The release does not change any frozen assignment, outcome, threshold or
+reported result. Third-party raw archives and the unavailable LINCS--LJP
+episode/component identity records remain outside the repository, as described
+in `DATA_AVAILABILITY.md`.
+
 ## Version 1.2.0 — authorization-frontier release
 
-This 10 August 2026 staging release aligns the public source tree with the
-manuscript and the evidence record published on 9 August 2026. It adds:
+This release aligns the public source tree with the manuscript and evidence
+record published on 9 August 2026. It adds:
 
-1. the final Nature Communications builders and compact source tables for all
-   seven main figures;
-2. the Main Fig. 2 risk--value frontier reconstruction under the common
+1. the Main Fig. 2 risk--value frontier reconstruction under the common
    false-activation and executed-value estimands;
-3. the post-hoc fixed-assignment cost-sensitivity analysis for all six frozen
+2. the post-hoc fixed-assignment cost-sensitivity analysis for all six frozen
    cpg0012 rules;
-4. the 80-block plate-map sensitivity analysis, including compact input
+3. the 80-block plate-map sensitivity analysis, including compact input
    ledgers, sufficient statistics, percentile and BCa summaries, and QA;
-5. pinned optional figure dependencies and portable source-relative paths;
-6. the current evidence-record DOI,
+4. pinned optional figure dependencies and portable source-relative paths;
+5. the current evidence-record DOI,
    [10.5281/zenodo.21859443](https://doi.org/10.5281/zenodo.21859443).
 
 The new sensitivity analyses leave the frozen assignments, gate and
@@ -57,9 +79,8 @@ The following publication-only changes were made after extraction:
    copy, with `OPAL_STUDY4P_TRANSCRIPT` available as an explicit override;
 4. replaced deprecated scalar Boolean inversion in `src/opal/exercise.py` with
    the behaviour-equivalent `not force_exercise` expression;
-5. excluded generated outputs, third-party raw archives, private paths or
-   credentials, caches, abandoned Remote Lab preparation code and meeting
-   materials.
+5. excluded generated outputs, third-party raw archives, credentials, private
+   seeds, caches, abandoned Remote Lab preparation code and meeting materials.
 
 Those changes did not alter any reported result, estimand, threshold, cost
 contract, fixture assignment or evidence role. The original byte-level frozen

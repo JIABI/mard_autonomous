@@ -1,0 +1,138 @@
+{
+  "cross_machine_bitwise_portability_claimed": false,
+  "distributions": {
+    "h5py": {
+      "external_console_scripts": [],
+      "internal_file_count": 104,
+      "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+      "native_file_count": 28,
+      "native_manifest_sha256": "598d7f2a9e6eb5496ee25fd9d7a629b1b7a4b3a94c92b4579bc6da441d08df66",
+      "record_tree_sha256": "74bae8435ffcc3dc11f46be3d1217510bae43ed6366c7c780041b79eb552ab39",
+      "source_wheel_archive_sha256": "42b012933a83e1a558c673176676a10ce2fd3759976a0fedee1e672d1e04fc9d",
+      "source_wheel_filename": "h5py-3.16.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "top_level_roots": [
+        "h5py",
+        "h5py-3.16.0.dist-info"
+      ],
+      "version": "3.16.0",
+      "wheel_metadata_sha256": "42add528a4cf98107b74707ece35534ead705bfa4c4dc4f374e97696858702e5",
+      "wheel_tags": [
+        "cp312-cp312-macosx_11_0_arm64"
+      ]
+    },
+    "numpy": {
+      "external_console_scripts": [
+        "../../../bin/f2py",
+        "../../../bin/numpy-config"
+      ],
+      "internal_file_count": 817,
+      "metadata_sha256": "56f003c44b0ee98d6adb1cb49f292d2ef07daaab7c7ba409ab2679c846fe6bf8",
+      "native_file_count": 19,
+      "native_manifest_sha256": "83033a3c276b335b79ede98c5a757a287dfb25f2a55531fdb8f2e6121de6a110",
+      "record_tree_sha256": "07852cda6f2f6b516208201f4edbaa2aaa8261861f5f1b6d14d6b5fddf23e338",
+      "source_wheel_archive_sha256": "a6b46587b14b888e95e4a24d7b13ae91fa22386c199ee7b418f449032b2fa3b8",
+      "source_wheel_filename": "numpy-2.1.3-cp312-cp312-macosx_14_0_arm64.whl",
+      "top_level_roots": [
+        "numpy",
+        "numpy-2.1.3.dist-info"
+      ],
+      "version": "2.1.3",
+      "wheel_metadata_sha256": "c9205a833e45c2523ee63f7e23ee099ae0a8f4ce52f5bd09a07208776c4a19eb",
+      "wheel_tags": [
+        "cp312-cp312-macosx_14_0_arm64"
+      ]
+    },
+    "scipy": {
+      "external_console_scripts": [],
+      "internal_file_count": 1424,
+      "metadata_sha256": "b1cd2c784f6e003c6c71af4c5ee57f6370ee467d17b656250d9fd38cf579d7d0",
+      "native_file_count": 112,
+      "native_manifest_sha256": "a870ca8e29f524c6d018df8396f79afe07e1ee621fb4582cf591cec22de5a972",
+      "record_tree_sha256": "5c233379c947d3d120e3f62d185b45871a42db677d2731f9c0b87918b1697f93",
+      "source_wheel_archive_sha256": "cc90d2e9c7e5c7f1a482c9875007c095c3194b1cfedca3c2f3291cdc2bc7c086",
+      "source_wheel_filename": "scipy-1.17.1-cp312-cp312-macosx_14_0_arm64.whl",
+      "top_level_roots": [
+        "scipy",
+        "scipy-1.17.1.dist-info"
+      ],
+      "version": "1.17.1",
+      "wheel_metadata_sha256": "26726246f91715a154e07973ca8a82029674ee3cba86914a77f2e47c1a566739",
+      "wheel_tags": [
+        "cp312-cp312-macosx_14_0_arm64"
+      ]
+    }
+  },
+  "interpreter": {
+    "base_executable_sha256": "f4cd716d4b54f205398bec6932cc59361b087494ca2ddb157a5e8631d4d6f863",
+    "build_identity_sha256": "72cc6486abfa80836ebc9d3bda81d5bfdab12603e9f8c965c5b6c55b8f1b9f67",
+    "byteorder": "little",
+    "framework_binary_sha256": "a480e8293d5d904fd549783bedeccc218f1cf9c5776369a855945bdaee0d39ef",
+    "framework_private_dylib_entry_count": 15,
+    "framework_private_dylib_manifest_sha256": "93eba88be0874c4b01738a6842d996d8b91f50b893aa234ac87c12efca4747bd",
+    "implementation": "CPython",
+    "launched_executable_sha256": "f4cd716d4b54f205398bec6932cc59361b087494ca2ddb157a5e8631d4d6f863",
+    "libpython_sha256": "a480e8293d5d904fd549783bedeccc218f1cf9c5776369a855945bdaee0d39ef",
+    "machine": "arm64",
+    "python": "3.12.0",
+    "stdlib_entry_count": 2541,
+    "stdlib_native_entry_count": 77,
+    "stdlib_native_manifest_sha256": "f1f3cfb36f3e71477a0b05b98af92c8f8d43c9fc55056e93aacd3024f23c6472",
+    "stdlib_tree_sha256": "57970bb7b9c86ea80e3f2df4e2492f8c55babbe868e52c442fbd4278f039a47d"
+  },
+  "load_policy": {
+    "dont_write_bytecode": true,
+    "hazardous_environment_controls_absent": true,
+    "ignore_environment": true,
+    "isolated": true,
+    "no_site": true,
+    "no_user_site": true,
+    "permitted_site_packages_top_level": [
+      "h5py",
+      "h5py-3.16.0.dist-info",
+      "numpy",
+      "numpy-2.1.3.dist-info",
+      "scipy",
+      "scipy-1.17.1.dist-info"
+    ],
+    "python_stdlib_zip_absent": true,
+    "pycache_prefix": "/dev/null",
+    "pycache_prefix_is_directory": false,
+    "pth_processed": false,
+    "safe_path": true,
+    "site_packages_derivation": "ACTIVATED_VENV_PYVENV_CFG_V1",
+    "sitecustomize_processed": false,
+    "sys_path_exact_order": true,
+    "sys_path_policy": "BASE_STDLIB_SITE_THEN_FIXED_PROJECT_V1",
+    "usercustomize_processed": false
+  },
+  "numpy_build_profile": {
+    "blas": "accelerate",
+    "canonical_config_sha256": "a1f335e32107e9700782b41fb6167e6b1414a39042e1bfa90b330cafbe1b0d30",
+    "lapack": "accelerate"
+  },
+  "official_data_required": false,
+  "operating_system": {
+    "darwin_kernel_version": "Darwin Kernel Version 23.6.0: Thu Apr 24 20:27:36 PDT 2025; root:xnu-10063.141.1.705.2~1/RELEASE_ARM64_T8103",
+    "darwin_release": "23.6.0",
+    "machine": "arm64",
+    "product_build_version": "23H626",
+    "product_version": "14.7.6",
+    "system": "Darwin"
+  },
+  "parity": {
+    "expected_sha256": "adfd490fc6c6df7ef4313f40cb6929a48d2c308ab7b58a31bdfdae9fbe531bf7",
+    "fixture": "SIGNED_ILL_CONDITIONED_NO_OFFICIAL_DATA_V1",
+    "official_data_accessed": false,
+    "required_on_each_target": true
+  },
+  "protocol_id": "LINCS_LJP_GATE1_NUMERICAL_RUNTIME_LOCK_V1_20260821",
+  "schema_version": "1.0",
+  "single_thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "status": "ISSUED_EXACT_TARGET_EMPIRICAL_PARITY_REQUIRED"
+}

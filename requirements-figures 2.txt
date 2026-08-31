@@ -1,2 +1,0 @@
-# Optional dependency used only to rebuild manuscript chemical-structure panels.
-rdkit==2026.3.5

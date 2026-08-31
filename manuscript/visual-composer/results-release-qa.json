@@ -1,0 +1,283 @@
+{
+  "status": "PASS",
+  "scope": "six-figure SA release presentation and evidence bindings",
+  "figures": {
+    "Fig. 1": {
+      "stem": "fig1_archive_decisions",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "694d88a7ce1af683517b0ab1c2f8e0c82aeda89cc6fbf741cf6cb2fd1bfb2c3c",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "fc5c1495ccf3c4e834e3fd3e3114163c5d706689a483f0b1fd592a12841f5b62",
+        "png": "095acacb0ad4e24662438b6c22b695e91370444943600322e8972fdbb38a1c98",
+        "grayscale": "5d47245871ac745a2a8a58efc239cd2a2c8011f9234c2c18365123d57553308b"
+      }
+    },
+    "Fig. 2": {
+      "stem": "fig2_cell_painting",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "81725856fdfb091125aace4e4245bf2da8f1eec26db43a78c66cfc206466c460",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "74faa0a979d720329097ae9126ab7450a1cfa4a8ad54c6fd978afbea2fba1cd4",
+        "png": "727755d73ba3cc88e7193c05e81964edb618a65b2ae375f54218ea57511df601",
+        "grayscale": "72bea595074b2624aa704207980c6f163d354f1422c8a3451d215cd76c312e10"
+      }
+    },
+    "Fig. 3": {
+      "stem": "fig3_evidence_boundary",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "06f182556ece6e785b8b9c2df8453e4fbac73533e784e9d0e118b59d9b4c4b9c",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "4ae8fa8a39fba45f578a0094f38d327d0949843636cf7b60ecc5363fa14b7844",
+        "png": "480f8fe978954c0dfbd3fd8348ee8ee07bcf246062f42603b3fd5992fb266465",
+        "grayscale": "47ebbe38b89cceddb35da088863697dcfc3846eeb087b4cdb962c00cd8895aed"
+      }
+    },
+    "Fig. 4": {
+      "stem": "fig4_executed_value",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "7a1c79299078c4a2ecf5b97c2e85aebd71f05b850e613b814f083bc6989b7bd6",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "59b93906937902d0148bcf8c4acbe34ec1162bdea93a7fc3d207870955f0453f",
+        "png": "49835defc81df2c9adb047e2465548ba7e8838cd28b2e0e42ed636d8ae80bfb2",
+        "grayscale": "8b643d249c69cd5f3b0db44c4bde0a3821652e85a7f704d78228cdfe5938311a"
+      }
+    },
+    "Fig. 5": {
+      "stem": "fig5_lincs_ljp",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "00e593cb4be769b170db5091d8d73610210da840372d67707744fad5d05aa828",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "4cc88ab8e57c90b75260bf89dfd35d3f763670daa7c38e7783ef35346cfde758",
+        "png": "abfd0c77ee8403b8a08aa65d1268dc2bef70a9daf8274c666a1ceba7896d0e96",
+        "grayscale": "0a7b102db908995f3239bd5886fcccc6101676fa72fdb1157d0e755bea2cce23"
+      }
+    },
+    "Fig. 6": {
+      "stem": "fig6_ctrp",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "b413d2db530304905303ce9f031ae573d7bf869ee20f87b687133ac9bf09df0a",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "b8cef87d87a90d23f3a98e0727e218492f8d984b3416d2d3cb08066782b8d0b6",
+        "png": "bf19cb5d434a43160a47d78aeeb784a876e0c57cac57f05596df0215c2cf1e83",
+        "grayscale": "35d657c0ba499bb12e2df98b61794c279006fe3c0bc93bdce5bf11352c9ba361"
+      }
+    },
+    "Fig. S4": {
+      "stem": "supp_fig_finite_campaign_diagnostics",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "6872abe17d242e3afb4ddc52032c2c5ed47da17eb2b9d506a09c64a894dc21b1",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "73cfa8c9d472d7dcfa1fb1a1107b285425cd6272c057118c813818d2c04deae8",
+        "png": "db257415ae4e59c78fdee0352baf085b5d077aa25298ad063389e64c9e0ea554",
+        "grayscale": "b24f6432920b3c1455104f9e3cf00078020229ee458232f85fa86efcb21ad9c3"
+      }
+    },
+    "Fig. S5": {
+      "stem": "fig5_finite_campaign",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "464cf6f5b9997d5c291d0e734984ac84fd2382e2ba7201cdf81e0fc8b6f8843a",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "2bbf940841a3d1beed9d020c3db396ce93cb088e391fdfd7eb81690c50e0b25d",
+        "png": "48c0d62e6505ab87176c8f9711f4f4dd1f5d262ed645d7a503b79d42556204ed",
+        "grayscale": "02bf0471d7fbb05fa48ad1ac9df74b1b74018391d2011451e9dc2bbbda1891dc"
+      }
+    },
+    "Fig. S7": {
+      "stem": "supp_fig_risk_validation",
+      "canvas_inches": [
+        7.2,
+        6.45
+      ],
+      "pdf_sha256": "0c97149002c576b66147696e07958fd055f1941d484bbe762acb8dc4d4afecd2",
+      "font_subtypes": [
+        "/Type0"
+      ],
+      "minimum_text_pt": 7.0,
+      "export_profile": "full-local",
+      "companion_sha256": {
+        "svg": "cd35f4411db4763a898008f2293bb5d622d97c6538f1630ee42102aa94499af4",
+        "png": "5b73357ed739099a98d4f7308557502273785cf28d01516feff678cb49dfa8c9",
+        "grayscale": "f2216bbdd0d22adaff1e7032d1f335ba2fe96f55e91612013e51c1f26e9da64b"
+      }
+    }
+  },
+  "architecture": {
+    "main_figure_count": 6,
+    "supplementary_figure_count": 13,
+    "supplementary_figure_environments": 14,
+    "main_figure_order": [
+      "fig1_archive_decisions.pdf",
+      "fig2_cell_painting.pdf",
+      "fig3_evidence_boundary.pdf",
+      "fig4_executed_value.pdf",
+      "fig5_lincs_ljp.pdf",
+      "fig6_ctrp.pdf"
+    ],
+    "new_supplementary_diagnostics": [
+      "supp_fig_finite_campaign_diagnostics",
+      "fig5_finite_campaign",
+      "supp_fig_risk_validation"
+    ],
+    "compiled_figure_number_maps": {
+      "main": {
+        "fig:archive_decisions": "1",
+        "fig:cpg_target_authorization": "2",
+        "fig:n_alpha_boundary": "3",
+        "fig:selector_frontier": "4",
+        "fig:lincs_ljp": "5",
+        "fig:ctrp": "6"
+      },
+      "supplementary": {
+        "fig:ed_estimand": "S1",
+        "fig:ed_architecture": "S2",
+        "fig:ed_coverage": "S3",
+        "fig:finite_campaign_diagnostics": "S4",
+        "fig:finite_campaign_values": "S5",
+        "fig:ed_finite_economics": "S6",
+        "fig:risk_validation": "S7",
+        "fig:ed_d6_calibration_heterogeneity": "S8",
+        "fig:ed_d6_comparators": "S9",
+        "fig:ed_constructibility": "S10",
+        "fig:ed_ctrp": "S11",
+        "fig:cpg_real_data_validation": "S12",
+        "fig:cpg_cost_sensitivity": "S13"
+      }
+    },
+    "fresh_build_figure_inputs": {
+      "main": [
+        "fig1_archive_decisions.pdf",
+        "fig2_cell_painting.pdf",
+        "fig3_evidence_boundary.pdf",
+        "fig4_executed_value.pdf",
+        "fig5_lincs_ljp.pdf",
+        "fig6_ctrp.pdf"
+      ],
+      "supplementary": [
+        "extended_data_fig1_estimand_audit.pdf",
+        "extended_data_fig2_architecture_diagnostics.pdf",
+        "extended_data_fig3_exact_coverage.pdf",
+        "extended_data_fig4_finite_economics.pdf",
+        "extended_data_fig5_d6_calibration_heterogeneity.pdf",
+        "extended_data_fig6_risk_comparators.pdf",
+        "extended_data_fig7_ctrp_diagnostics.pdf",
+        "extended_data_fig8_study4p_constructibility.pdf",
+        "fig5_finite_campaign.pdf",
+        "supp_fig_cpg0012_fixed_assignment_cost_sensitivity.pdf",
+        "supp_fig_finite_campaign_diagnostics.pdf",
+        "supp_fig_risk_validation.pdf",
+        "supp_fig_s10_cell_painting_real_data_validation.pdf"
+      ]
+    },
+    "compiled_pdf_copies": {
+      "main.pdf": "dcb5e9995a6a7a2706656b8a0fee2dc37d17294b53d26e9b6345a8542371ecb7",
+      "supplementary.pdf": "0b8a44c605e4ef8f6e8e6e6127f76c8fe4f61a7e379b8aa3d342527ea8486840",
+      "cover_letter.pdf": "d827d84f9573b6426b869ca7bff58181871ce00decc0af95cff8a389cd864caf"
+    }
+  },
+  "cell_painting_display_site": {
+    "candidate_sites": 6,
+    "selected_site": 5,
+    "selected_raw_channels": 40,
+    "selected_composites": 8,
+    "displayed_channels": [
+      "DNA",
+      "ER",
+      "RNA",
+      "AGP",
+      "Mito"
+    ],
+    "selection_basis": "fixed display-only pixel QC; no predicted or realized gain"
+  },
+  "annotations": {
+    "status": "PASS",
+    "checked_main_svgs": 6
+  },
+  "text_collision_qa": {
+    "figures": {
+      "fig1_archive_decisions": {
+        "exported_text_collisions": 0
+      },
+      "fig2_cell_painting": {
+        "exported_text_collisions": 0
+      },
+      "fig4_executed_value": {
+        "exported_text_collisions": 0
+      },
+      "fig5_lincs_ljp": {
+        "exported_text_collisions": 0
+      },
+      "fig6_ctrp": {
+        "exported_text_collisions": 0
+      }
+    },
+    "status": "PASS",
+    "verification_mode": "recomputed from formal SVGs"
+  },
+  "publication_source_values": "staged CSV/JSON evidence compared with locked values by validate_publication_values.py",
+  "cross_document_scope": "figure numbering, build inputs, file hashes and required source/citation bindings",
+  "no_model_refit": true
+}

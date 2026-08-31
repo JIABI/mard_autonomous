@@ -5,13 +5,31 @@
 Frozen result ledgers, exact certificates, validation reports, manuscript
 figure-source tables and the result-to-source map are deposited separately as:
 
-> **OPAL: evidence and source data for Testing when adaptive data acquisition
-> can replace fixed measurement plans**
+> **OPAL: evidence and source data for Held-out evidence resolves follow-up
+> measurement decisions in biological screens**
 
 Zenodo DOI: <https://doi.org/10.5281/zenodo.21859443>.
 
 Reproducible analysis code is available at
 <https://github.com/JIABI/mard_autonomous>.
+
+Author-generated software is released under the MIT License. The software
+licence does not extend to third-party datasets or visual assets, which retain
+their original terms and are governed by the redistribution boundaries below.
+
+## LINCS--LJP
+
+- LINCS L1000 profiles: GEO accession `GSE70138`
+- Matched growth-rate resource: Niepel et al., 2017
+- Publication-facing aggregate evidence: Zenodo record 21859443
+
+The Zenodo record contains all 29 calibration candidates, certification and
+FINAL aggregate results, final-continuation records and the base analysis
+pipeline. The independent execution returned only preregistered aggregate
+records. The 4,049-row derived episode table and perturbation-component
+identity list were not transferred to the manuscript authors and therefore
+are not redistributed here; the third-party raw records remain available from
+their source repositories.
 
 ## Cancer Therapeutics Response Portal
 
@@ -39,6 +57,15 @@ evidence record contains author-generated partitions, the frozen target gate
 and model manifest, 11,265 sealed pre-outcome assignments, derived final
 outcomes, a common-contract comparator table and a read-only 46-check audit.
 
+For transparent reconstruction of the two microscopy examples, the repository
+does redistribute exactly 40 manifest-bound raw channel TIFFs (2 compounds ×
+4 replicate roles × 5 channels) from the Cell Painting Gallery. The Gallery
+releases its data under CC0 1.0 Universal. Source URLs, object metadata and
+SHA-256 values are recorded in
+`manuscript/figure_source_data/main_fig2_selected_raw_asset_manifest.csv`.
+This bounded visual subset is not the cpg0012 profile archive or the complete
+image collection.
+
 ## Causal Chambers
 
 - Repository: <https://github.com/juangamella/causal-chamber>
@@ -52,5 +79,6 @@ compatibility manifests, proxy mappings, replay audits and session summaries.
 ## Redistribution boundary
 
 No credential, patient-level record, private facility trace, Remote Lab
-observation or third-party raw CTRP, cpg0012 or Causal Chambers archive is
-included in this source repository.
+observation or complete third-party raw LINCS, CTRP, cpg0012 or Causal Chambers
+archive is included in this source repository. The sole raw-measurement
+exception is the 40-file CC0 Cell Painting visual subset documented above.

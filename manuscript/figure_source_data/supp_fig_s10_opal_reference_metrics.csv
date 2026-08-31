@@ -1,0 +1,2 @@
+method,n_primary,n_active,activation_coverage,mean_executed_gain_worst_case,executed_value_95_bca_lcb,additional_wells_authorized
+opal_v5_final_test,11265,595,0.0528184642699,0.00194819019851,0.0012286264303,1190
