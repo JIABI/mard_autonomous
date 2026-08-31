@@ -24,12 +24,20 @@ their original terms and are governed by the redistribution boundaries below.
 - Publication-facing aggregate evidence: Zenodo record 21859443
 
 The Zenodo record contains all 29 calibration candidates, certification and
-FINAL aggregate results, final-continuation records and the base analysis
-pipeline. The independent execution returned only preregistered aggregate
-records. The 4,049-row derived episode table and perturbation-component
-identity list were not transferred to the manuscript authors and therefore
-are not redistributed here; the third-party raw records remain available from
-their source repositories.
+FINAL aggregate results, the 4,049-row publication episode index, the
+105-component identity and partition map, source manifests, deterministic
+index reconstruction code, final-continuation records, frozen contracts and
+the base analysis pipeline. The independent evaluation itself returned the
+preregistered aggregate records. After that evaluation was complete, the two
+publication indexes were reconstructed deterministically from public metadata
+and the frozen matching and partition rules solely to support reproducibility;
+no model fitting, rule selection or outcome aggregation was repeated.
+
+The indexes contain public identifiers, metadata and fixed partition
+assignments. They do not redistribute L1000 expression profiles,
+growth-response values, model predictions or held-out statistics. Full
+episode-level numerical reanalysis therefore requires reacquiring the cited
+third-party inputs and running the deposited pipeline.
 
 ## Cancer Therapeutics Response Portal
 

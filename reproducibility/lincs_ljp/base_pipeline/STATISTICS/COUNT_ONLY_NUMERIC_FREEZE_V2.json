@@ -1,0 +1,75 @@
+{
+  "assumptions": {
+    "activation_information": "PRE_Z_X_AND_ALLOWLISTED_METADATA_ONLY",
+    "block_claim": "CONDITIONAL_ON_12_OBSERVED_BATCH_CELL_BLOCKS",
+    "estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+    "independent_unit": "IDENTIFIER_DEPENDENCE_COMPONENT",
+    "missing_only_generalization": "NOT_CLAIMED",
+    "outcomes_opened_for_this_freeze": false
+  },
+  "complete_case_exclusion_contract": {
+    "protocol_id": "LINCS_LJP_GATE1_COMPLETE_CASE_EXCLUSION_V2_20260820",
+    "sha256": "c6787cd5dbfc1ecfa1aab0cd361c4685ec1e9d6fc112b576a856ccfe6783c359"
+  },
+  "fdp": {
+    "alpha": 0.05,
+    "binary_any_false_sensitivity": {
+      "assumption": "CONDITIONAL_IID_BERNOULLI_COMPONENT_INDICATORS_GIVEN_FIXED_BLOCKS_AND_FROZEN_ACTIVATION_RULE",
+      "binding": false,
+      "method": "ONE_SIDED_EXACT_CLOPPER_PEARSON",
+      "surrogate": "r_g=1(F_g>0)>=q_g"
+    },
+    "evaluation_m": [
+      7,
+      10,
+      14,
+      18,
+      21
+    ],
+    "m_design": 14,
+    "m_hard": 7,
+    "method": "ONE_SIDED_KL_HOEFFDING_BOUNDED_MEAN",
+    "multiplicity": "INTERSECTION_UNION_AUTHORIZATION_EACH_BINDING_ONE_SIDED_GATE_AT_ALPHA_0.05_NOT_A_SIMULTANEOUS_95_PERCENT_CONFIDENCE_SET",
+    "no_activation": "FAIL",
+    "primary_estimand": "ACTIVATED_COMPONENT_EQUAL_MEAN_OF_Q_G",
+    "q_g": "F_g/S_g_FOR_S_g_GT_0",
+    "tau": 0.35
+  },
+  "protocol_id": "LINCS_LJP_GATE1_COUNT_ONLY_V2_20260820",
+  "schema_version": "2.0",
+  "source_gate0": {
+    "protocol_id": "LINCS_LJP_GATE0_V1_3_20260818",
+    "return_sha256": "3e26d339803625973eb2c598c9aae2778642a2881cccc5de44579d80d06347a3",
+    "safe_counts": {
+      "batch_cell_blocks": 12,
+      "batches": 2,
+      "biological_conditions": 3763,
+      "cells": 6,
+      "components": 105,
+      "direct_ids": 105,
+      "x_z_m_episodes": 4049
+    }
+  },
+  "split": {
+    "calibration": 21,
+    "certification": 21,
+    "final": 21,
+    "learn": 42,
+    "unit": "IDENTIFIER_DEPENDENCE_COMPONENT"
+  },
+  "value": {
+    "alpha": 0.05,
+    "cost_c_star": 0.02,
+    "delta": 0.0,
+    "gain_definition": "ABS_ERROR_PRED_X_MINUS_ABS_ERROR_PRED_XZ",
+    "gain_max": 2.0,
+    "gain_min": -2.0,
+    "inactive_episode_value": 0.0,
+    "method": "ONE_SIDED_HOEFFDING_ALL_COMPONENT_MEAN",
+    "outcome_and_prediction_clip": {
+      "lower": -1.0,
+      "upper": 1.0
+    },
+    "primary_estimand": "EQUAL_COMPONENT_MEAN_OF_ALL_ELIGIBLE_EPISODE_NET_VALUE_WITH_INACTIVE_ZERO"
+  }
+}

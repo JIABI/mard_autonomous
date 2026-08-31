@@ -1,36 +1,43 @@
-# LINCS–LJP reviewer-facing reproducibility material
+# LINCS–LJP aggregate evidence and code provenance
 
-This directory preserves the analysis code and publication-facing outputs
-available in the manuscript workspace for the LINCS–LJP evaluation.
+This directory contains the publication-facing evidence available for the
+LINCS–LJP evaluation:
 
-- `base_pipeline/` contains the source acquisition, restoration, frame
-  construction, component-disjoint splitting, modeling, calibration,
-  evaluation, return-contract, and test code used by the base workflow.
-- `final_aggregate_return/` contains the separately authorized final aggregate
-  continuation, its rule change, access receipts, artifact bindings, report,
-  and integrity manifest.
-- `lincs_calibration_candidates_publication.csv` contains all 29 calibration
-  candidates shown in the figure.
-- `lincs_partition_aggregates_publication.json` contains the calibration,
-  certification, and final aggregates reported in the manuscript.
+- `lincs_calibration_candidates_publication.csv`: all 29 calibration
+  candidates shown in the external-regime figure;
+- `lincs_partition_aggregates_publication.json`: calibration, certification,
+  and FINAL aggregates reported in the manuscript;
+- `public_indexes/lincs_ljp_episode_index.csv`: one row for each of the 4,049
+  complete-case episodes, with public identifiers, component membership and
+  the frozen partition assignment;
+- `public_indexes/lincs_ljp_component_map.csv`: the 105 perturbation-identity
+  components, public structure identifiers, frozen partitions and episode
+  counts;
+- `public_indexes/build_lincs_public_indexes.py`, the schema, validation JSON
+  and checksum manifest: deterministic reconstruction and verification of the
+  two publication indexes from public metadata;
+- `final_aggregate_return/`: final rule, aggregate return, access receipts,
+  artifact bindings, status, report, and the public-release sanitation note;
+  and
+- `base_pipeline/`: source acquisition, frame construction, component-disjoint
+  splitting, modeling, calibration, evaluation, return-contract code and the
+  issued data, model, science and statistical freeze contracts.
 
-The third-party LINCS expression files and matched growth-response source are
-not redistributed here. The independent execution returned only the
-preregistered aggregate records; the 4,049-row derived episode table and the
-105-component identity list were not transferred to the manuscript authors.
-They are therefore unavailable for redistribution and are not silently
-reconstructed here. This boundary is stated in the manuscript,
-`DATA_AVAILABILITY.md` and the companion Zenodo record.
+The evaluation used 4,049 complete-case episodes from 105 perturbation-identity
+components, partitioned by whole component into 42 LEARN, 21 CALIBRATION, 21
+CERTIFICATION, and 21 FINAL components. The final rule selected all 860 FINAL
+episodes. Component-equal FDP was 0.3991737098879956 under the final point
+criterion of 0.45, and component-equal mean value was 0.042949006074458625.
 
-Accordingly, this directory supports code inspection, validation of the 29
-calibration rows and verification of the reported partition-level aggregates.
-It does not claim episode-level reproduction from records that the authors do
-not possess.
+The two indexes were reconstructed after the independently executed evaluation
+from the cited public metadata and the issued deterministic matching and
+partition rules. They contain no L1000 expression values, growth-response
+outcomes, predictions, calibration statistics, certification values or FINAL
+values. Their construction did not refit a model, select a rule or recompute
+an outcome aggregate.
 
-`final_aggregate_return/run_authorized_final_continuation.py` is a sanitized
-publication copy of the executed continuation runner. Its original
-host-specific absolute workspace locator was replaced by the environment
-variable `OPAL_LINCS_CONTINUATION_WORKSPACE`; the decision module, rule diff,
-aggregate values and access receipts were not changed. The original executed
-runner SHA-256 was
-`ca37afe9b4d90db3ad1b7d1c272e038d8b95db8bc7287997f5e73d50312d2d8e`.
+Third-party source files and the remote host's 5.8-GB GCTX are not included.
+Reanalysis from episode-level values therefore requires reacquiring the cited
+public inputs and running the deposited workflow. The archived
+final-continuation runner contains a public placeholder for its original
+remote-host path and is retained as execution provenance.

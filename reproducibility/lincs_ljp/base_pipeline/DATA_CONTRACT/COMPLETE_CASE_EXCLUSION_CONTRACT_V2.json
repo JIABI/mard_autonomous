@@ -1,0 +1,78 @@
+{
+  "access_state": {
+    "certification_outcomes_access": "UNOPENED",
+    "development_outcomes_access": "UNOPENED",
+    "final_outcomes_access": "UNOPENED",
+    "frozen_before_gate1_outcome_access": true,
+    "outcome_values_used_to_define_this_contract": false
+  },
+  "claim_ceiling": {
+    "applies_only_within_complete_xzm_frame": true,
+    "conditional_on_m_observability": true,
+    "missing_at_random_claim": false,
+    "missingness_robustness_claim": false,
+    "transport_to_xz_only_ids": false,
+    "transportability_claim": false
+  },
+  "excluded_xz_without_m": {
+    "action_authorized": false,
+    "components": 2,
+    "cross_source_candidate_inventory_direct_ids": 1,
+    "direct_ids": 2,
+    "episodes": 70,
+    "identifiers_returned": false,
+    "overlap_with_primary_components": 0,
+    "overlap_with_primary_direct_ids": 0,
+    "partitioned": false,
+    "registry_authorized": false,
+    "role": "DESCRIPTIVE_OUT_OF_ESTIMAND_LIMITATION",
+    "sensitivity_authorized": false,
+    "signature_only_direct_ids": 1
+  },
+  "estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+  "frame_expansion": {
+    "extended_4119_episode_frame": "FORBIDDEN",
+    "primary_plus_excluded_direct_id_universe": "FORBIDDEN",
+    "primary_universe_expansion_to_107": false
+  },
+  "primary_complete_case_estimand": {
+    "component_count": 105,
+    "component_structure": "SINGLETON",
+    "direct_id_count": 105,
+    "episode_count": 4049,
+    "frame_definition": "EXACT_X_Z_M_OBSERVABLE_EPISODES_IN_THE_FROZEN_GATE0_PRIMARY_FRAME",
+    "partition_assignment": {
+      "CALIBRATION": 21,
+      "CERTIFICATION": 21,
+      "FINAL_LOCK": 21,
+      "LEARN": 42
+    },
+    "primary_fdp_estimand_unchanged": true,
+    "primary_support_rules_unchanged": true,
+    "primary_value_estimand_unchanged": true
+  },
+  "primary_totals": {
+    "components": 105,
+    "direct_ids": 105,
+    "episodes": 4049
+  },
+  "primary_stage_time_unevaluability": {
+    "inactive_any_e_net_value": 0.0,
+    "scope": "LOCKED_PRIMARY_CERTIFICATION_AND_FINAL_LOCK_EPISODES_ONLY",
+    "selected_e0_false_indicator": 1,
+    "selected_e0_gross_gain": -2.0,
+    "selected_e0_net_value": -2.02,
+    "status": "UNCHANGED_LEAST_FAVOURABLE_RULE"
+  },
+  "protocol_id": "LINCS_LJP_GATE1_COMPLETE_CASE_EXCLUSION_V2_20260820",
+  "schema_version": "2.0",
+  "missing_only_generalization": "NOT_CLAIMED",
+  "source_evidence": {
+    "gate0_protocol_id": "LINCS_LJP_GATE0_V1_3_20260818",
+    "gate0_return_sha256": "3e26d339803625973eb2c598c9aae2778642a2881cccc5de44579d80d06347a3",
+    "gate1_v12_terminal_safe_return_sha256": "261fc45dc882e0146a3ad99f8cf0920e7d380c560fecc45cd01dc7d77e204d18",
+    "gate1_v12_terminal_stage": "STRUCTURAL",
+    "gate1_v12_terminal_route": "STOP_STRUCTURAL_CONTRACT",
+    "scientific_gate": "NOT_ASSESSED"
+  }
+}

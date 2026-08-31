@@ -1,0 +1,762 @@
+{
+  "access_state": {
+    "component_membership_viewed_by_analysis_team": false,
+    "gr_endpoint_field_indexed_for_contract_authoring": false,
+    "gr_endpoint_reduction_executed_for_contract_authoring": false,
+    "gr_source_file_bytes_accessed_for_contract_authoring": false,
+    "l1000_matrix_content_accessed_for_contract_authoring": false,
+    "outcome_access_authorized_by_this_file": false
+  },
+  "acquisition_model": {
+    "calibration_training_partition": "CALIBRATION_ONLY",
+    "final_refit": "SELECT_LAMBDA_BY_7_FOLD_COMPONENT_CV_THEN_REFIT_ALL_21_CALIBRATION_COMPONENTS",
+    "input_features": [
+      "FROZEN_3H_LANDMARK_PROFILE_X",
+      "CLIPPED_LEARN_FITTED_X_ONLY_PREDICTION",
+      "LOG10_POSITIVE_DOSE",
+      "CELL_LINE_ONE_HOT",
+      "LJP_BATCH_ONE_HOT"
+    ],
+    "learner": "COMPONENT_EQUAL_WEIGHTED_RIDGE_WITH_UNPENALIZED_INTERCEPT",
+    "nested_oof": {
+      "inner_folds_per_outer_training_set": 6,
+      "outer_folds": 7,
+      "outer_held_out_components_per_fold": 3,
+      "purpose": "CREATE_CALIBRATION_SCORES_WITHOUT_USING_EACH_COMPONENTS_OWN_TARGET"
+    },
+    "pre_action_only": true,
+    "score_clip": {
+      "lower": -2.02,
+      "upper": 1.98
+    },
+    "target": "ABS_ERROR_CLIPPED_PRED_X_MINUS_ABS_ERROR_CLIPPED_PRED_XZ_MINUS_0.02",
+    "target_range": {
+      "lower": -2.02,
+      "upper": 1.98
+    }
+  },
+  "baselines": {
+    "budget_match_tie_hmac_key_template_utf8": "LINCS_LJP_GATE1_BASELINE_TIE_V1_20260818|{BASELINE_ID}",
+    "budget_matched_diagnostics": [
+      {
+        "hash_key_template_utf8": "LINCS_LJP_GATE1_RANDOM_BASELINE_V1_20260818|{REPLICATE_000_TO_099}",
+        "id": "HASH_RANDOM_MATCHED_100",
+        "ranking": "ASCENDING_HMAC_SHA256_OVER_CANONICAL_EPISODE_BYTES",
+        "replicates": 100,
+        "replicate_aggregate": "MEAN_OVER_100_REPLICATES_NO_SEED_AS_INDEPENDENT_UNIT",
+        "training": "NONE"
+      },
+      {
+        "id": "X_ERROR_RISK_MATCHED",
+        "inputs": "PRIMARY_PREACTION_INPUTS",
+        "ranking": "DESCENDING_PREDICTED_ABS_ERROR_OF_X_ONLY_MODEL",
+        "target": "ABS(M_STAR-PX)",
+        "training": "CALIBRATION_ONLY_FROZEN_WEIGHTED_RIDGE"
+      },
+      {
+        "id": "METADATA_GAIN_MATCHED",
+        "inputs": "PX_LOGDOSE_CELL_BATCH_ONLY",
+        "ranking": "DESCENDING_PREDICTED_NET_GAIN",
+        "target": "ABS(M_STAR-PX)-ABS(M_STAR-PXZ)-0.02",
+        "training": "CALIBRATION_ONLY_FROZEN_WEIGHTED_RIDGE"
+      },
+      {
+        "id": "X_NORM_NOVELTY_MATCHED",
+        "ranking": "DESCENDING_SQUARED_L2_NORM_OF_LEARN_STANDARDIZED_X",
+        "training": "NO_OUTCOME_TRAINING"
+      }
+    ],
+    "budget_matching_rule": "WITHIN_EACH_COMPONENT_BY_BATCH_CELL_GROUP_SELECT_EXACTLY_THE_PRIMARY_ACTION_COUNT; TIES_USE_BASELINE_HMAC_OVER_CANONICAL_EPISODE_BYTES",
+    "descriptive_oracle": {
+      "category": "DESCRIPTIVE_ORACLE_NOT_DEPLOYABLE",
+      "id": "ORACLE_NET_GAIN_MATCHED",
+      "ranking": "DESCENDING_REALIZED_NET_GAIN_WITH_PRIMARY_MATCHED_BUDGET",
+      "use_for_authorization_or_selection": false
+    },
+    "registered_comparators": [
+      {
+        "action": "ACTIVATE_WHEN_PRIMARY_FITTED_NET_GAIN_SCORE_GREATER_THAN_OR_EQUAL_TO_0",
+        "authorization": "NONE",
+        "category": "NATIVE_QUANTITATIVE",
+        "id": "UNGATED_ENB",
+        "value_cost": 0.02
+      },
+      {
+        "category": "DESCRIPTIVE_LEARNED_COMPARATOR",
+        "id": "RISK_ONLY_DESCRIPTIVE_SCAN",
+        "inferential_status": "NO_ERROR_CONTROL_NO_AUTHORIZATION_AND_NO_SAFETY_CLAIM_BECAUSE_THE_CALIBRATION_ACTION_CONCENTRATION_SCREEN_IS_DATA_ADAPTIVE_AND_NO_INDEPENDENCE_THEOREM_IS_ASSERTED",
+        "no_descriptive_candidate": "USE_NEVER_Z_ZERO_ACTION_FALLBACK_WITHOUT_STOPPING_PRIMARY",
+        "score_and_threshold_family": "PRIMARY_FITTED_NET_GAIN_SCORE_AND_FROZEN_29_THRESHOLDS",
+        "selection": "DESCRIPTIVELY_SCAN_THE_FROZEN_29_THRESHOLDS_ON_CALIBRATION_FOR_EMPIRICAL_EQUAL_COMPONENT_FDP_LESS_THAN_OR_EQUAL_TO_0.35_AND_THE_FROZEN_ACTION_DISTRIBUTION_SCREEN_THEN_CHOOSE_THE_SMALLEST_NUMERIC_THRESHOLD; THIS_IS_A_COMPARATOR_DEFINITION_NOT_A_TEST",
+        "support": "DESCRIPTIVE_SAME_FROZEN_COMPONENT_EPISODE_AND_TECHNICAL_ACTION_DISTRIBUTION_SUMMARIES"
+      },
+      {
+        "applicability": "APPLICABLE_ONLY_IF_E_EQUALS_1_FOR_EVERY_CALIBRATION_PRIMARY_EPISODE_AND_BOTH_ACTION_COUNTERFACTUAL_LOSSES_ARE_AVAILABLE_INSIDE_THE_SEALED_RUNNER; OTHERWISE_DESCRIPTIVE_NOT_APPLICABLE",
+        "category": "DESCRIPTIVE_LEARNED_COMPARATOR",
+        "full_information_one_step_identity": "WITH_COMPLETE_COUNTERFACTUAL_LOSSES_THE_ONE_STEP_CORRECTION_REDUCES_TO_THE_EQUAL_COMPONENT_OBSERVED_POLICY_VALUE",
+        "id": "VALUE_ONLY_DESCRIPTIVE_SCAN",
+        "inferential_status": "NO_ERROR_CONTROL_NO_AUTHORIZATION_AND_NO_VALUE_GUARANTEE_BECAUSE_THE_CALIBRATION_ACTION_CONCENTRATION_SCREEN_IS_DATA_ADAPTIVE_AND_NO_INDEPENDENCE_THEOREM_IS_ASSERTED",
+        "no_descriptive_candidate_when_applicable": "USE_NEVER_Z_ZERO_ACTION_FALLBACK_WITHOUT_STOPPING_PRIMARY",
+        "selection": "DESCRIPTIVELY_SCAN_THE_FROZEN_29_THRESHOLDS_ON_CALIBRATION_FOR_POSITIVE_EMPIRICAL_EQUAL_COMPONENT_VALUE_AND_THE_FROZEN_ACTION_DISTRIBUTION_SCREEN_THEN_CHOOSE_MAXIMUM_EMPIRICAL_VALUE_FEWER_ACTIONS_AND_LARGER_THRESHOLD; THIS_IS_A_COMPARATOR_DEFINITION_NOT_A_TEST"
+      },
+      {
+        "action": "USE_THE_EXACT_PRIMARY_FROZEN_THRESHOLD_AND_ACTION_MAP",
+        "category": "ROUTE_ONLY_AUTHORIZATION_ABLATION",
+        "difference_from_primary": "ROUTE_LABEL_ONLY; BYPASS_THE_REPORTED_JOINT_AUTHORIZATION_ROUTE_WITH_NO_ACTION_OR_PERFORMANCE_CHANGE",
+        "id": "SHARED_SCORE_NO_JOINT_AUTHORIZATION",
+        "outcome_budget": "IDENTICAL_TO_PRIMARY_BY_CONSTRUCTION",
+        "same_action_and_performance_as_primary": true,
+        "superiority_comparison": "FORBIDDEN"
+      }
+    ],
+    "comparative_inference": "DESCRIPTIVE_ONLY_NO_ALGORITHMIC_SUPERIORITY_TEST_OR_CLAIM_IS_AUTHORIZED_BY_THIS_REGISTRY",
+    "outcome_access_budget": "ALL_LEARNED_METHODS_USE_ONLY_LEARN_FOR_OUTCOME_MODELS_AND_ONLY_CALIBRATION_FOR_POLICY_OR_GATE_SELECTION; CERTIFICATION_AND_FINAL_ARE_EVALUATION_ONLY",
+    "prediction_models": "SAME_FROZEN_PX_AND_PXZ_FOR_ALL_METHODS",
+    "resource_anchors": [
+      {
+        "category": "NATIVE_QUANTITATIVE_RESOURCE_ANCHOR",
+        "id": "NEVER_Z",
+        "rule": "USE_PX_AND_ZERO_INFORMATION_COST_FOR_ALL_EPISODES"
+      },
+      {
+        "category": "NATIVE_QUANTITATIVE_RESOURCE_ANCHOR",
+        "id": "ALWAYS_Z",
+        "rule": "USE_PXZ_AND_CHARGE_0.02_FOR_ALL_EPISODES"
+      }
+    ],
+    "sealed_counterfactual_access": "FULL_Z_M_MAY_BE_READ_ONLY_INSIDE_THE_SEALED_EVALUATOR_AFTER_ACTION_HASH; EACH_METHOD_USES_AND_PAYS_FOR_Z_ONLY_UNDER_ITS_OWN_ACTION",
+    "structural_not_applicable_native_methods": [
+      {
+        "id": "EDDI_FULL_AFA",
+        "status": "NOT_APPLICABLE",
+        "unmet_native_data_contract": "SEQUENTIAL_PARTIAL_FEATURE_ACQUISITION_STATES_FEATURE_OR_GROUP_SPECIFIC_COSTS_AND_NATIVE_GENERATIVE_IMPUTATION_TRAINING_DATA_ARE_ABSENT; Z_IS_ONE_INDISIBLE_BLOCK"
+      },
+      {
+        "id": "FULL_EVSI",
+        "status": "NOT_APPLICABLE",
+        "unmet_native_data_contract": "A_PRIOR_POSTERIOR_GENERATIVE_DECISION_MODEL_AND_EXTERNALLY_GROUNDED_ACTION_SPECIFIC_UTILITY_DISTRIBUTION_ARE_ABSENT; C_STAR_IS_A_NORMALIZED_CONVENTION"
+      },
+      {
+        "id": "SPIBB",
+        "status": "NOT_APPLICABLE",
+        "unmet_native_data_contract": "LOGGED_BEHAVIOR_POLICY_PROPENSITIES_AND_SEQUENTIAL_STATE_ACTION_TRAJECTORIES_WITH_SUPPORT_COUNTS_ARE_ABSENT"
+      },
+      {
+        "id": "CSPI_MT",
+        "status": "NOT_APPLICABLE",
+        "unmet_native_data_contract": "TASK_INDEXED_LOGGED_BANDIT_OR_MDP_TRAJECTORIES_BEHAVIOR_PROPENSITIES_AND_NATIVE_MULTITASK_ACTION_SUPPORT_ARE_ABSENT"
+      }
+    ],
+    "terminology_prohibition": "NO_CURRENT_HEURISTIC_OR_COMPARATOR_MAY_BE_LABELED_EDDI_AFA_EVSI_SPIBB_CSPI_MT_OR_CLOSEST_FULL_METHOD",
+    "venue_claim_boundary": "SCIENCE_ADVANCES_ROUTE_HOLD_FOR_ANY_CLAIM_OF_COMPLETE_NATIVE_AFA_OR_SAFE_POLICY_BASELINE_COVERAGE_OR_SUPERIORITY"
+  },
+  "claim_boundary": {
+    "complete_case_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+    "conditional_on_m_observability": true,
+    "missing_at_random_claim": false,
+    "missingness_robustness_claim": false,
+    "primary_direct_id_count": 105,
+    "primary_episode_count": 4049,
+    "transport_to_excluded_xz_without_m_ids": false,
+    "universe_expansion_to_107": false
+  },
+  "component_disjointness": {
+    "all_episode_rows_follow_component": true,
+    "identity_serialization": {
+      "component": {
+        "count_prefix": "UINT32_BIG_ENDIAN_MEMBER_COUNT",
+        "domain_prefix_ascii_then_nul": "LINCS_LJP_COMPONENT_V1",
+        "member_bytes": "UTF8_BYTES_OF_DATA_CONTRACT_TRIMMED_CANONICAL_DIRECT_ID_WITH_NO_SECOND_TRIM_CASEFOLD_OR_UNICODE_NORMALIZATION",
+        "member_order": "ASCENDING_UNSIGNED_BYTE_LEXICOGRAPHIC",
+        "member_prefix": "UINT32_BIG_ENDIAN_BYTE_LENGTH",
+        "reject": "EMPTY_COMPONENT_EMPTY_MEMBER_DUPLICATE_MEMBER_INVALID_UTF8_NON_OFFICIAL_MEMBER_OR_UINT32_OVERFLOW"
+      },
+      "episode": {
+        "domain_prefix_ascii_then_nul": "LINCS_LJP_EPISODE_V1",
+        "field_order": [
+          "CANONICAL_BATCH_BYTES",
+          "CANONICAL_CELL_BYTES",
+          "EXACT_OFFICIAL_DIRECT_BRDID_BYTES",
+          "CANONICAL_DOSE_UM_ASCII_BYTES"
+        ],
+        "field_prefix": "UINT32_BIG_ENDIAN_BYTE_LENGTH_PER_FIELD",
+        "membership_validation_not_serialized": "DIRECT_BRDID_MUST_BE_AN_EXACT_MEMBER_OF_THE_SEPARATELY_CANONICALIZED_COMPONENT_BEFORE_ENCODING",
+        "no_delimiters_or_renormalization": true,
+        "reject": "INVALID_COMPONENT_CONTEXT_BATCH_NOT_LJP005_OR_LJP006_CELL_NOT_EXACT_OFFICIAL_CELL_DIRECT_ID_NOT_COMPONENT_MEMBER_NONCANONICAL_DOSE_INVALID_UTF8_OR_UINT32_OVERFLOW"
+      },
+      "privacy": "SERIALIZED_IDENTITY_BYTES_AND_HASH_INPUTS_NEVER_LEAVE_SEALED_RUNNER"
+    },
+    "independent_unit": "IDENTIFIER_DEPENDENCE_COMPONENT",
+    "internal_fold_assignment": {
+      "algorithm": "HMAC_SHA256_SORT_ASCENDING_BYTES_THEN_FOLD_INDEX_EQUALS_ZERO_BASED_RANK_MODULO_K",
+      "canonical_message_bytes": "CANONICAL_COMPONENT_BYTES_V1",
+      "hmac_key_template_utf8": "LINCS_LJP_GATE1_INTERNAL_FOLD_V1_20260818|{PURPOSE}|{OUTER_FOLD_INDEX_OR_NA}",
+      "no_rerandomization": true,
+      "purposes": [
+        "OUTCOME_PX_LEARN_CV",
+        "OUTCOME_PXZ_LEARN_CV",
+        "ACQUISITION_CAL_OUTER",
+        "ACQUISITION_CAL_INNER",
+        "ACQUISITION_CAL_FULL",
+        "BASELINE_X_ERROR_CAL_OUTER",
+        "BASELINE_X_ERROR_CAL_INNER",
+        "BASELINE_X_ERROR_CAL_FULL",
+        "BASELINE_METADATA_GAIN_CAL_OUTER",
+        "BASELINE_METADATA_GAIN_CAL_INNER",
+        "BASELINE_METADATA_GAIN_CAL_FULL"
+      ],
+      "subset_rule": "INNER_FOLDS_SORT_ONLY_COMPONENTS_REMAINING_AFTER_THE_NAMED_OUTER_FOLD_IS_REMOVED",
+      "tie_rule": "ASCENDING_CANONICAL_COMPONENT_BYTES_V1"
+    },
+    "leakage_action": "STOP_SPLIT_OR_CROSSFIT_LEAKAGE",
+    "primary_partitions": {
+      "CALIBRATION": 21,
+      "CERTIFICATION": 21,
+      "FINAL_LOCK": 21,
+      "LEARN": 42
+    },
+    "primary_assignment": {
+      "algorithm": "HMAC_SHA256_SORT_ASCENDING_BYTES",
+      "canonical_message_bytes": "CANONICAL_COMPONENT_BYTES_V1",
+      "hmac_key_utf8": "LINCS_LJP_GATE1_COMPONENT_SPLIT_V1_20260818",
+      "no_balancing": true,
+      "no_rerandomization": true,
+      "no_stratified_rerandomization": true,
+      "partition_slices_zero_based_half_open": {
+        "CALIBRATION": [
+          42,
+          63
+        ],
+        "CERTIFICATION": [
+          63,
+          84
+        ],
+        "FINAL_LOCK": [
+          84,
+          105
+        ],
+        "LEARN": [
+          0,
+          42
+        ]
+      },
+      "tie_rule": "ASCENDING_CANONICAL_COMPONENT_BYTES_V1"
+    },
+    "required_pairwise_component_overlap": 0,
+    "retained_frame_validation": {
+      "component_count": 105,
+      "component_member_count_each": 1,
+      "direct_id_count": 105,
+      "pairwise_member_overlap": 0,
+      "union_rule": "EXACTLY_EQUALS_THE_OFFICIAL_GATE0_COMPLETE_XZM_PRIMARY_DIRECT_ID_SET_WITH_NO_MISSING_OR_EXTRA_ID"
+    }
+  },
+  "evaluation": {
+    "activation": "SCORE_GREATER_THAN_OR_EQUAL_TO_FROZEN_THRESHOLD",
+    "action_map_serialization": "ASCII_DOMAIN_LINCS_LJP_ACTION_MAP_V2_THEN_NUL_THEN_LENGTH_PREFIXED_FRAME_ID_AND_PARTITION_THEN_EXACT_32_BYTE_FROZEN_FRAME_SHA256_THEN_UINT32_BE_RECORD_COUNT_THEN_FOR_EACH_ASCENDING_CANONICAL_EPISODE_BYTES_UINT32_BE_EPISODE_LENGTH_EPISODE_BYTES_AND_ONE_ACTION_BYTE_00_OR_01; REQUIRE_ACTION_EPISODE_SET_EXACTLY_EQUALS_HASH_BOUND_FROZEN_FRAME; SHA256; PRIVATE_INSIDE_SEALED_RUNNER",
+    "preoutcome_action_registry": {
+      "action_manifest": "CANONICAL_JSON_SORTED_KEYS_COMPACT_NO_FLOATS_OVER_METHOD_ID_FRAME_PARTITION_ACTION_MAP_SHA256_RULE_MANIFEST_SHA256_AND_APPLICABILITY_THEN_SHA256",
+      "descriptive_oracle_exception": "ORACLE_NET_GAIN_MATCHED_IS_OUTCOME_AWARE_DESCRIPTIVE_ONLY_AND_IS_COMPUTED_AFTER_OUTCOME_ACCESS_WITH_NO_AUTHORIZATION_ROLE",
+      "frames": [
+        "PRIMARY_LOCKED_4049_EVALUATION_PARTITIONS"
+      ],
+      "frame_binding": "EACH_FRAME_AND_PARTITION_HAS_ITS_OWN_DOMAIN_SEPARATED_EPISODE_FRAME_SHA256_AND_RECORD_COUNT_FROZEN_AT_STRUCTURAL_PREFLIGHT; ACTION_MAP_MUST_MATCH_THAT_EPISODE_SET_EXACTLY",
+      "methods_hashed_before_any_certification_z_or_m": [
+        "PRIMARY",
+        "UNGATED_ENB",
+        "RISK_ONLY_DESCRIPTIVE_SCAN",
+        "VALUE_ONLY_DESCRIPTIVE_SCAN_IF_APPLICABLE_ELSE_RECORDED_NOT_APPLICABLE",
+        "SHARED_SCORE_NO_JOINT_AUTHORIZATION",
+        "HASH_RANDOM_MATCHED_100_ALL_REPLICATES",
+        "X_ERROR_RISK_MATCHED",
+        "METADATA_GAIN_MATCHED",
+        "X_NORM_NOVELTY_MATCHED",
+        "NEVER_Z",
+        "ALWAYS_Z"
+      ],
+      "post_outcome_change": "FORBIDDEN"
+    },
+    "activation_fraction": "ONE_DIVIDED_BY_21_TIMES_SUM_OVER_ALL_21_COMPONENTS_OF_S_G_DIVIDED_BY_N_G_WHERE_N_G_IS_PRIMARY_ELIGIBLE_EPISODES",
+    "certification": {
+      "action_map_timing": "CREATE_AND_HASH_FROM_X_AND_PRE_ACTION_COVARIATES_BEFORE_Z_OR_M_ACCESS",
+      "passing_route": "INTERNAL_AUTO_CONTINUE_TO_FINAL_WITH_UNCHANGED_RULE_NO_OUTWARD_CERT_RESULT_OR_HUMAN_DECISION",
+      "preoutcome_support_required": true
+    },
+    "false_selected_episode": "ACTIVATED_AND_E_EQUALS_0_OR_ACTIVATED_AND_E_EQUALS_1_AND_GROSS_GAIN_LESS_THAN_OR_EQUAL_TO_0.02",
+    "fdp": {
+      "alpha": 0.05,
+      "component_quantity": "Q_G=F_G/S_G_FOR_S_G_GREATER_THAN_0",
+      "design_minimum_activated_components": 14,
+      "method": "ONE_SIDED_KL_HOEFFDING_BOUNDED_MEAN",
+      "primary": "EQUAL_MEAN_Q_G_OVER_ACTIVATED_COMPONENTS",
+      "tau": 0.35,
+      "tie_at_zero_net_gain_is_false": true
+    },
+    "final": {
+      "action_map_timing": "CREATE_AND_HASH_FROM_X_AND_PRE_ACTION_COVARIATES_BEFORE_Z_OR_M_ACCESS",
+      "one_opening": true,
+      "rule_change_after_certification": false
+    },
+    "primary_preoutcome_support": {
+      "action_frames_frozen_before_certification_outcomes": [
+        "PRIMARY_LOCKED_4049"
+      ],
+      "activated_components_minimum_in_each_partition": 14,
+      "component_equal_episode_activation_fraction_strictly_greater_than_in_each_partition": 0.5395375244676814,
+      "must_pass_before_any_certification_z_or_m_access": true,
+      "support_denominator": "PRIMARY_LOCKED_4049_ONLY",
+      "partitions": [
+        "CERTIFICATION",
+        "FINAL_LOCK"
+      ]
+    },
+    "minimum_component_equal_episode_activation_fraction_strictly_greater_than": 0.5395375244676814,
+    "gross_gain": "IF_SELECTED_AND_E_EQUALS_0_THEN_MINUS2_ELSE_IF_E_EQUALS_1_THEN_ABS(M_STAR-PX)-ABS(M_STAR-PXZ)",
+    "net_episode_value": "IF_INACTIVE_THEN_0_ELSE_GROSS_GAIN_MINUS_0.02",
+    "prediction_when_active": "CLIPPED_PXZ",
+    "prediction_when_inactive": "CLIPPED_PX",
+    "value": {
+      "alpha": 0.05,
+      "component_value": "SUM_NET_EPISODE_VALUE_OVER_FIXED_GATE0_PRIMARY_EPISODES_DIVIDED_BY_FIXED_N_G_WITH_INACTIVE_ZERO_AND_SELECTED_E0_MINUS2.02",
+      "delta": 0.0,
+      "method": "ONE_SIDED_HOEFFDING_ALL_COMPONENT_MEAN",
+      "primary": "EQUAL_MEAN_OF_21_COMPONENT_VALUES",
+      "required_lower_bound": "STRICTLY_GREATER_THAN_0"
+    }
+  },
+  "failure_routes": [
+    {
+      "code": "HOLD_STRUCTURAL_PREFLIGHT",
+      "final_access": "NO",
+      "trigger": "ONE_OR_MORE_EXACT_SIX_SOURCE_CHECKS_NOT_YET_RUN_OR_OFFICIAL_SOURCE_TEMPORARILY_UNAVAILABLE_WITH_NO_MISMATCH"
+    },
+    {
+      "code": "STOP_STRUCTURAL_CONTRACT",
+      "final_access": "NO",
+      "trigger": "ANY_REQUIRED_SOURCE_NAME_ROLE_SIZE_OR_HASH_MISMATCH_ANY_EXTRA_OR_MISSING_SOURCE_OR_ANY_REPRESENTATION_MAPPING_OR_CUSTODY_CONTRACT_VIOLATION"
+    },
+    {
+      "code": "STOP_SPLIT_OR_CROSSFIT_LEAKAGE",
+      "final_access": "NO",
+      "trigger": "ANY_COMPONENT_OVERLAP_OR_OUT_OF_ROLE_LABEL_USE"
+    },
+    {
+      "code": "STOP_NUMERICAL_ENVIRONMENT",
+      "final_access": "NO",
+      "trigger": "RUNNER_ENVIRONMENT_FINGERPRINT_DIFFERS_FROM_HASH_BOUND_NUMERICAL_IMPLEMENTATION_PROFILE"
+    },
+    {
+      "code": "STOP_NUMERICAL_CONTRACT",
+      "final_access": "NO",
+      "trigger": "SORT_WEIGHT_PREPROCESS_SVD_FINITE_SERIALIZATION_OR_SYNTHETIC_PARITY_CONTRACT_FAILS"
+    },
+    {
+      "code": "STOP_DEVELOPMENT_M_FRAME_DRIFT",
+      "final_access": "NO",
+      "trigger": "ANY_LEARN_OR_CALIBRATION_PRIMARY_LOCKED_EPISODE_HAS_INVALID_OR_NONFINITE_M; KEEP_4049_FRAME_FIXED_NO_REPLACEMENT"
+    },
+    {
+      "code": "STOP_CALIBRATION_NO_RULE",
+      "final_access": "NO",
+      "trigger": "NO_FROZEN_THRESHOLD_CANDIDATE_PASSES_ALL_CALIBRATION_SCREENS"
+    },
+    {
+      "code": "STOP_PREOUTCOME_SUPPORT",
+      "final_access": "NO",
+      "trigger": "ACTIVATED_COMPONENT_OR_EPISODE_FRACTION_OR_ACTION_DISTRIBUTION_REQUIREMENT_FAILS_BEFORE_Z_OR_M_OPEN"
+    },
+    {
+      "code": "STOP_CERTIFICATION_FDP",
+      "final_access": "NO",
+      "trigger": "CERTIFICATION_PRIMARY_FDP_UCB_GREATER_THAN_0.35"
+    },
+    {
+      "code": "STOP_CERTIFICATION_VALUE",
+      "final_access": "NO",
+      "trigger": "CERTIFICATION_PRIMARY_VALUE_LCB_LESS_THAN_OR_EQUAL_TO_0"
+    },
+    {
+      "code": "HOLD_CERTIFICATION_TECHNICAL_INFLUENCE",
+      "final_access": "NO",
+      "trigger": "CERTIFICATION_TECHNICAL_INFLUENCE_RULE_FAILS"
+    },
+    {
+      "code": "FINAL_FAIL_PRIMARY_GATE",
+      "final_access": "ALREADY_OPENED_ONCE",
+      "trigger": "FINAL_FDP_OR_VALUE_GATE_FAILS"
+    },
+    {
+      "code": "HOLD_FINAL_TECHNICAL_INFLUENCE",
+      "final_access": "ALREADY_OPENED_ONCE",
+      "trigger": "FINAL_TECHNICAL_INFLUENCE_RULE_FAILS"
+    },
+    {
+      "code": "FINAL_PASS_COMPLETE_CASE_ONLY",
+      "final_access": "ALREADY_OPENED_ONCE",
+      "trigger": "FINAL_PRIMARY_COMPLETE_CASE_GATES_PASS"
+    }
+  ],
+  "feature_contract": {
+    "category_handling": {
+      "cell_and_batch": "FULL_ONE_HOT_USING_PREFLIGHT_FROZEN_UTF8_LEXICOGRAPHIC_CATEGORY_ORDER",
+      "one_hot_scaling": "UNSCALED_ZERO_ONE",
+      "unseen_category": "STOP_STRUCTURAL_CONTRACT"
+    },
+    "dose": {
+      "invalid_value": "STOP_STRUCTURAL_CONTRACT",
+      "require_finite_and_strictly_positive": true,
+      "transform": "LOG10"
+    },
+    "numeric_preprocessing": {
+      "constant_feature": "EXACT_ALL_VALUES_EQUAL_MAP_TO_ZERO_WITH_SCALE_ONE_OTHERWISE_NONPOSITIVE_VARIANCE_STOPS",
+      "fit_scope": "CURRENT_TRAINING_FOLD_ONLY",
+      "mean_and_variance_weighting": "EACH_COMPONENT_TOTAL_WEIGHT_ONE_EPISODES_EQUAL_WITHIN_COMPONENT",
+      "missing_imputation": "NONE",
+      "nonfinite_feature": "STOP_STRUCTURAL_CONTRACT",
+      "transform": "WEIGHTED_MEAN_CENTER_AND_POPULATION_SD_SCALE"
+    },
+    "profile": {
+      "additional_characteristic_direction": false,
+      "additional_custom_batch_correction": false,
+      "additional_gene_filtering": false,
+      "additional_replicate_collapse": false,
+      "expected_accession": "GSE70138",
+      "expected_feature_count": 978,
+      "expected_source_level": "LEVEL_5",
+      "expected_source_profile": "MODZ_CONSENSUS_SIGNATURE",
+      "directly_measured_landmarks_only": true,
+      "x_z_feature_ids_and_order_identical": true
+    },
+    "shared_covariates": [
+      "LOG10_POSITIVE_DOSE",
+      "CELL_LINE_ONE_HOT",
+      "LJP_BATCH_ONE_HOT"
+    ]
+  },
+  "hyperparameters": {
+    "lambda_grid": [
+      0.000001,
+      0.00001,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0,
+      1000000.0
+    ],
+    "selection_metric": "MEAN_OF_FOLD_EQUAL_COMPONENT_MAE",
+    "tie_tolerance": "ABSOLUTE_1E_MINUS12",
+    "tie_rule": "CHOOSE_LARGER_LAMBDA"
+  },
+  "missing_m": {
+    "development_rule": {
+      "frame_change": "FORBIDDEN",
+      "invalid_m_in_learn_or_calibration": "STOP_DEVELOPMENT_M_FRAME_DRIFT",
+      "locked_primary_episode_count": 4049,
+      "replacement_or_reallocation": "FORBIDDEN"
+    },
+    "evaluation_rule": {
+      "component_denominator": "FIXED_GATE0_PRIMARY_EPISODE_COUNT_N_G_WITH_NO_GLOBAL_OR_WITHIN_COMPONENT_DROP",
+      "evaluable_indicator": "E_I_EQUALS_1_ONLY_IF_THE_LOCKED_SELECTED_EPISODE_HAS_ALL_REQUIRED_FINITE_VALID_X_Z_M_PX_PXZ_AND_GAIN_COMPUTATION_OTHERWISE_0",
+      "inactive_any_e": {
+        "false_indicator": 0,
+        "gross_gain": "NOT_USED",
+        "net_value": 0.0
+      },
+      "partition_scope": [
+        "CERTIFICATION",
+        "FINAL_LOCK"
+      ],
+      "selected_e0": {
+        "false_indicator": 1,
+        "gross_gain": -2.0,
+        "net_value": -2.02
+      },
+      "selected_e1": "USE_FROZEN_FALSE_GAIN_AND_VALUE_DEFINITIONS",
+      "stop_or_global_drop_after_action_hash": "FORBIDDEN"
+    },
+    "excluded_xz_without_m": {
+      "action_authorized": false,
+      "components": 2,
+      "cross_source_candidate_inventory_direct_ids": 1,
+      "direct_ids": 2,
+      "episodes": 70,
+      "identifiers_returned": false,
+      "overlap_with_primary_components": 0,
+      "overlap_with_primary_direct_ids": 0,
+      "partitioned": false,
+      "registry_authorized": false,
+      "role": "DESCRIPTIVE_OUT_OF_ESTIMAND_LIMITATION",
+      "sensitivity_authorized": false,
+      "signature_only_direct_ids": 1
+    },
+    "estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+    "missing_only_generalization": "NOT_CLAIMED",
+    "primary_locked_episode_count": 4049,
+    "primary_estimand": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY_WITH_4049_LOCKED_EPISODES_AND_STAGE_SPECIFIC_UNEVALUABLE_HANDLING",
+    "primary_imputation": "NONE"
+  },
+  "numerical_implementation": {
+    "environment_and_parity_required_before_development": true,
+    "outcome_access_if_binding_or_parity_fails": "FORBIDDEN",
+    "protocol_id": "LINCS_LJP_GATE1_NUMERICAL_IMPLEMENTATION_V1_20260818",
+    "reference_implementation_relative_path": "deterministic_ridge.py",
+    "reference_implementation_sha256": "0d6e86a1c161ce779d85588f4f3186f22e4d3f24fe288ac4dbe825d69ae72c23",
+    "relative_path": "NUMERICAL_IMPLEMENTATION_CONTRACT.json",
+    "sha256": "5a9bfac342224a91808724970d0829de9420e2305a65c9490d42c87597ecdc91"
+  },
+  "outcome_models": {
+    "cv": {
+      "folds": 6,
+      "held_out_components_per_fold": 7,
+      "partition": "LEARN_ONLY"
+    },
+    "episode_weight_within_component": "ONE_DIVIDED_BY_NUMBER_OF_TRAINING_COMPONENTS_TIMES_NUMBER_OF_TRAINING_EPISODES_IN_COMPONENT_SO_ALL_WEIGHTS_SUM_TO_ONE",
+    "fit_after_selection": "REFIT_ALL_42_LEARN_COMPONENTS_ONLY",
+    "learner": "HASH_BOUND_DETERMINISTIC_WEIGHTED_RIDGE_GESVD_WITH_UNPENALIZED_INTERCEPT",
+    "lambda_selection": "SELECT_SEPARATELY_FOR_PX_AND_PXZ_BY_THE_FROZEN_6_FOLD_COMPONENT_CV",
+    "objective": "MEAN_OVER_COMPONENTS_OF_MEAN_EPISODE_SQUARED_ERROR_PLUS_LAMBDA_TIMES_L2_SLOPES",
+    "prediction_clip": {
+      "lower": -1.0,
+      "upper": 1.0
+    },
+    "target": "CLIP_RAW_72H_GR_TO_MINUS1_PLUS1",
+    "x_only_inputs": [
+      "FROZEN_3H_LANDMARK_PROFILE_X",
+      "LOG10_POSITIVE_DOSE",
+      "CELL_LINE_ONE_HOT",
+      "LJP_BATCH_ONE_HOT"
+    ],
+    "x_plus_z_inputs": [
+      "FROZEN_3H_LANDMARK_PROFILE_X",
+      "FROZEN_24H_LANDMARK_PROFILE_Z",
+      "LOG10_POSITIVE_DOSE",
+      "CELL_LINE_ONE_HOT",
+      "LJP_BATCH_ONE_HOT"
+    ]
+  },
+  "protocol_id": "LINCS_LJP_GATE1_MODEL_CONTRACT_V2_20260820",
+  "release_sequence": [
+    {
+      "analysis_team_episode_value_release": false,
+      "allowed_content": "SOURCE_LOCATORS_HASHES_SHAPES_ORDER_DIGESTS_PRIMARY_MAPPING_COUNTS_IDENTIFIER_FREE_EXCLUDED_XZ_WITHOUT_M_AGGREGATE_AND_CUSTODY_ONLY",
+      "sealed_runner_value_access": false,
+      "stage": "GATE1A_STRUCTURAL_PREFLIGHT",
+      "structural_scanner": "MAY_TEST_DTYPE_SHAPE_AND_NONFINITE_STATUS_WITHOUT_PRINTING_OR_SCIENTIFIC_USE"
+    },
+    {
+      "analysis_team_episode_value_release": false,
+      "allowed_content": "LEARN_X_Z_M_AND_CALIBRATION_X_Z_M_INSIDE_LOCKED_RUNNER_ONLY",
+      "sealed_runner_value_access": true,
+      "stage": "GATE1B_DEVELOPMENT",
+      "external_return": "STATUS_HASHES_AND_PRESPECIFIED_SAFE_AGGREGATES_ONLY"
+    },
+    {
+      "analysis_team_episode_value_release": false,
+      "allowed_content": "VALUE_BEARING_MODEL_ARTIFACTS_AND_THRESHOLD_SERIALIZED_AND_RETAINED_INSIDE_SEALED_RUNNER; OUTWARD ARTIFACT_HASHES_AND_STATUS_ONLY",
+      "sealed_runner_value_access": false,
+      "stage": "GATE1C_RULE_FREEZE",
+      "value_bearing_artifacts_returned": false
+    },
+    {
+      "analysis_team_episode_value_release": false,
+      "allowed_content": "SEALED_RUNNER_READS_CERTIFICATION_AND_FINAL_LOCK_X_AND_SHARED_COVARIATES; OUTWARD ACTION_MAP_HASHES_AND_SUPPORT_AGGREGATES_ONLY",
+      "sealed_runner_value_access": true,
+      "stage": "GATE1D_PRIMARY_PREOUTCOME_SUPPORT",
+      "value_bearing_action_maps_returned": false
+    },
+    {
+      "analysis_team_episode_value_release": false,
+      "allowed_content": "SEALED_RUNNER_READS_FULL_CERTIFICATION_Z_M_AFTER_ACTION_FREEZE; NO_OUTWARD_CERT_RESULT_AND_NO_HUMAN_PAUSE; CERT_GO_AUTOMATICALLY_CONTINUES_TO_FINAL",
+      "sealed_runner_value_access": true,
+      "stage": "GATE1E_CERTIFICATION_INTERNAL_ATOMIC",
+      "value_bearing_artifacts_returned": false
+    },
+    {
+      "analysis_team_episode_value_release": false,
+      "allowed_content": "ON_INTERNAL_CERT_GO_SEALED_RUNNER_IMMEDIATELY_READS_FULL_FINAL_LOCK_Z_M_AND_EMITS_ONE_TERMINAL_PRESPECIFIED_AGGREGATE_RETURN; ON_CERT_FAIL_FINAL_REMAINS_UNOPENED",
+      "sealed_runner_value_access": true,
+      "stage": "GATE1F_ATOMIC_FINAL_AND_SINGLE_TERMINAL_RETURN",
+      "value_bearing_artifacts_returned": false
+    }
+  ],
+  "sealed_evaluation_boundary": {
+    "atomic_post_support_execution": "AFTER_PRIMARY_SUPPORT_PASS_RUN_CERTIFICATION_AND_ON_INTERNAL_CERT_GO_FINAL_IN_ONE_NONINTERACTIVE_INVOCATION_WITH_NO_OUTWARD_CERT_RESULT_OR_HUMAN_DECISION_BETWEEN",
+    "action_maps_frozen_before_evaluation_z_or_m_access": true,
+    "analysis_team_raw_episode_values_returned": false,
+    "internal_counterfactual_access": "FULL_PARTITION_Z_M_ALLOWED_ONLY_INSIDE_SEALED_RUNNER_AFTER_ACTION_MAP_HASH",
+    "offline_access_is_not_policy_access": true,
+    "policy_prediction_rule": "PRIMARY_AND_EACH_DEPLOYABLE_BASELINE_MAY_USE_PXZ_ONLY_WHERE_ITS_OWN_ACTION_MASK_EQUALS_ONE_OTHERWISE_PX",
+    "policy_z_cost_rule": "CHARGE_0.02_EXACTLY_WHERE_THAT_METHODS_ACTION_MASK_EQUALS_ONE",
+    "return_scope": "PRESPECIFIED_PRIMARY_COMPONENT_EQUAL_AGGREGATES_BOUNDS_SUPPORT_COUNTS_TECHNICAL_DIAGNOSTICS_IDENTIFIER_FREE_EXCLUDED_XZ_WITHOUT_M_LIMITATION_AND_STATUS_ONLY"
+  },
+  "schema_version": "2.0",
+  "source_binding": {
+    "companion_data_contract_protocol_id": "LINCS_LJP_GATE1_XZ_REPRESENTATION_V1_20260818",
+    "companion_data_contract_relative_path": "../DATA_CONTRACT/OFFICIAL_PAYLOAD_LOCK.json",
+    "companion_data_contract_sha256": "c345a8f2866b2121be3187df05d160838b80b111039d90cfb6482a6dc63d1c0f",
+    "complete_case_exclusion_contract_protocol_id": "LINCS_LJP_GATE1_COMPLETE_CASE_EXCLUSION_V2_20260820",
+    "complete_case_exclusion_contract_relative_path": "../DATA_CONTRACT/COMPLETE_CASE_EXCLUSION_CONTRACT_V2.json",
+    "complete_case_exclusion_contract_sha256": "c6787cd5dbfc1ecfa1aab0cd361c4685ec1e9d6fc112b576a856ccfe6783c359",
+    "data_contract_representation": "GSE70138_LEVEL5_MODZ_978_DIRECT_LANDMARK_NO_EXTRA_COLLAPSE",
+    "expected_accession": "GSE70138",
+    "expected_feature_count": 978,
+    "expected_source_level": "LEVEL_5",
+    "expected_source_profile": "MODZ_CONSENSUS_SIGNATURE",
+    "gate0_protocol_id": "LINCS_LJP_GATE0_V1_3_20260818",
+    "gate0_return_sha256": "3e26d339803625973eb2c598c9aae2778642a2881cccc5de44579d80d06347a3",
+    "local_payload_state": "PENDING_CUSTODIAN_MECHANICAL_VERIFICATION",
+    "no_extra_replicate_collapse": true,
+    "representation_selection_state": "FROZEN_BEFORE_VALUES",
+    "exact_six_source_set_required": true
+  },
+  "structural_preflight": {
+    "accepted_profile_semantics": "GSE70138_LEVEL5_MODZ_SOURCE_CONSENSUS_SIGNATURE_OVER_ORDERED_978_DIRECTLY_MEASURED_LANDMARKS",
+    "exact_source_keys": [
+      "level5_matrix",
+      "gene_info",
+      "sig_info",
+      "pert_info",
+      "cell_info",
+      "gr_data2"
+    ],
+    "exact_source_roles": {
+      "cell_info": "CELL_METADATA",
+      "gene_info": "GENE_ANNOTATION",
+      "gr_data2": "GR_DATA2",
+      "level5_matrix": "LEVEL5_MATRIX",
+      "pert_info": "PERTURBAGEN_METADATA",
+      "sig_info": "SIGNATURE_METADATA"
+    },
+    "extra_missing_or_mismatched_source": "STOP_STRUCTURAL_CONTRACT",
+    "not_yet_verified_without_mismatch": "HOLD_STRUCTURAL_PREFLIGHT",
+    "passing_route": "GO_STRUCTURAL_PREFLIGHT",
+    "replicate_rule": "USE_EACH_MATCHED_SOURCE_MODZ_CONSENSUS_SIGNATURE_ONCE_NO_ADDITIONAL_COLLAPSE_OR_AVERAGING",
+    "forbidden_representations": [
+      "RAW_BEAD_OR_COLOR_INTENSITY",
+      "MIXED_SOURCE_LEVELS",
+      "INFERRED_NON_LANDMARK_GENES",
+      "CHARACTERISTIC_DIRECTION_DERIVED_AFTER_SOURCE",
+      "ANY_ADDITIONAL_REPLICATE_COLLAPSE",
+      "ANALYST_SELECTED_AMONG_MULTIPLE_PAYLOADS"
+    ],
+    "gate1a_gr_access": {
+      "metadata_fields_indexed": true,
+      "metadata_parse_allowlist": [
+        "cellline",
+        "drugname",
+        "ljpplate",
+        "hmslid",
+        "brdid",
+        "conc",
+        "biological_replicate"
+      ],
+      "metadata_use": "AUTOMATED_EPISODE_MEMBERSHIP_RECONSTRUCTION_ONLY_WITH_DRUGNAME_AND_HMSLID_AUDIT_OR_GRAPH_ONLY",
+      "prohibited_fields_indexed_or_decoded": [
+        "relcellcnt",
+        "grvalue"
+      ],
+      "scientific_or_endpoint_reduction": false,
+      "whole_file_hash_recorded_separately": true
+    },
+    "required_mapping_key": [
+      "LJP_BATCH",
+      "CELL_LINE",
+      "IDENTIFIER_DEPENDENCE_COMPONENT",
+      "DIRECT_ID",
+      "DOSE",
+      "TIME_HOURS"
+    ],
+    "required_value_free_report": "STRUCTURAL_PREFLIGHT_TEMPLATE.json",
+    "x_time_hours": 3,
+    "z_time_hours": 24
+  },
+  "technical_influence": {
+    "calibration_action_distribution": {
+      "action_concentration": "A_H=MEAN_OVER_21_CALIBRATION_COMPONENTS_OF_SELECTED_PRIMARY_EPISODES_IN_GROUP_H_DIVIDED_BY_FIXED_COMPONENT_PRIMARY_EPISODE_COUNT; REQUIRE_MAX_H_A_H_DIVIDED_BY_SUM_H_A_H_LESS_THAN_OR_EQUAL_TO_0.50",
+      "activation_fraction_strictly_greater_than": 0.5395375244676814,
+      "activated_component_minimum": 14,
+      "batch_coverage": "BOTH_BATCHES_MUST_HAVE_POSITIVE_ACTION_WEIGHT",
+      "cell_coverage": "ALL_SIX_CELL_LINES_MUST_HAVE_POSITIVE_ACTION_WEIGHT",
+      "group_coverage_minimum": 8,
+      "id": "CALIBRATION_ACTION_DISTRIBUTION_V1",
+      "outcomes_used": false,
+      "scope": "APPLY_TO_EACH_THRESHOLD_CANDIDATE_ON_CALIBRATION_PRIMARY_LOCKED_EPISODES_ONLY"
+    },
+    "claim": "CONDITIONAL_ON_12_OBSERVED_BATCH_CELL_GROUPS_NOT_NEW_GROUP_INFERENCE",
+    "group_count": 12,
+    "group_key": "LJP_BATCH_BY_CELL_LINE",
+    "outcome_checks": {
+      "component_group_contribution": "C_H=MEAN_OVER_21_COMPONENTS_OF_SUM_NET_EPISODE_VALUE_IN_GROUP_H_DIVIDED_BY_COMPONENT_PRIMARY_EPISODE_COUNT",
+      "concentration": "ABS_C_H_DIVIDED_BY_SUM_OVER_GROUPS_ABS_C; REQUIRE_MAX_LESS_THAN_OR_EQUAL_TO_0.50",
+      "leave_one_group_out": "RECOMPUTE_EACH_COMPONENT_MEAN_OVER_REMAINING_PRIMARY_EPISODES_THEN_EQUAL_COMPONENT_MEAN; REQUIRE_ALL_12_POINT_ESTIMATES_STRICTLY_GREATER_THAN_0",
+      "zero_absolute_contribution_denominator": "FAIL_TECHNICAL_INFLUENCE",
+      "zero_remaining_episode_component": "FAIL_TECHNICAL_INFLUENCE"
+    },
+    "preoutcome_checks": {
+      "action_concentration": "A_H=MEAN_OVER_21_COMPONENTS_OF_SELECTED_EPISODES_IN_GROUP_H_DIVIDED_BY_COMPONENT_PRIMARY_EPISODE_COUNT; REQUIRE_MAX_H_A_H_DIVIDED_BY_SUM_H_A_H_LESS_THAN_OR_EQUAL_TO_0.50",
+      "activation_fraction_strictly_greater_than": 0.5395375244676814,
+      "activated_component_minimum": 14,
+      "batch_coverage": "BOTH_BATCHES_MUST_HAVE_POSITIVE_ACTION_WEIGHT",
+      "cell_coverage": "ALL_SIX_CELL_LINES_MUST_HAVE_POSITIVE_ACTION_WEIGHT",
+      "group_coverage_minimum": 8,
+      "partition_scope": "APPLY_SEPARATELY_TO_CERTIFICATION_AND_FINAL_LOCK_PRIMARY_LOCKED_EPISODES_ONLY_BEFORE_ANY_CERTIFICATION_Z_OR_M_ACCESS"
+    },
+    "use_as_independent_inference_units": false
+  },
+  "threshold_calibration": {
+    "activation_tie_rule": "ACTIVATE_WHEN_SCORE_GREATER_THAN_OR_EQUAL_TO_THRESHOLD",
+    "candidate_thresholds": [
+      -2.02,
+      -1.5,
+      -1.0,
+      -0.5,
+      -0.2,
+      -0.18,
+      -0.16,
+      -0.14,
+      -0.12,
+      -0.1,
+      -0.08,
+      -0.06,
+      -0.04,
+      -0.02,
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.5,
+      1.0,
+      1.5,
+      1.98
+    ],
+    "eligible_candidate_screens": [
+      "ACTIVATED_COMPONENTS_AT_LEAST_14",
+      "COMPONENT_EQUAL_EPISODE_ACTIVATION_FRACTION_STRICTLY_GREATER_THAN_0.5395375244676814",
+      "ONE_SIDED_KL_HOEFFDING_FDP_UCB_ALPHA_0.05_LESS_THAN_OR_EQUAL_TO_0.35",
+      "EMPIRICAL_EQUAL_COMPONENT_NET_VALUE_STRICTLY_GREATER_THAN_0",
+      "CALIBRATION_ACTION_DISTRIBUTION_V1_PASS"
+    ],
+    "no_eligible_candidate": "STOP_CALIBRATION_NO_RULE",
+    "score_source": "NESTED_COMPONENT_DISJOINT_OUT_OF_FOLD_CALIBRATION_SCORES",
+    "selection_order": [
+      "MAXIMIZE_EMPIRICAL_EQUAL_COMPONENT_NET_VALUE",
+      "MINIMIZE_EMPIRICAL_EQUAL_COMPONENT_FDP",
+      "MINIMIZE_TOTAL_ACQUISITIONS",
+      "CHOOSE_LARGER_NUMERIC_THRESHOLD"
+    ],
+    "threshold_changes_after_calibration": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "authorization": {
+    "design_artifact_may_be_integrated_into_new_runner": true,
+    "existing_v12_runner_or_custody_reusable": false,
+    "gate1_outcome_access_authorized": false,
+    "new_runner_return_and_package_audit_required": true
+  },
+  "bindings": {
+    "complete_case_exclusion_contract_sha256": "c6787cd5dbfc1ecfa1aab0cd361c4685ec1e9d6fc112b576a856ccfe6783c359",
+    "contract_tests_sha256": "5e6c517bcc5372ea0ac0e397da00fc5914dde4918c08ec8582ca90d5fe0ef725",
+    "execution_amendment_json_sha256": "fa24f4a65b732c0c7d0ffb51ee08572b517154c925644a1df15aa22b7aaf80ca",
+    "model_contract_sha256": "09087a7cd9fc5084f0b8bd71a90781d923ed288138de61053d7c0091a08897c2",
+    "numerical_contract_sha256": "5a9bfac342224a91808724970d0829de9420e2305a65c9490d42c87597ecdc91",
+    "official_payload_lock_sha256": "c345a8f2866b2121be3187df05d160838b80b111039d90cfb6482a6dc63d1c0f",
+    "reference_implementation_sha256": "0d6e86a1c161ce779d85588f4f3186f22e4d3f24fe288ac4dbe825d69ae72c23",
+    "statistics_numeric_freeze_sha256": "a97afc43c405aa3fffe8a9e9062688e92d28a2281ae4c31d46056778a4930b9f",
+    "structural_preflight_template_sha256": "1d630152876fff374bdeeb738e6f21982ad7c63d58100a5c96da43fd903cc0f6",
+    "validator_sha256": "2767f18be7af35f39252ed4e45909bdc8fba5ed4a4282ebd436b5468f9257651",
+    "xz_representation_freeze_sha256": "e636694185efece86e34c23bef539c242526514c02b9358107c0727b4ee3140d"
+  },
+  "design_audit": {
+    "complete_case_exclusion_status": "PASS",
+    "freeze_status": "FINAL_FREEZE",
+    "hash_bindings_status": "PASS",
+    "independent_integrity_sign": "PENDING",
+    "model_contract_author_sign": "SIGN_MODULE",
+    "numerical_contract_byte_identity_status": "PASS_UNCHANGED",
+    "open_p0": 0,
+    "open_p1": 0,
+    "outcomes_used": false,
+    "scientific_values_used": false,
+    "statistics_numeric_equivalence_status": "PASS_UNCHANGED_VALUES_NEW_V2_PROTOCOL",
+    "tests_passed": 34,
+    "tests_total": 34,
+    "validator_status": "PASS"
+  },
+  "estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+  "final_success_detail": "FINAL_PRIMARY_COMPLETE_CASE_GATES_PASS",
+  "final_success_route": "FINAL_PASS_COMPLETE_CASE_ONLY",
+  "protocol_id": "LINCS_LJP_GATE1_MODEL_CONTRACT_V2_20260820",
+  "sa_claim_boundary": "HOLD_MISSINGNESS_ROBUSTNESS_TRANSPORTABILITY_COMPLETE_NATIVE_AFA_POLICY_SAFETY_COVERAGE_OR_ALGORITHMIC_SUPERIORITY",
+  "schema_version": "2.0",
+  "status": "FINAL_FREEZE_V2_DESIGN_MODULE_AUTHOR_SIGNED_PENDING_INDEPENDENT_INTEGRITY_SIGN"
+}

@@ -13,13 +13,10 @@ import sys
 import warnings
 
 
-WORKSPACE_ENV = "OPAL_LINCS_CONTINUATION_WORKSPACE"
-WORKSPACE = Path(
-    os.environ.get(
-        WORKSPACE_ENV,
-        Path(__file__).resolve().parent / "_external_execution_workspace_not_included",
-    )
-).expanduser().resolve()
+# The original remote-host workspace prefix was replaced for public release.
+# This archived runner documents the executed continuation but is not a
+# standalone reproduction entry point without the omitted host-side inputs.
+WORKSPACE = Path("<REMOTE_HOST_WORKSPACE>")
 ROOT = WORKSPACE / "V1615_AUTHORIZED_FINAL_VALUE_MEAN_CONTINUATION_20260829"
 STAGE_WORK = ROOT / "stage_work"
 PACKAGE_ROOT = (

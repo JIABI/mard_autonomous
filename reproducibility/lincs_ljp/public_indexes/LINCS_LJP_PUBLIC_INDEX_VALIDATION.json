@@ -1,0 +1,36 @@
+{
+  "artifact": "LINCS_LJP_PUBLIC_INDEXES",
+  "component_count": 105,
+  "component_partition_counts": {
+    "CALIBRATION": 21,
+    "CERTIFICATION": 21,
+    "FINAL_LOCK": 21,
+    "LEARN": 42
+  },
+  "episode_count": 4049,
+  "episode_partition_counts": {
+    "CALIBRATION": 750,
+    "CERTIFICATION": 790,
+    "FINAL_LOCK": 860,
+    "LEARN": 1649
+  },
+  "frame_commitments": {
+    "primary_episode_set_sha256": "d08dc28b7ba486419c303ff31a788eebcf5981aae2010342f0d010c3ad3ad8a0",
+    "retained_frame_sha256": "c3d572d90f4a5b4b90f4ade80bab47dca1669788b4a2d334c83c0f6e8d170400",
+    "singleton_component_set_sha256": "b3fc0d6b576b12eb248280d002d38927dab72deb2cff8e4d2089d9836a39cb51"
+  },
+  "outcome_or_prediction_fields_included": false,
+  "output_sha256": {
+    "lincs_ljp_component_map.csv": "2b547f0e39d9929469a35a27e144a49d8ea31292c75596e2d08ac72b0ad41914",
+    "lincs_ljp_episode_index.csv": "022c1c48dd973bbd13b3f2d2fe9a19b37ff7a83d607150c7f56cd4a23b81e67f"
+  },
+  "public_source_sha256": {
+    "41467_2017_1383_MOESM5_ESM.txt": "ac74d5e002f9e8125bc544da09fc487ab8fd0521602f9dcf15bb1b674dc0572e",
+    "GSE70138_Broad_LINCS_cell_info_2017-04-28.txt.gz": "88c6ca5ff8bb3cf3af22c2eb8cbe769f9ae8e305a760959b18711877d730d61c",
+    "GSE70138_Broad_LINCS_pert_info_2017-03-06.txt.gz": "000171e8ce17cb00a3e80a907d97f0bc4218077eb4cb2ac03f4e0f9f4f2e5493",
+    "GSE70138_Broad_LINCS_sig_info_2017-03-06.txt.gz": "b78284478d62029f600d4397334c538d363123110affd2454bf0055bd0678e01"
+  },
+  "reconstruction_scope": "public identifiers, episode membership, and frozen deterministic component partitions only",
+  "schema_version": "1.0",
+  "validation_result": "PASS"
+}

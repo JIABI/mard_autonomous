@@ -1,0 +1,59 @@
+{
+  "bindings": {
+    "complete_case_exclusion_contract_sha256": "c6787cd5dbfc1ecfa1aab0cd361c4685ec1e9d6fc112b576a856ccfe6783c359",
+    "design_human_addendum_sha256": "92aac010091462403da5b3aa44628a6f6fc88ba19e7c5b25b2f7a9b077349731",
+    "governance_execution_amendment_sha256": "926cf96afbe5e97f21eb9308d004387dd68e48ec2454eec06d3c84b02322232b",
+    "model_contract_sha256": "09087a7cd9fc5084f0b8bd71a90781d923ed288138de61053d7c0091a08897c2",
+    "statistics_numeric_freeze_sha256": "a97afc43c405aa3fffe8a9e9062688e92d28a2281ae4c31d46056778a4930b9f",
+    "terminal_v12_safe_return_sha256": "261fc45dc882e0146a3ad99f8cf0920e7d380c560fecc45cd01dc7d77e204d18"
+  },
+  "claim_scope": {
+    "conditional_on_m_observability": true,
+    "estimand_scope": "FIXED_COMPLETE_CASE_105_COMPONENT_FRAME_ONLY",
+    "missing_at_random_claim": false,
+    "missing_only_generalization": "NOT_CLAIMED",
+    "missingness_robustness_claim": false,
+    "transport_to_excluded_ids": false
+  },
+  "excluded_xz_without_m": {
+    "action_authorized": false,
+    "components": 2,
+    "cross_source_candidate_inventory_direct_ids": 1,
+    "direct_ids": 2,
+    "episodes": 70,
+    "identifiers_returned": false,
+    "overlap_with_primary_components": 0,
+    "overlap_with_primary_direct_ids": 0,
+    "partitioned": false,
+    "registry_authorized": false,
+    "role": "DESCRIPTIVE_OUT_OF_ESTIMAND_LIMITATION",
+    "sensitivity_authorized": false,
+    "signature_only_direct_ids": 1
+  },
+  "frozen_before_gate1_outcome_access": true,
+  "primary_frame": {
+    "components": 105,
+    "direct_ids": 105,
+    "episodes": 4049,
+    "partition_counts": {
+      "CALIBRATION": 21,
+      "CERTIFICATION": 21,
+      "FINAL_LOCK": 21,
+      "LEARN": 42
+    },
+    "stage_time_e0_rule_unchanged": true
+  },
+  "protocol_id": "LINCS_LJP_GATE1_COMPLETE_CASE_EXECUTION_AMENDMENT_V2_20260820",
+  "schema_version": "2.0",
+  "terminal_success": {
+    "detail": "FINAL_PRIMARY_COMPLETE_CASE_GATES_PASS",
+    "route": "FINAL_PASS_COMPLETE_CASE_ONLY"
+  },
+  "supersedes_conflicting_human_text": [
+    "XZ_WITHOUT_M_PARTITION_INHERITANCE",
+    "KNOWN_MISSING_ACTION_OR_REGISTRY",
+    "KNOWN_MISSING_FDP_OR_VALUE_SENSITIVITY",
+    "GLOBAL_4119_EPISODE_ANALYSIS_FRAME",
+    "PASS_CONDITIONAL_OBSERVED_M_ROBUSTNESS_HOLD"
+  ]
+}

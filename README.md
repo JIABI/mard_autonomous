@@ -44,8 +44,9 @@ The reported analyses include:
   from the cpg0012 Cell Painting archive with a common-contract comparator
   battery and plate-block sensitivity analysis.
 - an independently executed component-disjoint LINCS--LJP evaluation whose
-  preregistered aggregate record and base pipeline are archived with the
-  companion Zenodo release.
+  preregistered aggregate record, 4,049-row public episode index,
+  105-component identity and partition map, frozen contracts and base pipeline
+  are archived with the companion Zenodo release.
 
 ## Repository map
 
@@ -64,7 +65,7 @@ The reported analyses include:
 | `manuscript/figure_assets/` | The 40 manifest-bound Cell Painting channel TIFFs and licensed visual assets required by the current figure build |
 | `manuscript/analysis/cpg0012_plate_cluster_sensitivity/` | Portable 80-block fixed-assignment sensitivity reconstruction and compact inputs |
 | `manuscript/figure_source_data/` | Publication-facing source records for the six main figures and associated Supplementary displays |
-| `reproducibility/lincs_ljp/` | LINCS--LJP base pipeline, aggregate continuation record and publication-facing aggregate tables |
+| `reproducibility/lincs_ljp/` | LINCS--LJP public episode/component indexes, deterministic builder, frozen contracts, base pipeline, aggregate continuation record and publication-facing aggregate tables |
 | `run_*.sh` | Phase-specific workflow entry points |
 
 Generated outputs, complete third-party raw archives, private seeds,
@@ -138,9 +139,12 @@ evidence and source-data record is:
   [Zenodo 10.5281/zenodo.21859443](https://doi.org/10.5281/zenodo.21859443)
 
 That record contains frozen result ledgers, exact certificates, validation
-reports, figure-source tables and a result-to-source map. Raw CTRP and Causal
-Chambers distributions are not redistributed. Their public source locations,
-pinned versions and checksums are documented in `DATA_AVAILABILITY.md`.
+reports, figure-source tables, a result-to-source map, and the LINCS--LJP
+publication indexes and deterministic reconstruction materials. The indexes
+contain public identifiers, metadata and frozen partitions, not L1000 profiles,
+growth-response values, predictions or held-out statistics. Raw CTRP and Causal
+Chambers distributions are not redistributed. Public source locations, pinned
+versions and checksums are documented in `DATA_AVAILABILITY.md`.
 
 The CTRP and Cell Painting evaluations are offline measured-data studies, and
 the physical-archive analysis is a constructibility study rather than a claim

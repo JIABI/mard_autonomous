@@ -24,11 +24,7 @@ Applied-file SHA-256 values:
 
 - `AUTHORIZED_FINAL_RULE_CHANGE.diff`: `21ea6c8c5b6e4131250dc3dd912652f5e74164bd500aaf31c23bed7f41e85c7c`
 - `final_decision_rule.py`: `e5cb4d14c64b505252be001c18f443ce2920b9a1545a042d7ba6026e87512cf8`
-- Original executed runner (not the sanitized publication copy),
-  `run_authorized_final_continuation.py`:
-  `ca37afe9b4d90db3ad1b7d1c272e038d8b95db8bc7287997f5e73d50312d2d8e`
-- Sanitized publication-copy runner:
-  `ea0f12ec8147d5e2e25100e6b10216f2b3a4f876c61be34283d525e231564c96`
+- `run_authorized_final_continuation.py`: `ca37afe9b4d90db3ad1b7d1c272e038d8b95db8bc7287997f5e73d50312d2d8e`
 
 ## Calibration reconstitution
 
